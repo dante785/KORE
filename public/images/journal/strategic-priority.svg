@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title">
+<title id="title">SEO 개선 후보들을 사업 목표와 개발 리소스, 예산 및 이해관계로 평가하여 실행 우선순위를 정하는 예시</title>
+<rect width="1120" height="560" rx="24" fill="#f5f4ef"/>
+<g font-family="'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" fill="#253b37">
+<text x="56" y="62" font-size="20" font-weight="600" letter-spacing="2" fill="#54736b">02 / 전략적 판단</text>
+<text x="56" y="108" font-size="30" font-weight="700">가능한 답과 지금 필요한 답의 차이</text>
+<rect x="56" y="144" width="306" height="350" rx="18" fill="#fff" stroke="#d5dad2"/>
+<text x="84" y="184" font-size="21" font-weight="700">AI가 제시한 개선 후보</text>
+<text x="84" y="215" font-size="16" fill="#596861">예시: 웹사이트 SEO 진단</text>
+<rect x="84" y="241" width="250" height="36" rx="8" fill="#f0f1ed"/><text x="100" y="265" font-size="18">색인 오류 개선</text><rect x="84" y="289" width="250" height="36" rx="8" fill="#f0f1ed"/><text x="100" y="313" font-size="18">메타 태그 개선</text><rect x="84" y="337" width="250" height="36" rx="8" fill="#f0f1ed"/><text x="100" y="361" font-size="18">내부 링크 개선</text><rect x="84" y="385" width="250" height="36" rx="8" fill="#f0f1ed"/><text x="100" y="409" font-size="18">페이지 속도 개선</text>
+<path d="M375 318 H422" stroke="#81948a" stroke-width="3" stroke-linecap="round"/><path d="M412 309 L422 318 L412 327" fill="none" stroke="#81948a" stroke-width="3" stroke-linecap="round"/>
+<rect x="437" y="144" width="256" height="350" rx="18" fill="#e9e8df" stroke="#d5d7ca"/>
+<text x="465" y="184" font-size="21" font-weight="700">판단의 기준</text>
+<circle cx="477" cy="242" r="5" fill="#729080"/><text x="493" y="249" font-size="19">사업적 목표</text><circle cx="477" cy="299" r="5" fill="#729080"/><text x="493" y="306" font-size="19">개발 리소스</text><circle cx="477" cy="356" r="5" fill="#729080"/><text x="493" y="363" font-size="19">예산과 일정</text><circle cx="477" cy="413" r="5" fill="#729080"/><text x="493" y="420" font-size="19">이해관계</text>
+<path d="M706 318 H753" stroke="#81948a" stroke-width="3" stroke-linecap="round"/><path d="M743 309 L753 318 L743 327" fill="none" stroke="#81948a" stroke-width="3" stroke-linecap="round"/>
+<rect x="768" y="144" width="296" height="350" rx="18" fill="#e3ede6" stroke="#a6bfb0"/>
+<text x="796" y="184" font-size="21" font-weight="700">실행 우선순위</text>
+<text x="796" y="215" font-size="16" fill="#437767">예시: 색인이 핵심 병목일 때</text>
+<rect x="796" y="241" width="240" height="62" rx="10" fill="#437767"/><text x="812" y="266" font-size="16" fill="#fff">지금 해결할 문제</text><text x="812" y="289" font-size="19" font-weight="700" fill="#fff">색인 오류 개선</text>
+<rect x="796" y="316" width="240" height="62" rx="10" fill="#fff"/><text x="812" y="341" font-size="16" fill="#596861">다음 단계</text><text x="812" y="364" font-size="19">내부 링크 개선</text>
+<text x="796" y="420" font-size="17" fill="#437767">나머지는 상황에 따라 조정</text>
+<text x="56" y="531" font-size="16" fill="#596861">※ 설명을 위한 가상의 사례이며, 모든 사이트에 동일한 우선순위를 적용하는 것은 아니다.</text>
+</g></svg>
