@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import ArticleCards from '~/components/kore/ArticleCards.astro';
+import AuthorBio from '~/components/kore/AuthorBio.astro';
 import { fetchPosts } from '~/utils/blog';
 import { SITE } from 'astrowind:config';
 const posts = (await fetchPosts()).slice(0,6);
@@ -36,4 +37,5 @@ const schema = { '@context':'https://schema.org', '@type':'WebSite', '@id': SITE
     <div class="flex justify-between items-baseline gap-4 mb-7"><h2 class="text-3xl font-bold tracking-tight">Latest articles</h2><a href="/blog" class="text-sm text-muted">Insights ↗</a></div>
     <ArticleCards posts={posts} empty="새로운 글을 준비하고 있습니다." />
   </section>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 pb-8"><AuthorBio /></div>
 </Layout>
