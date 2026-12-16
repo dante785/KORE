@@ -43,7 +43,7 @@
     'Noto Serif KR': '"Noto Serif KR", "Batang", "AppleMyungjo", serif',
     'Arial': 'Arial, "Noto Sans KR", "Malgun Gothic", sans-serif',
     'Georgia': 'Georgia, "Noto Serif KR", "Batang", serif',
-    'monospace': 'Consolas, "D2Coding", "Noto Sans KR", monospace'
+    'monospace': 'monospace, Consolas, "D2Coding", "Noto Sans KR"'
   };
   const fontKey=value=>Object.keys(fontStacks).find(key=>key.toLowerCase()===String(value||'').split(',')[0].trim().replace(/["']/g,'').toLowerCase())||'';
   const alignment=value=>['left','center','right','justify'].includes(String(value||'').toLowerCase())?String(value).toLowerCase():'';
@@ -315,6 +315,7 @@
     focusBody();
     document.execCommand('styleWithCSS',false,true);
     document.execCommand('fontName',false,fontStacks[chosen]);
+    document.execCommand('styleWithCSS',false,false);
     capture();changed();
   });
   document.addEventListener('selectionchange',()=>{capture();states();});
