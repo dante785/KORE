@@ -6,7 +6,15 @@ import AuthorBio from '~/components/kore/AuthorBio.astro';
 import { fetchPosts } from '~/utils/blog';
 import { SITE } from 'astrowind:config';
 import { authorEntity, authorId } from '~/utils/author';
-const posts = (await fetchPosts()).slice(0,6);
+const all = await fetchPosts();
+const featured = [1, 2, 3].flatMap(slot => {
+  const candidates = all.filter(post => post.featuredSlot === slot).sort((a,b) =>
+    (b.updateDate ?? b.publishDate).getTime() - (a.updateDate ?? a.publishDate).getTime() || a.slug.localeCompare(b.slug)
+  );
+  return candidates.slice(0,1);
+});
+const featuredIds = new Set(featured.map(post => post.id));
+const posts = all.filter(post => !featuredIds.has(post.id)).slice(0,6);
 const sections = [
   { number:'01', title:'Insights', subtitle:'실무에서 발견한 검색의 구조', description:'Technical SEO, GEO, AI Search, 검색 데이터 분석과 실무 사례.', href:'/blog', label:'SEO / GEO' },
   { number:'02', title:'Research', subtitle:'질문을 검증하는 과정', description:'독립적인 검색 실험, 측정 방법론과 산업 변화에 대한 분석.', href:'/research', label:'EXPERIMENTS' },
@@ -35,6 +43,15 @@ const schema = {
     <p class="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-muted break-keep">검색 기술과 실무에 대한 탐구, 그리고 일과 삶에 관한 개인적인 기록.</p>
     <a href="/blog" class="inline-flex items-center gap-3 mt-9 font-semibold border-b border-current pb-1">Insights 살펴보기 <span aria-hidden="true">↗</span></a>
   </section>
+  {featured.length > 0 && (
+    <section aria-labelledby="featured-heading" class="mx-auto max-w-6xl px-5 sm:px-8 pb-16">
+      <div class="flex items-baseline justify-between gap-4 mb-7">
+        <h2 id="featured-heading" class="text-3xl font-bold tracking-tight">Featured articles</h2>
+        <a href="/blog" class="text-sm text-muted">Insights ↗</a>
+      </div>
+      <ArticleCards posts={featured} />
+    </section>
+  )}
   <section aria-label="콘텐츠 영역" class="mx-auto max-w-6xl px-5 sm:px-8 pb-16">
     <div class="grid sm:grid-cols-3 border-y border-gray-200 dark:border-slate-800">
       {sections.map((item,i) => (
