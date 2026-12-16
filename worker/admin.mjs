@@ -148,18 +148,25 @@ async function handle(req,env){
  }
  if(path==="/admin/save"&&req.method==="POST"){
    const d=readFields(await req.formData());
+   const wantsJson=(req.headers.get("Accept")||"").includes("application/json");
+   const fail=(message,status=400,fields=d)=>wantsJson?json({ok:false,error:message},status):editor(message,fields,status);
    const error=validateFields(d);
-   if(error)return editor(error,d,400);
+   if(error)return fail(error);
    let original={};
    const old=await readFile(env,d.slug);
    if(d.sha){
-     if(!/^[a-f0-9]{40}$/.test(d.sha)||old.status!==200||old.sha!==d.sha)return editor("글이 다른 곳에서 수정되었습니다. 임시저장 후 글 목록에서 다시 열어 주세요.",d,409);
+     if(!/^[a-f0-9]{40}$/.test(d.sha)||old.status!==200||old.sha!==d.sha)return fail("글이 다른 곳에서 수정되었습니다. 임시저장 후 글 목록에서 최신 글을 다시 여세요.",409);
      original=old.parsed.meta;
-     if(d.draft&&original.draft!==true)return editor("이미 발행된 글은 브라우저 임시저장을 이용하세요.",{...d,draft:false},400);
-   }else if(old.status!==404)return editor(old.status===200?"이미 사용 중인 URL입니다.":"GitHub 연결을 확인하세요.",d,409);
+     if(d.draft&&original.draft!==true)return fail("이미 발행된 글은 브라우저 임시저장을 이용하세요.",400,{...d,draft:false});
+   }else if(old.status!==404)return fail(old.status===200?"이미 사용 중인 URL입니다.":"GitHub 연결을 확인하세요.",409);
    const raw=serializePost(d,original);
+   const revision=d.draft?null:new Date(parsePost(raw).meta.updateDate).toISOString();
    const res=await gh(env,postPath(d.slug),{method:"PUT",body:JSON.stringify({message:(d.draft?"Save draft: ":d.sha?"Update article: ":"Publish article: ")+d.slug,content:base64(enc.encode(raw)),branch:"main",...(d.sha?{sha:d.sha}:{})})});
-   if(!res.ok)return editor(await githubWriteError(res),d,502);
+   if(!res.ok)return fail(await githubWriteError(res),502);
+   if(wantsJson){
+     const saved=await res.json().catch(()=>({}));
+     return json({ok:true,draft:d.draft,slug:d.slug,sha:saved.content?.sha||null,revision,url:d.draft?null:"/articles/"+d.slug,editUrl:"/admin/edit?slug="+encodeURIComponent(d.slug)});
+   }
    return html(d.draft?"초안 저장 완료":"발행 요청 완료",'<h1>'+ (d.draft?"초안 저장 완료":"발행 요청 완료")+'</h1><p>GitHub에 저장했습니다. '+(d.draft?"사이트의 공개 목록에서 제외됩니다. 공개 저장소에서는 열람될 수 있습니다.":"Cloudflare 배포가 성공하면 사이트에 표시됩니다.")+'</p>'+toolbar+'<p><a href="/admin/edit?slug='+encodeURIComponent(d.slug)+'">계속 수정</a>'+(!d.draft?' / <a href="/articles/'+escape(d.slug)+'">게시글 보기</a>':'')+'</p>');
  }
  return html("페이지 없음","<h1>페이지를 찾을 수 없습니다.</h1>",404);
