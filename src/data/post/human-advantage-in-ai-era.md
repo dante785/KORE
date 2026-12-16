@@ -9,7 +9,7 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T05:44:06.741Z'
+updateDate: '2026-12-16T05:49:54.462Z'
 featuredSlot: 1
 ---
 
@@ -201,15 +201,11 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-![다음 수의 선택과 전략적 판단을 상징하는 체스판과 체스 기물](https://images.unsplash.com/photo-1663411605301-60a3a93b1567?auto=format&fit=crop&w=1200&q=85)
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 모든 것이 중요하다고 말하는 것은 쉽다.
 
 그중 무엇이 더 중요한 지를 결정하는 것은 어렵다.
 
-전략적 사고란 결국 그 어려움을 회피하지 않는 태도에서 출발한다.
+전략적 사고는 결국 그 어려움을 회피하지 않는 데에서 출발한다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -292,5 +288,9 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 인간은 그 어느 때보다도 인간답게 일해야 한다.
 
 그리고 인간답게 일한다는 것은, 결국 생각하면서 일한다는 것이 아닐까.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+2026.12.16.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
