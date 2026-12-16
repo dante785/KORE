@@ -1,7 +1,7 @@
 ---
 import type { Post } from '~/types';
 import { getPermalink } from '~/utils/permalinks';
-import Image from '~/components/common/Image.astro';
+import CoverImage from '~/components/kore/CoverImage.astro';
 interface Props { posts: Post[]; empty?: string; featuredSlots?: (Post | undefined)[]; }
 const { posts, empty = '아직 발행된 글이 없습니다.', featuredSlots } = Astro.props;
 const cards = featuredSlots ?? posts;
@@ -11,7 +11,7 @@ const cards = featuredSlots ?? posts;
     {cards.map((post, index) => post ? (
       <article class="group border-b border-gray-200 dark:border-slate-700 pb-6">
         <a href={getPermalink(post.permalink, 'post')} class="block">
-          {post.image ? <Image src={post.image} alt={post.imageAlt || ''} width={640} height={360} class="aspect-video w-full object-cover rounded-sm mb-5" /> : <div aria-hidden="true" class="aspect-video bg-slate-100 dark:bg-slate-800 rounded-sm mb-5 flex items-center justify-center"><span class="text-4xl font-bold tracking-tight text-slate-400 dark:text-slate-500">KORE.</span></div>}
+          {post.image ? <CoverImage src={post.image} alt={post.imageAlt || ''} class="aspect-video w-full object-cover rounded-sm mb-5" sizes={featuredSlots ? '(max-width: 767px) calc(100vw - 40px), 360px' : undefined} /> : <div aria-hidden="true" class="aspect-video bg-slate-100 dark:bg-slate-800 rounded-sm mb-5 flex items-center justify-center"><span class="text-4xl font-bold tracking-tight text-slate-400 dark:text-slate-500">KORE.</span></div>}
           <p class="text-xs uppercase tracking-widest font-semibold text-teal-700 dark:text-teal-300">{post.category?.title || 'Insights'}</p>
           <h2 class="mt-3 text-xl font-bold leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-300">{post.title}</h2>
           {post.excerpt && <p class="mt-3 text-sm text-muted leading-relaxed line-clamp-3">{post.excerpt}</p>}
