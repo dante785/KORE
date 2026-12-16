@@ -9,27 +9,17 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T06:11:58.859Z'
+updateDate: '2026-12-16T06:46:55.150Z'
 featuredSlot: 1
 ---
 
 좋은 회사의 기준은 사람마다 다르겠지만,
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 적어도 내게 좋은 회사란 그곳을 떠난 뒤에도
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 그곳에서 배운 방식으로 세상을 바라보게 되는 회사다.
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
+**SEO / GEO 전문 에이전시, 아티언스**는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -39,35 +29,25 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 여러 사정으로 재직 기간은 길지 못했다.
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 그러나 경험의 깊이가 반드시 시간의 길이에 비례하는 것은 아니듯,
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 그곳에서 보낸 시간은 단언컨대 내 인생을 바꾸어 놓았다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
+
+![](/uploads/06be0430-775f-4cc5-b9b9-46c474814306.png)
+
+
 
 누군가에게 일을 배운다는 것은
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 대개 그 일을 더 능숙하게 해내는 방법을 익히는 것을 의미한다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 그러나 일을 통해 어떠한 가치를 추구해야 하는지,
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 무엇을 기준으로 판단해야 하는지를 배운다는 것은 전혀 다른 차원의 경험이다.
 
@@ -75,11 +55,7 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 전자가 직업인으로서의 역량을 키우는 일이라면,
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 후자는 한 인간의 사고체계를 다시 세우는 일에 가깝다.
 
@@ -93,9 +69,7 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-당연한 것들의 어려움
-
-<div class="kore-blank-line" aria-hidden="true"></div>
+**당연한 것들의 어려움**
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -103,17 +77,9 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 역지사지의 자세로 상대의 입장에서 사고하는 것.
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 자신의 언어가 아닌 상대의 눈높이에서 설명하는 것.
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 내가 이해한 바가 상대의 본래 의도와 일치하는지 확인하는 것.
 
@@ -121,23 +87,11 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 재미있는 것은 이 중 어느 하나도 우리가 처음 듣는 이야기가 아니라는 점이다.
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 우리는 어린 시절부터 상대방의 입장에서 생각하라는 가르침을 받아 왔다.
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 그럼에도 어른이 되어 타인과 함께 일하면서 가장 빈번하게 마주하는 문제는
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 서로가 서로를 제대로 이해하지 못했다는 데서 비롯된다.
 
@@ -157,33 +111,17 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-왜 그럴까?
-
-<div class="kore-blank-line" aria-hidden="true"></div>
+**왜 그럴까?**
 
 인간은 타인의 이야기를 들을 때조차
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 상당 부분 자기 자신의 세계 안에서 사고하기 때문이다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 상대의 말을 듣고 있다고 생각하지만,
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 실상은 자신의 경험과 지식을 동원해 그 말을 재해석하고 있는 경우가 많다.
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -191,9 +129,11 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 ![코끼리의 서로 다른 부분을 만지며 각자의 경험으로 전체를 판단하는 사람들](https://upload.wikimedia.org/wikipedia/commons/3/3f/Blind_men_and_elephant.png)
 
-*[Holton-Curry Readers (1914) / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blind_men_and_elephant.png)*
+*\[Holton-Curry Readers (1914) / Wikimedia Commons\](https://commons.wikimedia.org/wiki/File:Blind\_men\_and\_elephant.png)*
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -202,8 +142,6 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 돌이켜 보면 아티언스에서 내가 배웠던 소통의 본질은 화술에 있지 않았다.
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 그것은 오히려 사고의 문제에 가까웠다.
 
@@ -215,8 +153,6 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 상대가 무엇을 말했는지 이해하기 위해서는 그가 처한 상황을 알아야 한다.
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 그리고 그 상황을 이해하려면 잠시나마 내가 바라보던 세계에서 벗어날 수 있어야 한다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
@@ -227,13 +163,7 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 업무에서도 마찬가지다.
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 누군가 보고서를 작성해 달라고 요청했다고 가정해 보자.
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -245,49 +175,21 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 누군가를 설득해야 하는 상황이,
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 해결해야 할 문제가,
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 혹은 내려야 할 의사결정이 존재한다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-같은 보고서 작성 요청에서 산출물 완성과 의사결정 지원이라는 서로 다른 목적을 비교한 그림
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 보고서를 작성하는 데만 집중한다면
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 주어진 데이터를 정리하고 양식에 맞추는 것으로 일을 끝낼 수 있다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
 반면 그 보고서가 필요한 이유를 이해했다면
-
-<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -377,7 +279,7 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 ![기계식 타자기의 활자가 움직이며 문자를 인쇄하는 동작](https://upload.wikimedia.org/wikipedia/commons/1/15/Erika_Typenbewegung_Animation.gif)
 
-*기계식 타자기의 활자 운동. [Phrontis / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Erika_Typenbewegung_Animation.gif), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), 원본 그대로 사용.*
+*기계식 타자기의 활자 운동. \[Phrontis / Wikimedia Commons\](https://commons.wikimedia.org/wiki/File:Erika\_Typenbewegung\_Animation.gif), \[CC BY-SA 3.0\](https://creativecommons.org/licenses/by-sa/3.0/), 원본 그대로 사용.*
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -533,7 +435,7 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 ![아폴로 13호 달 착륙 계획 취소 후 승무원의 귀환을 논의하는 NASA 관제실 관계자들](https://upload.wikimedia.org/wikipedia/commons/d/d7/View_of_Mission_Control_Center_during_the_Apollo_13_emergency_return_%28s70-35368%29.jpg)
 
-*[1970년 4월 16일, 달 착륙에서 승무원의 안전한 귀환으로 목표가 바뀐 아폴로 13호 관제실. NASA Johnson Space Center / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_of_Mission_Control_Center_during_the_Apollo_13_emergency_return_%28s70-35368%29.jpg)*
+*\[1970년 4월 16일, 달 착륙에서 승무원의 안전한 귀환으로 목표가 바뀐 아폴로 13호 관제실. NASA Johnson Space Center / Wikimedia Commons\](https://commons.wikimedia.org/wiki/File:View\_of\_Mission\_Control\_Center\_during\_the\_Apollo\_13\_emergency\_return\_%28s70-35368%29.jpg)*
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
