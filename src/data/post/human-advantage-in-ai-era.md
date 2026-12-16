@@ -9,7 +9,7 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T06:10:55.619Z'
+updateDate: '2026-12-16T06:11:58.859Z'
 featuredSlot: 1
 ---
 
@@ -191,6 +191,12 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+![코끼리의 서로 다른 부분을 만지며 각자의 경험으로 전체를 판단하는 사람들](https://upload.wikimedia.org/wikipedia/commons/3/3f/Blind_men_and_elephant.png)
+
+*[Holton-Curry Readers (1914) / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blind_men_and_elephant.png)*
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
@@ -369,6 +375,12 @@ SEO / GEO 전문 에이전시, 아티언스는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+![기계식 타자기의 활자가 움직이며 문자를 인쇄하는 동작](https://upload.wikimedia.org/wikipedia/commons/1/15/Erika_Typenbewegung_Animation.gif)
+
+*기계식 타자기의 활자 운동. [Phrontis / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Erika_Typenbewegung_Animation.gif), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), 원본 그대로 사용.*
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
@@ -516,6 +528,12 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 좋은 전략은 바로 이러한 질문들 사이에서 탄생한다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+![아폴로 13호 달 착륙 계획 취소 후 승무원의 귀환을 논의하는 NASA 관제실 관계자들](https://upload.wikimedia.org/wikipedia/commons/d/d7/View_of_Mission_Control_Center_during_the_Apollo_13_emergency_return_%28s70-35368%29.jpg)
+
+*[1970년 4월 16일, 달 착륙에서 승무원의 안전한 귀환으로 목표가 바뀐 아폴로 13호 관제실. NASA Johnson Space Center / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_of_Mission_Control_Center_during_the_Apollo_13_emergency_return_%28s70-35368%29.jpg)*
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
