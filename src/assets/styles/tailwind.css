@@ -187,3 +187,31 @@
     --kore-subtitle-gap: 1.125rem;
   }
 }
+
+/* Editorial photo credits are kept visually attached to the image. */
+#main-content .kore-post-body p:has(> img:only-child) {
+  margin-block: 2rem 0;
+}
+#main-content .kore-post-body p > img:only-child {
+  display: block;
+  width: 100%;
+  max-height: 32rem;
+  object-fit: contain;
+  margin-block: 0;
+  box-shadow: none;
+}
+#main-content .kore-post-body p:has(> img:only-child) + p:has(> em:only-child) {
+  margin-block: 0.5rem 1.75rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--aw-color-text-muted);
+  text-align: right;
+}
+#main-content .kore-post-body p:has(> img:only-child) + p:has(> em:only-child) a {
+  color: inherit;
+  font-weight: 400;
+  text-decoration: none;
+}
+#main-content .kore-post-body p:has(> img:only-child) + p:has(> em:only-child) a:hover {
+  text-decoration: underline;
+}
