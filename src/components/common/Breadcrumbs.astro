@@ -34,7 +34,7 @@ const schema = {
 <nav
   aria-label="Breadcrumb"
   class:list={[
-    'text-sm text-muted',
+    'relative z-10 text-sm text-muted',
     bar ? 'max-w-7xl mx-auto w-full px-3 lg:px-6 pt-4 [&>ol]:ml-2 rtl:[&>ol]:ml-0 rtl:[&>ol]:mr-2' : '',
     className,
   ]}
@@ -49,7 +49,8 @@ const schema = {
           {href && index < items.length - 1 ? (
             <a
               href={href}
-              class="inline-flex items-center hover:text-primary hover:underline"
+              data-astro-reload
+              class="inline-flex items-center cursor-pointer hover:text-primary hover:underline focus-visible:underline"
               aria-label={icon ? text : undefined}
             >
               {icon ? <Icon name={icon} class="h-4 w-4" /> : text}
