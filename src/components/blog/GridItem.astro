@@ -2,7 +2,7 @@
 import { APP_BLOG } from 'astrowind:config';
 import type { Post } from '~/types';
 
-import Image from '~/components/common/Image.astro';
+import CoverImage from '~/components/kore/CoverImage.astro';
 
 import { findImage } from '~/utils/images';
 import { getPermalink } from '~/utils/permalinks';
@@ -25,32 +25,10 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
       image &&
         (link ? (
           <a href={link}>
-            <Image
-              src={image}
-              class="w-full md:h-full object-cover rounded shadow-lg bg-gray-400 dark:bg-slate-700"
-              widths={[400, 900]}
-              width={900}
-              height={506}
-              sizes="(max-width: 900px) 400px, 900px"
-              alt={post.title}
-              format="webp"
-              loading="lazy"
-              decoding="async"
-            />
+            <CoverImage src={image} alt={post.imageAlt || ''} class="aspect-video w-full md:h-full object-cover rounded" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 46vw, 300px" />
           </a>
         ) : (
-          <Image
-            src={image}
-            class="w-full md:h-full object-cover rounded shadow-lg bg-gray-400 dark:bg-slate-700"
-            widths={[400, 900]}
-            width={900}
-            height={506}
-            sizes="(max-width: 900px) 400px, 900px"
-            alt={post.title}
-            format="webp"
-            loading="lazy"
-            decoding="async"
-          />
+          <CoverImage src={image} alt={post.imageAlt || ''} class="aspect-video w-full md:h-full object-cover rounded" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 46vw, 300px" />
         ))
     }
   </div>
