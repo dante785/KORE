@@ -2,3 +2,12 @@
 .save-result{width:min(440px,calc(100vw - 32px));border:1px solid #e2e5e8;border-radius:12px;padding:30px 26px 24px;color:#242424;background:#fff;box-shadow:0 18px 65px #0003;max-height:90vh;overflow:auto;text-align:center}.save-result::backdrop{background:#18222970}.save-result h2{font-size:22px;letter-spacing:-.035em;margin:14px 0 8px}.save-result p{margin:0 0 24px;font-size:14px;line-height:1.65;color:#667085;word-break:keep-all;overflow-wrap:anywhere}.result-icon{width:44px;height:44px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:#e9efee;color:#087f75;font-size:24px;font-weight:700}.save-result[data-state=error] .result-icon{background:#fce9e7;color:#b42318}.save-result[data-state=unknown] .result-icon{background:#f3f4f6;color:#64748b}.save-result[data-state=saving] .result-icon,.save-result[data-state=pending] .result-icon{background:transparent;border:3px solid #dcece9;border-top-color:#087f75;animation:kore-spin 1s linear infinite}.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.compose button:disabled{opacity:.5;cursor:not-allowed}@keyframes kore-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.save-result .result-icon{animation:none}}
 
 .visual-body,.preview-modal article{line-height:1.75}.visual-body p:has(>br:only-child),.preview-modal article p:has(>br:only-child){min-height:1.75em;margin:0}
+
+/* Match the public article's heading/body hierarchy in editing and preview. */
+:is(.visual-body,#preview-content) h2 + :is(p,ul,ol,blockquote,pre,table) { margin-block-start: 1.75rem; }
+:is(.visual-body,#preview-content) :is(h3,h4,h5,h6) + :is(p,ul,ol,blockquote,pre,table) { margin-block-start: 1.25rem; }
+:is(.visual-body,#preview-content) p:not(:has(>br:only-child)) + p:not(:has(>br:only-child)) { margin-block-start: .625rem; }
+@media (width < 40rem) {
+  :is(.visual-body,#preview-content) h2 + :is(p,ul,ol,blockquote,pre,table) { margin-block-start: 1.5rem; }
+  :is(.visual-body,#preview-content) :is(h3,h4,h5,h6) + :is(p,ul,ol,blockquote,pre,table) { margin-block-start: 1.125rem; }
+}
