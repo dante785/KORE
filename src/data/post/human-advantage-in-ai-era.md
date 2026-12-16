@@ -9,7 +9,7 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T06:03:44.762Z'
+updateDate: '2026-12-16T06:07:19.320Z'
 featuredSlot: 1
 ---
 
@@ -103,6 +103,12 @@ SEO / GEO 전문 에이전시, **아티언스**는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+![코끼리의 서로 다른 부분을 만지며 각자의 경험으로 전체를 판단하는 사람들, 1914년 출판 삽화](https://upload.wikimedia.org/wikipedia/commons/3/3f/Blind_men_and_elephant.png)
+
+*[각자의 관점에서 전체를 판단하는 우화, Holton-Curry Readers (1914) / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blind_men_and_elephant.png)*
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 돌이켜 보면 아티언스에서 내가 배웠던 소통의 본질은 화술에 있지 않았다.
 
 그것은 오히려 사고의 문제에 가까웠다.
@@ -124,10 +130,6 @@ SEO / GEO 전문 에이전시, **아티언스**는 내게 그런 회사였다.
 요청의 표면에 존재하는 것은 보고서라는 산출물이다.
 
 그러나 그 이면에는 누군가를 설득해야 하는 상황이, 해결해야 할 문제가, 혹은 내려야 할 의사결정이 존재한다.
-
-<div class="kore-blank-line" aria-hidden="true"></div>
-
-![같은 보고서 작성 요청에서 산출물 완성과 의사결정 지원이라는 서로 다른 목적을 비교한 그림](/images/journal/communication-intent.svg)
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -235,7 +237,9 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-![SEO 개선 후보를 사업적 목표와 개발 리소스, 예산과 이해관계에 따라 평가해 실행 우선순위를 정하는 예시](/images/journal/strategic-priority.svg)
+![나무 위 체셔 고양이에게 길을 묻는 앨리스, 존 테니얼의 1865년 삽화](https://upload.wikimedia.org/wikipedia/commons/0/0d/Alice_com_o_Gato_de_Cheshire.jpg)
+
+*[어느 길로 가야 할지는 어디로 가고 싶은지에 달려 있다. John Tenniel, Alice’s Adventures in Wonderland (1865) / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alice_com_o_Gato_de_Cheshire.jpg)*
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
