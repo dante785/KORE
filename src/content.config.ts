@@ -50,8 +50,8 @@ const metadataDefinition = () =>
 const postCollection = defineCollection({
   loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/data/post' }),
   schema: z.object({
-    publishDate: z.date().optional(),
-    updateDate: z.date().optional(),
+    publishDate: z.preprocess((value) => value === '' || value === null ? undefined : value, z.coerce.date().optional()),
+    updateDate: z.preprocess((value) => value === '' || value === null ? undefined : value, z.coerce.date().optional()),
     draft: z.boolean().optional(),
 
     title: z.string(),
