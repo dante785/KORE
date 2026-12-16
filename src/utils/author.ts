@@ -12,7 +12,7 @@ export const authorCareer = [
 ];
 
 export const authorProjects = [
-  { name: '삼성전자', description: 'SEO / GEO' },
+  { name: '삼성전자', description: '글로벌 Monitor / Display SEO / GEO' },
   { name: '직방 / 호갱노노', description: 'Naver SEO 전략 및 운영' },
   { name: '프리윌린', description: 'Naver SEO 전략 및 운영' },
   { name: '파고다어학원', description: 'Naver SEO' },
