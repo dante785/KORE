@@ -95,6 +95,7 @@ const breadcrumbs = [
 
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={articleSchema} />
+  <span hidden data-kore-revision={(post.updateDate ?? post.publishDate).toISOString()} aria-hidden="true"></span>
   <Breadcrumbs bar hideCurrent items={breadcrumbs} />
   <SinglePost post={{ ...post, image: image }} url={url}>
     {post.Content && <post.Content />}
