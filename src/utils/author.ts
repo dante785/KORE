@@ -11,7 +11,12 @@ export const authorCareer = [
   { company: 'KindaGrowth', role: 'SEO Lead', status: '전' },
 ];
 
-export const authorClients = ['삼성전자', '직방', '호갱노노', '프리윌린', '파고다어학원'];
+export const authorProjects = [
+  { name: '삼성전자', description: '글로벌 Monitor / Display Technical SEO' },
+  { name: '직방 / 호갱노노', description: 'Naver SEO 전략 및 운영' },
+  { name: '프리윌린', description: 'Naver SEO 전략 및 운영' },
+  { name: '파고다어학원', description: 'Naver SEO' },
+];
 export const authorUrl = new URL('/about', SITE.site).toString();
 export const authorId = authorUrl + '#person';
 

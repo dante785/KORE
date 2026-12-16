@@ -1,6 +1,5 @@
 ---
-import { authorName, authorKoreanName, authorRole, authorCareer, authorClients } from '~/utils/author';
-
+import { authorName, authorKoreanName, authorRole, authorCareer, authorProjects } from '~/utils/author';
 ---
 
 <section aria-labelledby="author-heading" class="border-t border-gray-200 py-10 sm:py-12 dark:border-slate-800">
@@ -28,10 +27,17 @@ import { authorName, authorKoreanName, authorRole, authorCareer, authorClients }
       <p class="mt-4 text-xs leading-relaxed text-muted">Google / Naver SEO, 검색 전략 수립 및 프로젝트 운영</p>
     </div>
     <div class="min-w-0">
-      <h3 class="mb-3 text-sm font-semibold">주요 고객사</h3>
-      <ul class="flex flex-wrap gap-x-5 gap-y-3 border-y border-gray-200 py-3 text-sm font-medium dark:border-slate-800">
-        {authorClients.map((name) => <li class="whitespace-nowrap">{name}</li>)}
-      </ul>
+      <h3 class="mb-3 text-sm font-semibold">주요 프로젝트</h3>
+      <dl class="divide-y divide-gray-200 border-y border-gray-200 text-sm dark:divide-slate-800 dark:border-slate-800">
+        {
+          authorProjects.map(({ name, description }) => (
+            <div class="grid grid-cols-[minmax(6.75rem,0.8fr)_minmax(0,1.6fr)] items-baseline gap-x-3 py-3">
+              <dt class="font-medium break-keep">{name}</dt>
+              <dd class="leading-relaxed text-muted break-keep">{description}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </div>
 </section>
