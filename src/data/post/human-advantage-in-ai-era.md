@@ -9,7 +9,7 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T05:49:54.462Z'
+updateDate: '2026-12-16T05:52:29.832Z'
 featuredSlot: 1
 ---
 
@@ -255,7 +255,7 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-## 결국, 일을 대하는 태도
+## 인간답게 일한다는 것
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
