@@ -4,7 +4,6 @@ site:
   base: '/'
   trailingSlash: false
 
-
 # Default SEO metadata
 metadata:
   title:
@@ -12,15 +11,15 @@ metadata:
     template: '%s | KORE'
   description: 'Technical SEO, GEO, AI Search의 실무 사례와 검색 데이터 분석, 독립적인 연구를 기록합니다.'
   robots:
-    index: true
+    index: false
     follow: true
   openGraph:
-    site_name: KORE
+    siteName: KORE
     locale: ko_KR
     images:
-      - url: '~/assets/images/default.png'
+      - url: '/og.png'
         width: 1200
-        height: 628
+        height: 630
     type: website
   twitter:
     cardType: summary_large_image

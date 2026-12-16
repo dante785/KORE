@@ -9,6 +9,7 @@ import { getPermalink } from '~/utils/permalinks';
 import { getFormattedDate } from '~/utils/utils';
 
 import type { Post } from '~/types';
+import { authorName, authorKoreanName } from '~/utils/author';
 
 export interface Props {
   post: Post;
@@ -31,9 +32,9 @@ const { post, url } = Astro.props;
             post.updateDate && post.updateDate.getTime() !== post.publishDate.getTime() && (
               <>
                 {' '}
-                ·{' '}
+                /{' '}
                 <span class="inline-block">
-                  Updated <time datetime={post.updateDate.toISOString()}>{getFormattedDate(post.updateDate)}</time>
+                  수정 <time datetime={post.updateDate.toISOString()}>{getFormattedDate(post.updateDate)}</time>
                 </span>
               </>
             )
@@ -42,8 +43,8 @@ const { post, url } = Astro.props;
             post.author && (
               <>
                 {' '}
-                · <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-                <span class="inline-block">{post.author}</span>
+                / <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
+                {post.author === authorName || post.author === authorKoreanName ? <a class="inline-block hover:underline" href="/about">{authorName}</a> : <span class="inline-block">{post.author}</span>}
               </>
             )
           }
@@ -51,7 +52,7 @@ const { post, url } = Astro.props;
             post.category && (
               <>
                 {' '}
-                ·{' '}
+                /{' '}
                 <a class="hover:underline inline-block" href={getPermalink(post.category.slug, 'category')}>
                   {post.category.title}
                 </a>
@@ -61,7 +62,7 @@ const { post, url } = Astro.props;
           {
             post.readingTime && (
               <>
-                &nbsp;· <span>{post.readingTime}</span> min read
+                &nbsp;/ <span>{post.readingTime}</span>분 소요
               </>
             )
           }

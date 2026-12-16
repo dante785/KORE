@@ -5,14 +5,13 @@ import merge from 'lodash.merge';
 import type { ImageMetadata } from 'astro';
 import Layout from '~/layouts/PageLayout.astro';
 import SinglePost from '~/components/blog/SinglePost.astro';
-import ToBlogLink from '~/components/blog/ToBlogLink.astro';
+import AuthorBio from '~/components/kore/AuthorBio.astro';
+import { authorName, authorId, authorUrl, authorKoreanName } from '~/utils/author';
 
-import { getCanonical, getPermalink, getBlogPermalink } from '~/utils/permalinks';
+import { getCanonical, getPermalink } from '~/utils/permalinks';
 import {
   getStaticPathsBlogPost,
   blogPostRobots,
-  isBlogListRouteEnabled,
-  isBlogCategoryRouteEnabled,
 } from '~/utils/blog';
 import { findImage } from '~/utils/images';
 import { truncateAtWord } from '~/utils/utils';
@@ -61,6 +60,10 @@ const metadata = merge(
   { ...(post?.metadata ? { ...post.metadata, canonical: post.metadata?.canonical || url } : {}) }
 ) as MetaData;
 
+const isKoreAuthor = post.author === authorName || post.author === authorKoreanName;
+const section = post.category?.slug === 'research' ? 'Research' : post.category?.slug === 'journal' ? 'Journal' : 'Insights';
+const sectionUrl = section === 'Research' ? '/research' : section === 'Journal' ? '/journal' : '/blog';
+
 const imageUrl = typeof image === 'string' ? image : image?.src;
 
 // Article structured data. The breadcrumb trail below carries its own BreadcrumbList.
@@ -71,8 +74,12 @@ const articleSchema = {
   description: post.excerpt,
   datePublished: post.publishDate.toISOString(),
   dateModified: (post.updateDate ?? post.publishDate).toISOString(),
-  ...(post.author ? { author: { '@type': 'Person', name: post.author } } : {}),
-  publisher: { '@type': 'Organization', name: SITE?.name },
+  author: isKoreAuthor
+    ? { '@type': 'Person', '@id': authorId, name: authorName, alternateName: authorKoreanName, url: authorUrl }
+    : { '@type': 'Person', name: post.author },
+  publisher: { '@type': 'Person', '@id': authorId, name: authorName, url: authorUrl },
+  isPartOf: { '@id': SITE.site + '/#website' },
+  inLanguage: 'ko-KR',
   ...(imageUrl ? { image: imageUrl.startsWith('http') ? imageUrl : new URL(imageUrl, Astro.site).toString() } : {}),
   ...(post.category ? { articleSection: post.category.title } : {}),
   ...(post.tags?.length ? { keywords: post.tags.map((tag) => tag.title).join(', ') } : {}),
@@ -80,11 +87,8 @@ const articleSchema = {
 };
 
 const breadcrumbs = [
-  { text: 'Home', href: getPermalink('/') },
-  ...(isBlogListRouteEnabled ? [{ text: 'Blog', href: getBlogPermalink() }] : []),
-  ...(post.category && isBlogCategoryRouteEnabled
-    ? [{ text: post.category.title, href: getPermalink(post.category.slug, 'category') }]
-    : []),
+  { text: '홈', href: getPermalink('/') },
+  { text: section, href: sectionUrl },
   { text: post.title },
 ];
 ---
@@ -95,6 +99,7 @@ const breadcrumbs = [
   <SinglePost post={{ ...post, image: image }} url={url}>
     {post.Content && <post.Content />}
   </SinglePost>
-  <ToBlogLink />
+  {isKoreAuthor && <div class="mx-auto max-w-3xl px-6"><AuthorBio /></div>}
+  <div class="mx-auto max-w-3xl px-6 pb-12"><a href={sectionUrl} class="underline underline-offset-4">{section} 목록으로 돌아가기</a></div>
   <RelatedPosts post={post} />
 </Layout>

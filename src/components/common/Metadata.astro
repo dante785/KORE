@@ -92,12 +92,7 @@ const seoProps: SEOProps = {
   title: title || METADATA?.title?.default || '',
   titleTemplate: ignoreTitleTemplate ? '%s' : METADATA?.title?.template || '%s',
   canonical: canonical,
-  noindex:
-    typeof robots?.index !== 'undefined'
-      ? !robots.index
-      : typeof METADATA?.robots?.index !== 'undefined'
-        ? !METADATA.robots.index
-        : true,
+  noindex: METADATA?.robots?.index !== true || robots?.index === false,
   nofollow:
     typeof robots?.follow !== 'undefined'
       ? !robots.follow

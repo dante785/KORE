@@ -49,7 +49,18 @@ export default defineConfig({
   ],
 
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (page) => {
+        const pathname = new URL(page).pathname.replace(/\/+$/, '') || '/';
+        return pathname !== '/404' && pathname !== '/404.html' && pathname !== '/og.png' &&
+          pathname !== '/tag' && !pathname.startsWith('/tag/');
+      },
+      serialize: (item) => {
+        const url = new URL(item.url);
+        if (url.pathname !== '/') url.pathname = url.pathname.replace(/\/+$/, '');
+        return { ...item, url: url.toString() };
+      },
+    }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.

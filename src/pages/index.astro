@@ -5,13 +5,27 @@ import ArticleCards from '~/components/kore/ArticleCards.astro';
 import AuthorBio from '~/components/kore/AuthorBio.astro';
 import { fetchPosts } from '~/utils/blog';
 import { SITE } from 'astrowind:config';
+import { authorEntity, authorId } from '~/utils/author';
 const posts = (await fetchPosts()).slice(0,6);
 const sections = [
   { number:'01', title:'Insights', subtitle:'실무에서 발견한 검색의 구조', description:'Technical SEO, GEO, AI Search, 검색 데이터 분석과 실무 사례.', href:'/blog', label:'SEO / GEO' },
   { number:'02', title:'Research', subtitle:'질문을 검증하는 과정', description:'독립적인 검색 실험, 측정 방법론과 산업 변화에 대한 분석.', href:'/research', label:'EXPERIMENTS' },
   { number:'03', title:'Journal', subtitle:'일과 삶에 관한 개인적인 기록', description:'커리어, 가치관, 일상에서 발견한 생각들.', href:'/journal', label:'PERSONAL NOTES' },
 ];
-const schema = { '@context':'https://schema.org', '@type':'WebSite', '@id': SITE.site+'/#website', name:SITE.name, url:SITE.site, inLanguage:'ko-KR' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': SITE.site + '/#website',
+      name: SITE.name,
+      url: SITE.site + '/',
+      inLanguage: 'ko-KR',
+      publisher: { '@id': authorId },
+    },
+    authorEntity,
+  ],
+};
 ---
 <Layout metadata={{ title: 'KORE | SEO, GEO & Journal', ignoreTitleTemplate: true }}>
   <StructuredData slot="head" schema={schema} />
