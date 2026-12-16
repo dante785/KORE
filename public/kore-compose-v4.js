@@ -229,27 +229,15 @@
     }
     choosingTypography=false;capture();changed();
   }
-  function chooseSection(){
-    const sec=form.querySelector('[name=editor-section]:checked')?.value||'';
-    for(const field of form.querySelectorAll('[data-topic-section]')){field.disabled=field.dataset.topicSection!==sec;field.hidden=field.disabled;}
-    const choice=form.querySelector('[name=topic-Insights]:checked')?.value;
-    const custom=document.querySelector('#custom-category');
-    custom.disabled=sec!=='Insights'||choice!=='__custom';custom.hidden=custom.disabled;
-    form.elements.category.value=sec==='Insights'?(choice==='__custom'?custom.value:choice||''):sec;
-  }
   function selectedTags(){
-    const sec=form.querySelector('[name=editor-section]:checked')?.value;
-    const tags=form.elements.tags.value.split(',').map(x=>x.trim()).filter(Boolean);
-    const extra=sec&&sec!=='Insights'?[...form.querySelectorAll('[name="topic-'+sec+'"]:checked')].map(x=>x.value):[];
-    const allTopics=sec&&sec!=='Insights'?[...form.querySelectorAll('[data-topic-section="'+sec+'"] input[type=checkbox]')].map(x=>x.value):[];
-    return [...new Set([...tags.filter(t=>!allTopics.includes(t)),...extra])].join(', ');
+    return [...new Set(form.elements.tags.value.split(',').map(x=>x.trim()).filter(Boolean))].join(', ');
   }
-  function showPanel(){chooseSection();panel.hidden=false;shade.hidden=false;panel.querySelector('input[type=radio]')?.focus();}
+  function showPanel(){panel.hidden=false;shade.hidden=false;panel.querySelector('input[type=radio]')?.focus();}
   function closePanel(){panel.hidden=true;shade.hidden=true;}
   function preview(){sync();const dest=document.querySelector('#preview-content');dest.replaceChildren(node('h1',title.value),Object.assign(node('p',form.elements.excerpt.value),{className:'preview-excerpt'}));dest.append(...[...body.childNodes].map(n=>n.cloneNode(true)));modal.hidden=false;}
   function snapshot(){sync();const data={};for(const f of form.elements)if(f.name&&f.type!=='file'&&f.type!=='submit'&&f.type!=='button'){if(f.type==='radio'){if(f.checked)data[f.name]=f.value;}else if(f.type==='checkbox'){if(f.name.startsWith('topic-')){if(f.checked)(data[f.name]||=[]).push(f.value);}else data[f.name]=f.checked;}else data[f.name]=f.value;}return data;}
   function local(){try{localStorage.setItem(draftKey,JSON.stringify(snapshot()));message('임시저장 완료');}catch{message('임시저장 실패: 브라우저 저장 공간을 확인하세요.');}}
-  function restore(){try{const data=JSON.parse(localStorage.getItem(draftKey)||'null');if(!data){message('저장된 글이 없습니다.');return;}if(!confirm('현재 내용을 임시저장된 글로 바꿀까요?'))return;for(const f of form.elements){if(!f.name||f.name==='sha'||f.name==='intent'||f.name==='slug'&&form.elements.sha)continue;if(!(f.name in data)){if(f.type==='checkbox'||f.type==='radio')f.checked=false;continue;}const v=data[f.name];if(f.type==='radio')f.checked=f.value===v;else if(f.type==='checkbox')f.checked=Array.isArray(v)?v.includes(f.value):Boolean(v);else if(f.type!=='file')f.value=v;}const custom=document.querySelector('#custom-category');if(data.category)custom.value=data.category;renderMarkdown(source.value,body);dirty=false;chooseSection();resizeTitle();sync();message('임시저장 불러오기 완료');}catch{message('임시저장 내용을 읽을 수 없습니다.');}}
+  function restore(){try{const data=JSON.parse(localStorage.getItem(draftKey)||'null');if(!data){message('저장된 글이 없습니다.');return;}if(!confirm('현재 내용을 임시저장된 글로 바꿀까요?'))return;for(const f of form.elements){if(!f.name||f.name==='sha'||f.name==='intent'||f.name==='slug'&&form.elements.sha)continue;if(!(f.name in data)){if(f.type==='checkbox'||f.type==='radio')f.checked=false;continue;}const v=data[f.name];if(f.type==='radio')f.checked=f.value===v;else if(f.type==='checkbox')f.checked=Array.isArray(v)?v.includes(f.value):Boolean(v);else if(f.type!=='file')f.value=v;}if(data.category&&!['Insights','Tips','Industry News','Journal'].includes(data.category)){form.elements.category.value='Insights';const tags=form.elements.tags.value.split(',').map(x=>x.trim()).filter(Boolean);if(data.category!=='Research')tags.push(data.category);form.elements.tags.value=[...new Set(tags)].join(', ');}renderMarkdown(source.value,body);dirty=false;resizeTitle();sync();message('임시저장 불러오기 완료');}catch{message('임시저장 내용을 읽을 수 없습니다.');}}
   async function upload(image,destination){
     if(!image||uploading)return;
     if(image.size>8*1024*1024){message('8MB 이하의 사진을 선택하세요.');return;}
@@ -305,7 +293,7 @@
   async function submitArticle(e){
     e.preventDefault();
     if(saving||uploading){message('진행 중인 작업이 완료된 후 저장하세요.');return;}
-    chooseSection();sync();
+    sync();
     if(!form.elements.category.value&&form.elements.intent.value!=='draft'){
       showPanel();result('error','발행할 수 없습니다','게시 영역과 세부 주제를 선택하세요.');return;
     }
@@ -390,12 +378,10 @@
   body.addEventListener('paste',e=>{e.preventDefault();const image=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(image){void upload(image,'body');return;}document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));changed();});
   body.addEventListener('drop',e=>{e.preventDefault();const img=[...e.dataTransfer.files].find(f=>f.type.startsWith('image/'));if(img)void upload(img,'body');});
   file.addEventListener('change',()=>{const f=file.files[0];file.value='';void upload(f,uploadTarget);});
-  form.addEventListener('change',e=>{if(e.target.name==='editor-section'||e.target.name.startsWith('topic-'))chooseSection();});
-  document.querySelector('#custom-category').addEventListener('input',chooseSection);
   shade.addEventListener('click',closePanel);
   form.addEventListener('submit',submitArticle);
   form.addEventListener('invalid',e=>{if(panel.contains(e.target))showPanel();},true);
   panel.querySelector('button[type=submit]').addEventListener('click',()=>{form.elements.intent.value='publish';});
-  renderMarkdown(source.value,body);resizeTitle();chooseSection();sync();
+  renderMarkdown(source.value,body);resizeTitle();sync();
   if(document.querySelector('.compose-error')){showPanel();result('error','저장 실패',document.querySelector('.compose-error').textContent);}
 })();
