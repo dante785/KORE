@@ -19,10 +19,10 @@ export interface Props {
 const { post, url } = Astro.props;
 ---
 
-<section class="py-8 sm:py-16 lg:py-20 mx-auto">
+<section class="py-8 sm:py-12 mx-auto">
   <article>
     <header class="intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-      <div class="flex justify-between flex-col sm:flex-row max-w-3xl mx-auto mt-0 mb-2 px-4 sm:px-6 sm:items-center">
+      <div class="flex justify-between flex-col sm:flex-row max-w-3xl mx-auto mt-0 mb-3 px-6 sm:items-center kore-post-meta">
         <p>
           <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
           <time datetime={post.publishDate.toISOString()} class="inline-block"
@@ -70,12 +70,12 @@ const { post, url } = Astro.props;
       </div>
 
       <h1
-        class="px-4 sm:px-6 max-w-3xl mx-auto text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading"
+        class="px-6 max-w-3xl mx-auto font-bold font-heading kore-post-title"
       >
         {post.title}
       </h1>
       <p
-        class="max-w-3xl mx-auto mt-4 mb-8 px-4 sm:px-6 text-xl md:text-2xl text-muted dark:text-slate-400 text-pretty"
+        class="max-w-3xl mx-auto mt-3 mb-6 px-6 text-muted dark:text-slate-400 kore-post-excerpt"
       >
         {post.excerpt}
       </p>
@@ -95,14 +95,14 @@ const { post, url } = Astro.props;
             decoding="async"
           />
         ) : (
-          <div class="max-w-3xl mx-auto px-4 sm:px-6">
+          <div class="max-w-3xl mx-auto px-6">
             <div class="border-t dark:border-slate-700" />
           </div>
         )
       }
     </header>
     <div
-      class="mx-auto px-6 sm:px-6 max-w-3xl prose lg:prose-xl dark:prose-invert dark:prose-headings:text-slate-300 prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tighter prose-headings:font-bold prose-a:text-primary dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg mt-8 prose-headings:scroll-mt-[80px] prose-li:my-0"
+      class="mx-auto px-6 max-w-3xl prose dark:prose-invert dark:prose-headings:text-slate-300 prose-headings:font-heading prose-headings:font-bold prose-a:text-primary dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg mt-6 prose-headings:scroll-mt-[80px] kore-post-body"
     >
       <slot />
     </div>
@@ -112,3 +112,29 @@ const { post, url } = Astro.props;
     </div>
   </article>
 </section>
+
+<style>
+  .kore-post-meta { font-size: 13px; line-height: 1.6; color: var(--aw-color-text-muted); }
+  .kore-post-title, .kore-post-excerpt, .kore-post-body {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    letter-spacing: -0.025em;
+  }
+  .kore-post-title { font-size: clamp(25px, 3.3vw, 34px); line-height: 1.36; text-wrap: balance; }
+  .kore-post-excerpt { font-size: 17px; line-height: 1.65; text-wrap: pretty; }
+  .kore-post-body { font-size: 16px; line-height: 1.75; max-width: 48rem; }
+  .kore-post-body :global(p) { margin-block: 0 1em; }
+  .kore-post-body :global(h2) { font-size: 24px; line-height: 1.4; letter-spacing: -0.035em; margin: 1.9em 0 0.65em; text-wrap: balance; }
+  .kore-post-body :global(h3) { font-size: 20px; line-height: 1.45; margin: 1.5em 0 0.55em; }
+  .kore-post-body :global(h4) { font-size: 17px; line-height: 1.5; margin: 1.4em 0 0.5em; }
+  .kore-post-body :global(ul), .kore-post-body :global(ol) { margin-block: 0.8em 1em; }
+  .kore-post-body :global(li) { margin-block: 0.25em; }
+  .kore-post-body :global(pre) { word-break: normal; overflow-wrap: normal; letter-spacing: normal; overflow-x: auto; }
+  .kore-post-body :global(code) { letter-spacing: normal; }
+  .kore-post-body :global(a) { overflow-wrap: anywhere; }
+  @media (max-width: 639px) {
+    .kore-post-excerpt { font-size: 15px; }
+    .kore-post-body :global(h2) { font-size: 21px; }
+    .kore-post-body :global(h3) { font-size: 18px; }
+  }
+</style>
