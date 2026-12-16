@@ -28,5 +28,4 @@
   .format-tools .align-tool { min-width: 30px; }
 }
 
-.format-tools #font-size { width: 66px; min-width: 0; padding: 6px 5px; font-size: 13px; }
-.format-tools #font-size-apply { font-size: 12px; padding: 6px; border: 1px solid var(--line); }
+.format-tools #font-size { width: 86px; min-width: 76px; padding: 6px 5px; font-size: 13px; }

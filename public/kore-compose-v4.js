@@ -48,14 +48,13 @@
   const fontKey=value=>Object.keys(fontStacks).find(key=>key.toLowerCase()===String(value||'').split(',')[0].trim().replace(/["']/g,'').toLowerCase())||'';
   const alignment=value=>['left','center','right','justify'].includes(String(value||'').toLowerCase())?String(value).toLowerCase():'';
   const fontSize=value=>{const m=/^(\d+(?:\.\d+)?)px$/.exec(String(value||''));return m&&Number(m[1])>=8&&Number(m[1])<=128?Number(m[1])+'px':'';};
-  let pendingSize=16;
-  const normalizeSizes=()=>{for(const f of body.querySelectorAll('font[size="7"]')){f.style.fontSize=pendingSize+'px';f.removeAttribute('size');}};
+  let choosingTypography=false;
   const hasTypography=n=>n.nodeType===Node.ELEMENT_NODE&&(
     Boolean(fontKey(n.style?.fontFamily||n.getAttribute('face'))||alignment(n.style?.textAlign||n.getAttribute('align'))||fontSize(n.style?.fontSize))||
     Array.from(n.children).some(hasTypography));
   const richTags=new Set(['p','div','h2','h3','h4','h5','h6','span','font','strong','b','em','i','s','strike','del','u','br','a','img','ul','ol','li','blockquote','pre','code','table','thead','tbody','tfoot','tr','th','td','hr']);
   function safeRich(n){
-    if(n.nodeType===Node.TEXT_NODE)return document.createTextNode(n.textContent);
+    if(n.nodeType===Node.TEXT_NODE)return document.createTextNode(n.textContent.replace(/\u200b/g,''));
     if(n.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
     const tag=n.tagName.toLowerCase();
     if(['script','style','iframe','object','embed','svg','math','template'].includes(tag))return document.createDocumentFragment();
@@ -136,7 +135,7 @@
   }
   const escapeMd=s=>s.replace(/\\/g,'\\\\').replace(/([*_[\]~\x60])/g,'\\$1');
   function md(n){
-    if(n.nodeType===Node.TEXT_NODE)return escapeMd(n.textContent);
+    if(n.nodeType===Node.TEXT_NODE)return escapeMd(n.textContent.replace(/\u200b/g,''));
     if(n.nodeType!==Node.ELEMENT_NODE)return '';
     const tag=n.tagName.toLowerCase(), inner=()=>Array.from(n.childNodes).map(md).join('');
     if(hasTypography(n))return richMarkdown(n);
@@ -170,12 +169,66 @@
     source.value=chunks.map((chunk,i)=>chunk.startsWith('\n\n')&&chunks[i-1]?.endsWith('\n\n')?chunk.slice(2):chunk).join('').trim();
   }document.querySelector('#compose-count').textContent=(body.innerText||'').length+'자';}
   function resizeTitle(){title.style.height='auto';title.style.height=Math.max(50,title.scrollHeight)+'px';}
-  function capture(){const s=getSelection();if(s?.rangeCount&&body.contains(s.anchorNode)&&body.contains(s.focusNode))savedRange=s.getRangeAt(0).cloneRange();}
-  function focusBody(){body.focus();const s=getSelection();if(savedRange&&body.contains(savedRange.commonAncestorContainer)){s.removeAllRanges();s.addRange(savedRange);}else{const r=document.createRange();r.selectNodeContents(body);r.collapse(false);s.removeAllRanges();s.addRange(r);}}
+  function capture(){if(choosingTypography)return;const s=getSelection();if(s?.rangeCount&&body.contains(s.anchorNode)&&body.contains(s.focusNode))savedRange=s.getRangeAt(0).cloneRange();}
+  function focusBody(){const previous=savedRange?.cloneRange();body.focus();const s=getSelection();if(previous&&body.contains(previous.commonAncestorContainer)){s.removeAllRanges();s.addRange(previous);}else{const r=document.createRange();r.selectNodeContents(body);r.collapse(false);s.removeAllRanges();s.addRange(r);}}
   function insert(n){focusBody();const s=getSelection();if(!s.rangeCount)return;const r=s.getRangeAt(0);r.deleteContents();r.insertNode(n);r.setStartAfter(n);r.collapse(true);s.removeAllRanges();s.addRange(r);capture();changed();}
-  function changed(){normalizeSizes();dirty=true;sync();states();}
+  function changed(){dirty=true;sync();states();}
   const toggleCmds=['bold','italic','strikeThrough','insertUnorderedList','insertOrderedList','justifyLeft','justifyCenter','justifyRight','justifyFull'];
-  function states(){const s=getSelection();if(!s||!body.contains(s.anchorNode))return;for(const cmd of toggleCmds){const b=form.querySelector('[data-cmd="'+cmd+'"]');b?.setAttribute('aria-pressed',String(document.queryCommandState(cmd)));}const block=String(document.queryCommandValue('formatBlock')||'p').replace(/[<>]/g,'').toLowerCase();const sel=document.querySelector('#paragraph-style');if([...sel.options].some(o=>o.value===block))sel.value=block;const font=document.querySelector('#font-family');const key=fontKey(document.queryCommandValue('fontName'));if(font&&key)font.value=key;const size=document.querySelector('#font-size');if(size&&document.activeElement!==size){const anchor=s.anchorNode.nodeType===Node.ELEMENT_NODE?s.anchorNode:s.anchorNode.parentElement;const computed=parseFloat(getComputedStyle(anchor).fontSize);if(Number.isFinite(computed))size.value=String(Math.max(8,Math.min(128,Math.round(computed))));}}
+  function states(){
+    const s=getSelection();
+    if(choosingTypography||!s?.anchorNode||!body.contains(s.anchorNode)||document.activeElement!==body)return;
+    for(const cmd of toggleCmds){const b=form.querySelector('[data-cmd="'+cmd+'"]');b?.setAttribute('aria-pressed',String(document.queryCommandState(cmd)));}
+    const block=String(document.queryCommandValue('formatBlock')||'p').replace(/[<>]/g,'').toLowerCase();
+    const sel=document.querySelector('#paragraph-style');if([...sel.options].some(o=>o.value===block))sel.value=block;
+    const font=document.querySelector('#font-family'),size=document.querySelector('#font-size');
+    const anchor=s.anchorNode.nodeType===Node.ELEMENT_NODE?s.anchorNode:s.anchorNode.parentElement;
+    const computed=getComputedStyle(anchor);
+    if(font)font.value=fontKey(computed.fontFamily);
+    if(size){const px=Math.round(parseFloat(computed.fontSize));size.value=px>=8&&px<=128?String(px):'';}
+  }
+  // Keep the selection intact across native dropdown focus and apply exact CSS to text nodes.
+  function applyTypography(property,value){
+    focusBody();
+    const selection=getSelection();
+    if(!selection?.rangeCount){choosingTypography=false;return;}
+    const range=selection.getRangeAt(0).cloneRange();
+    const collapsed=range.collapsed;
+    if(collapsed){
+      const anchor=range.startContainer.nodeType===Node.ELEMENT_NODE?range.startContainer:range.startContainer.parentElement;
+      const block=anchor.closest('p,div,h1,h2,h3,h4,h5,h6,li,blockquote,td,th,pre');
+      if(block&&block!==body&&body.contains(block)&&block.textContent.replace(/\u200b/g,'').trim()){
+        range.selectNodeContents(block);
+      }else{
+        const span=node('span');span.style[property]=value;
+        span.append(document.createTextNode('\u200b'));
+        range.insertNode(span);range.setStart(span.firstChild,1);range.collapse(true);
+        selection.removeAllRanges();selection.addRange(range);
+        choosingTypography=false;capture();changed();return;
+      }
+    }
+    const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),segments=[];
+    while(walker.nextNode()){
+      const text=walker.currentNode;if(!text.length||!range.intersectsNode(text))continue;
+      const start=text===range.startContainer?range.startOffset:0;
+      const end=text===range.endContainer?range.endOffset:text.length;
+      if(end>start)segments.push({text,start,end});
+    }
+    const spans=[];
+    for(const {text,start,end} of segments){
+      if(end<text.length)text.splitText(end);
+      const part=start?text.splitText(start):text;
+      const span=node('span');span.style[property]=value;
+      part.replaceWith(span);span.append(part);spans.push(span);
+    }
+    if(spans.length){
+      const next=document.createRange();
+      next.setStart(spans[0].firstChild,0);
+      const last=spans[spans.length-1].firstChild;next.setEnd(last,last.length);
+      if(collapsed)next.collapse(false);
+      selection.removeAllRanges();selection.addRange(next);
+    }
+    choosingTypography=false;capture();changed();
+  }
   function chooseSection(){
     const sec=form.querySelector('[name=editor-section]:checked')?.value||'';
     for(const field of form.querySelectorAll('[data-topic-section]')){field.disabled=field.dataset.topicSection!==sec;field.hidden=field.disabled;}
@@ -314,19 +367,22 @@
   form.addEventListener('mousedown',e=>{if(e.target.closest('.compose-tools button,.format-tools button'))e.preventDefault();});
   form.addEventListener('click',e=>{const b=e.target.closest('button[data-cmd]');if(b)perform(b.dataset.cmd);});
   document.querySelector('#paragraph-style').addEventListener('change',e=>{focusBody();document.execCommand('formatBlock',false,e.target.value);capture();changed();});
-  document.querySelector('#font-family').addEventListener('change',e=>{
+  const fontSelect=document.querySelector('#font-family'),sizeSelect=document.querySelector('#font-size');
+  for(const control of [fontSelect,sizeSelect]){
+    control.addEventListener('pointerdown',()=>{capture();choosingTypography=true;});
+    control.addEventListener('focus',()=>{choosingTypography=true;});
+    control.addEventListener('blur',()=>{choosingTypography=false;});
+  }
+  fontSelect.addEventListener('change',e=>{
     const chosen=e.target.value;
-    if(!fontStacks[chosen])return;
-    focusBody();
-    document.execCommand('styleWithCSS',false,false);
-    document.execCommand('fontName',false,chosen);
-    for(const f of body.querySelectorAll('font[face]')){const key=fontKey(f.getAttribute('face'));if(key){f.style.fontFamily=fontStacks[key];f.removeAttribute('face');}}
-    capture();changed();
+    if(fontStacks[chosen])applyTypography('fontFamily',fontStacks[chosen]);
+    else choosingTypography=false;
   });
-  const sizeInput=document.querySelector('#font-size');
-  function applySize(){const size=Number(sizeInput.value);if(!Number.isInteger(size)||size<8||size>128){message('글자 크기는 8~128px로 입력하세요.');return;}pendingSize=size;focusBody();document.execCommand('styleWithCSS',false,false);document.execCommand('fontSize',false,'7');normalizeSizes();capture();changed();sizeInput.value=String(size);}
-  document.querySelector('#font-size-apply').addEventListener('click',applySize);
-  sizeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applySize();}});
+  sizeSelect.addEventListener('change',e=>{
+    const size=Number(e.target.value);
+    if(Number.isInteger(size)&&size>=8&&size<=128)applyTypography('fontSize',size+'px');
+    else choosingTypography=false;
+  });
   document.addEventListener('selectionchange',()=>{capture();states();});
   body.addEventListener('focus',()=>{try{document.execCommand('defaultParagraphSeparator',false,'p');}catch{/* Optional operation failed; continue with the remaining workflow. */}});
   body.addEventListener('input',changed);
