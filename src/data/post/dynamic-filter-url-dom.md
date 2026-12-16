@@ -9,7 +9,7 @@ tags:
   - Crawling
   - Rendering
 author: Choi Korea
-updateDate: '2026-12-16T04:35:14.843Z'
+updateDate: '2026-12-16T04:36:27.972Z'
 ---
 
 동적 필터가 적용된 페이지의 Technical SEO를 진단할 때에는
