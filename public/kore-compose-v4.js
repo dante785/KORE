@@ -134,6 +134,14 @@
     }
   }
   const escapeMd=s=>s.replace(/\\/g,'\\\\').replace(/([*_[\]~\x60])/g,'\\$1');
+  // CommonMark delimiters cannot enclose leading or trailing whitespace.
+  function wrapEmphasis(value,marker){
+    const leading=value.match(/^\s*/u)[0];
+    const rest=value.slice(leading.length);
+    const trailing=rest.match(/\s*$/u)[0];
+    const core=rest.slice(0,rest.length-trailing.length);
+    return core?leading+marker+core+marker+trailing:value;
+  }
   function md(n){
     if(n.nodeType===Node.TEXT_NODE)return escapeMd(n.textContent.replace(/\u200b/g,''));
     if(n.nodeType!==Node.ELEMENT_NODE)return '';
@@ -142,9 +150,9 @@
     if(tag==='br')return '<br>';
     if(tag==='img'){const url=safeUrl(n.dataset.savedSrc||n.getAttribute('src')||'');return url?'!['+escapeMd(n.alt)+']('+url.replace(/\)/g,'%29')+')':'';}
     if(tag==='a'){const url=safeUrl(n.dataset.originalHref||n.getAttribute('href')||'');return url?'['+inner()+']('+url.replace(/\)/g,'%29')+')':inner();}
-    if(['b','strong'].includes(tag))return '**'+inner()+'**';
-    if(['i','em'].includes(tag))return '*'+inner()+'*';
-    if(['s','strike','del'].includes(tag))return '~~'+inner()+'~~';
+    if(['b','strong'].includes(tag))return wrapEmphasis(inner(),'**');
+    if(['i','em'].includes(tag))return wrapEmphasis(inner(),'*');
+    if(['s','strike','del'].includes(tag))return wrapEmphasis(inner(),'~~');
     if(tag==='pre'){const raw=n.textContent.replace(/\n$/,'');let fence='~~~';while(raw.includes(fence))fence+='~';const lang=(n.querySelector('code')?.dataset.language||'').replace(/[^a-zA-Z0-9_+-]/g,'');return '\n\n'+fence+lang+'\n'+raw+'\n'+fence+'\n\n';}
     if(tag==='code'){let fence='\x60';while(n.textContent.includes(fence))fence+='\x60';return fence+n.textContent+fence;}
     if(/^h[1-6]$/.test(tag))return '\n\n'+'#'.repeat(Math.max(2,Number(tag[1])))+' '+inner().trim()+'\n\n';
