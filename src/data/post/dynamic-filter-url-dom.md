@@ -9,7 +9,7 @@ tags:
   - Crawling
   - Rendering
 author: Choi Korea
-updateDate: '2026-12-16T05:44:48.517Z'
+updateDate: '2026-12-16T05:50:11.833Z'
 ---
 
 동적 필터가 적용된 페이지의 Technical SEO를 진단할 때에는
@@ -236,7 +236,7 @@ Google 의 링크 가이드에서도 URL 발견을 위해
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-<div class="kore-blank-line" aria-hidden="true"></div>
+2026.12.16.
 
 ## 참고 자료
 
