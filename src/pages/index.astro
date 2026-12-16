@@ -58,13 +58,13 @@ const schema = {
       ))}
     </nav>
   </section>
-  <section aria-labelledby="featured-heading" class="mx-auto max-w-6xl px-5 sm:px-8 pb-12">
+  {featured.length > 0 && <section aria-labelledby="featured-heading" class="mx-auto max-w-6xl px-5 sm:px-8 pb-12">
     <div class="flex items-baseline justify-between gap-4 mb-7">
       <h2 id="featured-heading" class="text-3xl font-bold tracking-tight">Featured Post</h2>
       <a href="/blog" class="text-sm text-muted">Insights ↗</a>
     </div>
     <ArticleCards posts={featured} featuredSlots={featuredSlots} />
-  </section>
+  </section>}
   <section class="mx-auto max-w-6xl px-5 sm:px-8 pb-20">
     <div class="flex justify-between items-baseline gap-4 mb-7"><h2 class="text-3xl font-bold tracking-tight">Latest articles</h2><a href="/blog" class="text-sm text-muted">Insights ↗</a></div>
     <ArticleCards posts={posts} empty="새로운 글을 준비하고 있습니다." />
