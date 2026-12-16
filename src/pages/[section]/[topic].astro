@@ -1,0 +1,17 @@
+---
+import SectionPage from '~/components/kore/SectionPage.astro';
+import { sections, type SectionKey } from '~/utils/koreTopics';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return (Object.keys(sections) as SectionKey[]).flatMap(section =>
+    sections[section].topics.map(topic => ({
+      params: { section, topic: topic.slug },
+      props: { sectionKey: section, activeTopic: topic.slug },
+    }))
+  );
+}
+const { sectionKey, activeTopic } = Astro.props;
+const section = sections[sectionKey];
+---
+<SectionPage section={section.section} description={section.description} topics={section.topics.map(topic => topic.title)} activeTopic={activeTopic} />
