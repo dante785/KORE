@@ -100,7 +100,7 @@
   function preview(){sync();const dest=document.querySelector('#preview-content');dest.replaceChildren(node('h1',title.value),Object.assign(node('p',form.elements.excerpt.value),{className:'preview-excerpt'}));dest.append(...[...body.childNodes].map(n=>n.cloneNode(true)));modal.hidden=false;}
   function snapshot(){sync();const data={};for(const f of form.elements)if(f.name&&f.type!=='file'&&f.type!=='submit'&&f.type!=='button'){if(f.type==='radio'){if(f.checked)data[f.name]=f.value;}else if(f.type==='checkbox'){if(f.name.startsWith('topic-')){if(f.checked)(data[f.name]||=[]).push(f.value);}else data[f.name]=f.checked;}else data[f.name]=f.value;}return data;}
   function local(){try{localStorage.setItem(draftKey,JSON.stringify(snapshot()));message('임시저장 완료');}catch{message('임시저장 실패: 브라우저 저장 공간을 확인하세요.');}}
-  function restore(){try{const data=JSON.parse(localStorage.getItem(draftKey)||'null');if(!data){message('저장된 글이 없습니다.');return;}if(!confirm('현재 내용을 임시저장된 글로 바꿀까요?'))return;for(const f of form.elements){if(!f.name||f.name==='sha'||f.name==='slug'&&form.elements.sha||!(f.name in data))continue;const v=data[f.name];if(f.type==='radio')f.checked=f.value===v;else if(f.type==='checkbox')f.checked=Array.isArray(v)?v.includes(f.value):Boolean(v);else if(f.type!=='file')f.value=v;}const custom=document.querySelector('#custom-category');if(data.category)custom.value=data.category;renderMarkdown(source.value,body);dirty=false;chooseSection();resizeTitle();sync();message('임시저장 불러오기 완료');}catch{message('임시저장 내용을 읽을 수 없습니다.');}}
+  function restore(){try{const data=JSON.parse(localStorage.getItem(draftKey)||'null');if(!data){message('저장된 글이 없습니다.');return;}if(!confirm('현재 내용을 임시저장된 글로 바꿀까요?'))return;for(const f of form.elements){if(!f.name||f.name==='sha'||f.name==='intent'||f.name==='slug'&&form.elements.sha)continue;if(!(f.name in data)){if(f.type==='checkbox'||f.type==='radio')f.checked=false;continue;}const v=data[f.name];if(f.type==='radio')f.checked=f.value===v;else if(f.type==='checkbox')f.checked=Array.isArray(v)?v.includes(f.value):Boolean(v);else if(f.type!=='file')f.value=v;}const custom=document.querySelector('#custom-category');if(data.category)custom.value=data.category;renderMarkdown(source.value,body);dirty=false;chooseSection();resizeTitle();sync();message('임시저장 불러오기 완료');}catch{message('임시저장 내용을 읽을 수 없습니다.');}}
   async function upload(image,destination){
     if(!image||uploading)return;
     if(image.size>8*1024*1024){message('8MB 이하의 사진을 선택하세요.');return;}
@@ -114,9 +114,20 @@
   }
   function perform(cmd){
     if(['settings','close','preview','previewclose','local','restore','serverdraft','cover','image'].includes(cmd)){
-      if(cmd==='settings')showPanel();if(cmd==='close')closePanel();if(cmd==='preview')preview();if(cmd==='previewclose')modal.hidden=true;if(cmd==='local')local();if(cmd==='restore')restore();
+      if(cmd==='settings'){form.elements.intent.value='publish';showPanel();}if(cmd==='close')closePanel();if(cmd==='preview')preview();if(cmd==='previewclose')modal.hidden=true;if(cmd==='local')local();if(cmd==='restore')restore();
       if(cmd==='cover'||cmd==='image'){uploadTarget=cmd==='cover'?'cover':'body';file.click();}
-      if(cmd==='serverdraft'){form.elements.intent.value='draft';form.requestSubmit();}
+      if(cmd==='serverdraft'){
+        if(saving||uploading){message('진행 중인 작업이 완료된 후 저장하세요.');return;}
+        if(form.dataset.published==='true'){local();message('수정 내용을 이 브라우저에 임시저장했습니다. 공개 글은 유지됩니다.');return;}
+        if(!confirm('임시저장한 글은 사이트에 공개되지 않지만 공개 GitHub 저장소에서는 열람될 수 있습니다. 저장할까요?'))return;
+        if(!title.value.trim()){title.value='제목 없는 글';resizeTitle();}
+        if(!form.elements.slug.value.trim())form.elements.slug.value='draft-'+crypto.randomUUID();
+        if(!form.elements.publishDate.value)form.elements.publishDate.value=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+        form.elements.intent.value='draft';
+        if(!form.checkValidity()){showPanel();form.reportValidity();form.elements.intent.value='publish';return;}
+        local();
+        form.requestSubmit();
+      }
       return;
     }
     focusBody();
