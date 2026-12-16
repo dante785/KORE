@@ -9,7 +9,7 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T05:55:45.048Z'
+updateDate: '2026-12-16T06:03:44.762Z'
 featuredSlot: 1
 ---
 
@@ -103,17 +103,51 @@ SEO / GEO 전문 에이전시, **아티언스**는 내게 그런 회사였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-업무에서도 마찬가지다.
+돌이켜 보면 아티언스에서 내가 배웠던 소통의 본질은 화술에 있지 않았다.
 
-무엇을 해야 하는지는 알면서도 그것이 왜 필요한지는 고민하지 않는다.
-
-요청받은 업무를 충실히 수행했다는 사실에 안도하면서,
-
-정작 그 업무를 통해 해결하고자 했던 문제가 무엇인지는 잊어버린다.
+그것은 오히려 사고의 문제에 가까웠다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-일을 잘한다는 것에 대한 나의 기준은 그곳에서부터 달라지기 시작했다.
+상대가 무엇을 말했는지 이해하기 위해서는 그가 처한 상황을 알아야 한다.
+
+그리고 그 상황을 이해하려면 잠시나마 내가 바라보던 세계에서 벗어날 수 있어야 한다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+업무에서도 마찬가지다.
+
+누군가 보고서를 작성해 달라고 요청했다고 가정해 보자.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+요청의 표면에 존재하는 것은 보고서라는 산출물이다.
+
+그러나 그 이면에는 누군가를 설득해야 하는 상황이, 해결해야 할 문제가, 혹은 내려야 할 의사결정이 존재한다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+![같은 보고서 작성 요청에서 산출물 완성과 의사결정 지원이라는 서로 다른 목적을 비교한 그림](/images/journal/communication-intent.svg)
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+보고서를 작성하는 데만 집중한다면 주어진 데이터를 정리하고 양식에 맞추는 것으로 일을 끝낼 수 있다.
+
+반면 그 보고서가 필요한 이유를 이해했다면 어떤 데이터를 선별하고, 무엇을 강조하며, 때로는 보고서라는 형식 자체를 다시 고민하게 된다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+같은 요청을 받더라도 어디까지 사고하느냐에 따라 전혀 다른 일이 시작되는 것이다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+나는 그곳에서 일을 잘한다는 것에 대한 기준을 다시 세웠다.
+
+주어진 일을 능숙하게 처리하는 사람과 그 일이 주어진 이유를 이해하는 사람은 근본적으로 다른 방식으로 일한다는 것을.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+그리고 생성형 AI의 등장은 그 차이를 더욱 선명하게 드러내고 있다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -201,6 +235,10 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+![SEO 개선 후보를 사업적 목표와 개발 리소스, 예산과 이해관계에 따라 평가해 실행 우선순위를 정하는 예시](/images/journal/strategic-priority.svg)
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 모든 것이 중요하다고 말하는 것은 쉽다.
 
 그중 무엇이 더 중요한 지를 결정하는 것은 어렵다.
@@ -259,27 +297,43 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-나는 아티언스에서 배운 가치들이 비단 업무에만 국한되는 것이라고 생각하지 않는다.
-
-상대의 입장에서 생각하는 사람은 일터 밖에서도 그렇게 사고한다.
-
-자신이 내린 판단의 근거를 되돌아보는 사람은 삶의 중요한 선택 앞에서도 그러하다.
+생각해 보면 내가 아티언스에서 배웠던 가치들은 놀라울 만큼 인간적인 것들이었다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-일하는 방식과 살아가는 방식은 우리가 생각하는 것만큼 멀리 떨어져 있지 않다.
+타인의 입장에서 생각하고, 말의 이면에 존재하는 의도를 헤아리며,
 
-그렇기에 나는 AI 시대를 살아가는 인간에게 필요한 것이
-
-단순히 새로운 기술에 대한 적응력만은 아니라고 생각한다.
+내가 이해한 것이 과연 옳은지를 끊임없이 되묻는 것.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-자신이 무엇을 하고 있는지 끊임없이 자각하는 것.
+어느 하나도 첨단의 기술을 필요로 하지 않는다.
 
-그것을 왜 해야 하는지 스스로에게 질문하는 것.
+<div class="kore-blank-line" aria-hidden="true"></div>
 
-주어진 문제를 해결하는 데 그치지 않고, 때로는 문제 자체를 다시 정의할 수 있는 것.
+그러나 역설적이게도 인간의 경쟁력을 가장 치열하게 고민해야 하는 시대에 이르러,
+
+나는 그 평범한 가치들의 의미를 다시 생각하게 된다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+AI를 활용하여 업무를 수행하는 능력은 앞으로 많은 사람이 갖추게 될 것이다.
+
+그때 우리를 구분 짓는 것은 무엇을 얼마나 빠르게 만들어 낼 수 있느냐보다,
+
+무엇을 만들어야 하는지, 그것이 누구에게 왜 필요한지를 얼마나 깊이 이해하고 있느냐에 있지 않을까.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+결국 전략과 기획의 출발점에는 사람에 대한 이해가 있다.
+
+사람을 이해해야 해결할 문제를 정확히 정의할 수 있고, 그때 비로소 무엇을 우선할 것인지에 대한 판단도 가능해진다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+아티언스에서 배웠던 소통의 가치를 나는 이제 조금 다르게 이해한다.
+
+그것은 타인과 원만하게 일하기 위한 방법을 넘어, 내가 하는 일의 의미를 제대로 이해하기 위한 사고의 태도였다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
