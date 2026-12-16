@@ -56,6 +56,7 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     category: rawCategory,
     author = authorName,
     draft = false,
+    featuredSlot,
     metadata = {},
   } = data;
 
