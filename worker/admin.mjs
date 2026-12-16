@@ -5,7 +5,7 @@ const ttl = 8 * 60 * 60;
 const escape = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const base64 = bytes => { let s = ""; for (let i=0;i<bytes.length;i+=8192) s += String.fromCharCode(...bytes.subarray(i,i+8192)); return btoa(s); };
 const hex = bytes => Array.from(new Uint8Array(bytes), b=>b.toString(16).padStart(2,"0")).join("");
-const configured = env => typeof env.ADMIN_PASSWORD === "string" && env.ADMIN_PASSWORD.length >= 24 && Boolean(env.GITHUB_TOKEN);
+const configured = env => typeof env.ADMIN_PASSWORD === "string" && env.ADMIN_PASSWORD.length >= 24 && typeof env.GITHUB_TOKEN === "string" && Boolean(env.GITHUB_TOKEN.trim());
 async function sign(value,env) {
   const key=await crypto.subtle.importKey("raw",enc.encode(env.ADMIN_PASSWORD),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
   return hex(await crypto.subtle.sign("HMAC",key,enc.encode("kore-session-v1:"+value)));
@@ -44,7 +44,13 @@ async function handle(req,env){
  if(path==="/api/admin/session")return json({admin:await authenticated(req,env)});
  if(!path.startsWith("/admin")||!(path==="/admin"||path.startsWith("/admin/")))return env.ASSETS.fetch(req);
  if(req.method==="POST"&&!sameOrigin(req))return html("접근 거부","<h1>잘못된 요청입니다.</h1>",403);
- if(!configured(env))return html("관리자 설정","<h1>관리자 설정 필요</h1><p>Cloudflare Worker에 ADMIN_PASSWORD(24자 이상) 및 GITHUB_TOKEN Secret을 설정하세요.</p>",503);
+ if(!configured(env)){
+  const issues=[];
+  if(typeof env.ADMIN_PASSWORD!=="string" || !env.ADMIN_PASSWORD) issues.push("ADMIN_PASSWORD: 런타임 Secret이 전달되지 않았습니다.");
+  else if(env.ADMIN_PASSWORD.length<24) issues.push("ADMIN_PASSWORD: 비밀번호가 24자 미만입니다.");
+  if(typeof env.GITHUB_TOKEN!=="string" || !env.GITHUB_TOKEN.trim()) issues.push("GITHUB_TOKEN: 런타임 Secret이 전달되지 않았습니다.");
+  return html("관리자 설정","<h1>관리자 설정 확인</h1><p>다음 항목을 Cloudflare Worker의 Runtime variables and secrets에서 수정하세요.</p><ul>"+issues.map(issue=>"<li>"+escape(issue)+"</li>").join("")+"</ul><p class='muted'>보안상 실제 Secret 값은 표시하지 않습니다.</p><small>진단 버전: 2</small>",503);
+ }
  if(path==="/admin/login"&&req.method==="POST"){
   if(env.LOGIN_LIMIT){const limited=await env.LOGIN_LIMIT.limit({key:req.headers.get("CF-Connecting-IP")||"unknown"});if(!limited.success)return login("로그인 시도 횟수를 초과했습니다.",429);}
   const form=await req.formData(),pw=String(form.get("password")||"");
