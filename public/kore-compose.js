@@ -152,7 +152,7 @@
   form.addEventListener('change',e=>{if(e.target.name==='editor-section'||e.target.name.startsWith('topic-'))chooseSection();});
   document.querySelector('#custom-category').addEventListener('input',chooseSection);
   shade.addEventListener('click',closePanel);
-  form.addEventListener('submit',e=>{if(saving||uploading){e.preventDefault();message('진행 중인 작업이 완료된 후 저장하세요.');return;}chooseSection();sync();if(!form.elements.category.value&&form.elements.intent.value!=='draft'){e.preventDefault();showPanel();alert('게시 영역과 세부 주제를 선택하세요.');return;}form.elements.tags.value=selectedTags();saving=true;message('저장 중');});
+  form.addEventListener('submit',e=>{if(saving||uploading){e.preventDefault();message('진행 중인 작업이 완료된 후 저장하세요.');return;}chooseSection();sync();if(!form.elements.category.value&&form.elements.intent.value!=='draft'){e.preventDefault();showPanel();alert('게시 영역과 세부 주제를 선택하세요.');return;}form.elements.tags.value=selectedTags();try{localStorage.setItem(draftKey,JSON.stringify(snapshot()));}catch{if(!confirm('브라우저 임시저장에 실패했습니다. 발행을 계속할까요?')){e.preventDefault();return;}}saving=true;message('저장 중');});
   panel.querySelector('button[type=submit]').addEventListener('click',()=>{form.elements.intent.value='publish';});
   renderMarkdown(source.value,body);resizeTitle();chooseSection();sync();
   if(document.querySelector('.compose-error'))showPanel();
