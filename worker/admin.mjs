@@ -34,6 +34,21 @@ const sameOrigin = req => {
   return site === "same-origin";
 };
 const gh=async(env,path,options={})=>fetch("https://api.github.com/repos/"+repo+"/contents/"+path,{...options,headers:{"Authorization":"Bearer "+env.GITHUB_TOKEN,"Accept":"application/vnd.github+json","User-Agent":"KORE-Admin","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json",...options.headers}});
+async function githubWriteError(res){
+  let message="";
+  try{const data=await res.json();message=typeof data.message==="string"?data.message.toLowerCase():"";}catch{}
+  const code=" (GitHub HTTP "+res.status+")";
+  if(res.status===401)return "GitHub 토큰 인증에 실패했습니다. 유효한 토큰을 런타임에 등록하세요."+code;
+  if(res.status===429||res.headers.get("x-ratelimit-remaining")==="0"||message.includes("rate limit"))return "GitHub 요청 한도에 도달했습니다. 작성 내용은 유지됩니다."+code;
+  if(message.includes("protected branch")||message.includes("repository rule")||message.includes("ruleset"))return "main 브랜치의 보호 규칙이 직접 저장을 차단했습니다."+code;
+  if(res.status===403||res.status===404)return "GitHub 저장소 쓰기 권한을 확인하세요. 토큰의 Resource owner: dante785, Repository: KORE, Contents: Read and write 설정이 필요합니다."+code;
+  if(res.status===409||message.includes("sha does not match"))return "다른 변경과 충돌했습니다. 임시저장 후 글 목록에서 최신 글을 다시 여세요."+code;
+  if(res.status===422){
+    if(message.includes("email")||message.includes("committer")||message.includes("author"))return "GitHub 커밋 작성자 정보 검증에 실패했습니다."+code;
+    return "GitHub 저장 요청의 유효성 검증에 실패했습니다. 중복 요청 또는 브랜치 상태를 확인하세요."+code;
+  }
+  return "GitHub 저장 요청이 실패했습니다."+code;
+}
 const slugOk=s=>typeof s==="string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length<=100;
 const dateOk=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 const postPath=slug=>"src/data/post/"+slug+".md";
@@ -102,7 +117,7 @@ async function handle(req,env){
    const current=await readFile(env,slug);
    if(current.status!==200||current.sha!==sha)return html("삭제 중단","<h1>게시글이 변경되었거나 이미 삭제되었습니다.</h1><a href='/admin'>글 목록으로 돌아가기</a>",409);
    const res=await gh(env,postPath(slug),{method:"DELETE",body:JSON.stringify({message:"Delete article: "+slug,sha,branch:"main"})});
-   if(!res.ok)return html("삭제 실패","<h1>삭제하지 못했습니다.</h1><p>저장소 권한 또는 변경 상태를 확인하세요.</p><a href='/admin'>글 목록으로 돌아가기</a>",502);
+   if(!res.ok)return html("삭제 실패","<h1>삭제하지 못했습니다.</h1><p>"+escape(await githubWriteError(res))+"</p><a href='/admin'>글 목록으로 돌아가기</a>",502);
    return html("삭제 완료","<h1>게시글 삭제 완료</h1><p>저장소에서 삭제했습니다. 공개 사이트에는 다음 배포 후 반영됩니다.</p><a class='button' href='/admin'>글 목록으로 돌아가기</a>");
  }
  if(path==="/admin/upload"&&req.method==="POST"){
@@ -120,7 +135,7 @@ async function handle(req,env){
    if(!ext)return json({error:"PNG, JPEG, WebP, GIF만 지원합니다."},400);
    const name=crypto.randomUUID()+"."+ext;
    const res=await gh(env,"public/uploads/"+name,{method:"PUT",body:JSON.stringify({message:"Upload article image",content:base64(bytes),branch:"main"})});
-   if(!res.ok)return json({error:"이미지 저장에 실패했습니다. GitHub 권한을 확인하세요."},502);
+   if(!res.ok)return json({error:await githubWriteError(res)},502);
    return json({url:"/uploads/"+name});
  }
  if(path==="/admin/new"&&req.method==="GET")return editor("",{publishDate:new Date(Date.now()+9*3600000).toISOString().slice(0,10)});
@@ -144,7 +159,7 @@ async function handle(req,env){
    }else if(old.status!==404)return editor(old.status===200?"이미 사용 중인 URL입니다.":"GitHub 연결을 확인하세요.",d,409);
    const raw=serializePost(d,original);
    const res=await gh(env,postPath(d.slug),{method:"PUT",body:JSON.stringify({message:(d.draft?"Save draft: ":d.sha?"Update article: ":"Publish article: ")+d.slug,content:base64(enc.encode(raw)),branch:"main",...(d.sha?{sha:d.sha}:{})})});
-   if(!res.ok)return editor("저장하지 못했습니다. GitHub 권한과 다른 수정 사항을 확인하세요.",d,502);
+   if(!res.ok)return editor(await githubWriteError(res),d,502);
    return html(d.draft?"초안 저장 완료":"발행 요청 완료",'<h1>'+ (d.draft?"초안 저장 완료":"발행 요청 완료")+'</h1><p>GitHub에 저장했습니다. '+(d.draft?"사이트의 공개 목록에서 제외됩니다. 공개 저장소에서는 열람될 수 있습니다.":"Cloudflare 배포가 성공하면 사이트에 표시됩니다.")+'</p>'+toolbar+'<p><a href="/admin/edit?slug='+encodeURIComponent(d.slug)+'">계속 수정</a>'+(!d.draft?' / <a href="/articles/'+escape(d.slug)+'">게시글 보기</a>':'')+'</p>');
  }
  return html("페이지 없음","<h1>페이지를 찾을 수 없습니다.</h1>",404);
