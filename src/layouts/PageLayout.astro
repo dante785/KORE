@@ -17,8 +17,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       </nav>
       <div class="flex items-center gap-4 text-sm">
         <a href="/about" class="text-muted hover:text-default">About</a>
-        <a href="/admin" data-astro-reload data-kore-account class="text-muted hover:text-default">로그인</a>
-        <a href="/admin/new" data-astro-reload data-kore-new hidden class="font-semibold text-teal-700 dark:text-teal-300">글 작성</a>
       </div>
     </div>
   </header>
@@ -32,19 +30,3 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   </footer>
 </Layout>
 
-<style>
-  [data-kore-new][hidden] { display: none !important; }
-</style>
-<script>
-  async function refreshAdminNav() {
-    let admin = false;
-    try {
-      const r = await fetch('/api/admin/session', { cache: 'no-store', credentials: 'same-origin' });
-      if (r.ok) admin = (await r.json()).admin === true;
-    } catch { /* Public navigation still works. */ }
-    document.querySelectorAll<HTMLElement>('[data-kore-new]').forEach(el => el.hidden = !admin);
-    document.querySelectorAll<HTMLElement>('[data-kore-account]').forEach(el => el.textContent = admin ? '글 관리' : '로그인');
-  }
-  document.addEventListener('astro:page-load', refreshAdminNav);
-  refreshAdminNav();
-</script>
