@@ -2,14 +2,14 @@
 title: '동적 필터 페이지의 Technical SEO 진단: URL과 DOM은 왜 따로 검증해야 할까?'
 publishDate: 2026-12-16T03:00:00.000Z
 draft: false
-excerpt: 동적 필터의 URL, 초기 HTML, 렌더링 DOM과 HTTP 응답을 분리해 검증하는 방법을 살펴봅니다.
+excerpt: 동적 필터 페이지의 URL 수집 및 DOM 검증
 category: Technical SEO
 tags:
   - JavaScript SEO
   - Crawling
   - Rendering
 author: Choi Korea
-updateDate: '2026-12-16T04:39:37.190Z'
+updateDate: '2026-12-16T05:44:48.517Z'
 ---
 
 동적 필터가 적용된 페이지의 Technical SEO를 진단할 때에는
