@@ -27,6 +27,7 @@ export interface Post {
   metadata?: MetaData;
 
   draft?: boolean;
+  featuredSlot?: number;
 
   /** Rendered Astro component factory for the post body. */
   Content?: AstroComponentFactory;
