@@ -4,7 +4,7 @@
   const body=document.querySelector('#visual-body'), source=form.elements.body, title=form.elements.title;
   const panel=document.querySelector('#publish-panel'), shade=document.querySelector('#panel-shade'), modal=document.querySelector('#preview-modal');
   const file=document.querySelector('#compose-image'), status=document.querySelector('#editor-status');
-  const draftKey='kore-compose-draft:'+ (form.elements.sha?form.elements.slug.value:'new');
+  let draftKey='kore-compose-draft:'+ (form.elements.sha?form.elements.slug.value:'new');
   let dirty=false, savedRange=null, uploadTarget='body', uploading=false, saving=false;
   const message=s=>{status.textContent=s;};
   const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
@@ -112,7 +112,82 @@
       message('사진 저장 완료');
     }catch(e){message('사진 업로드 실패: '+e.message);}finally{uploading=false;}
   }
+  const resultDialog=document.querySelector('#save-result');
+  const resultTitle=document.querySelector('#save-result-title'), resultMessage=document.querySelector('#save-result-message'), resultIcon=document.querySelector('#save-result-icon');
+  const resultClose=document.querySelector('#save-result-close'), resultList=document.querySelector('#save-result-list'), resultView=document.querySelector('#save-result-view'), resultRecheck=document.querySelector('#save-result-recheck');
+  let lastSave=null, checkGeneration=0;
+  function result(state,heading,description){
+    resultDialog.dataset.state=state;
+    resultTitle.textContent=heading;resultMessage.textContent=description;
+    resultIcon.textContent=state==='success'?'✓':state==='error'?'!':state==='unknown'?'?':'';
+    resultClose.disabled=state==='saving';
+    resultList.hidden=!lastSave||state==='saving';
+    resultView.hidden=!lastSave?.url||state!=='success';
+    if(lastSave?.url)resultView.href=lastSave.url;
+    resultRecheck.hidden=!lastSave?.revision||state!=='pending';
+    if(!resultDialog.open)resultDialog.showModal();
+  }
+  resultDialog.addEventListener('cancel',e=>{if(saving)e.preventDefault();});
+  async function checkPublication(poll=false){
+    if(!lastSave?.url||!lastSave.revision)return;
+    const current=lastSave, generation=++checkGeneration;
+    const rounds=poll?15:1;
+    for(let i=0;i<rounds;i++){
+      if(generation!==checkGeneration||lastSave!==current)return;
+      try{
+        const u=new URL(current.url,location.origin);u.searchParams.set('_kore_check',String(Date.now()));
+        const r=await fetch(u,{cache:'no-store',credentials:'same-origin'});
+        if(r.ok){
+          const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+          if(doc.querySelector('[data-kore-revision]')?.getAttribute('data-kore-revision')===current.revision){
+            if(generation!==checkGeneration)return;
+            if(resultDialog.open)result('success','발행 완료','저장한 최신 내용이 실제 게시글 페이지에 반영된 것을 확인했습니다.');
+            else{resultDialog.dataset.state='success';resultView.hidden=false;resultRecheck.hidden=true;}
+            message('발행 완료');return;
+          }
+        }
+      }catch{}
+      if(i<rounds-1)await new Promise(resolve=>setTimeout(resolve,4000));
+    }
+    if(generation!==checkGeneration)return;
+    if(resultDialog.open)result('pending','저장 완료 · 배포 확인 중','GitHub 저장은 성공했습니다. 공개 페이지에서는 아직 이번 수정본이 확인되지 않았습니다. 배포 상태 확인 버튼으로 다시 확인할 수 있습니다.');
+    message('저장 완료 / 배포 미확인');
+  }
+  async function submitArticle(e){
+    e.preventDefault();
+    if(saving||uploading){message('진행 중인 작업이 완료된 후 저장하세요.');return;}
+    chooseSection();sync();
+    if(!form.elements.category.value&&form.elements.intent.value!=='draft'){
+      showPanel();result('error','발행할 수 없습니다','게시 영역과 세부 주제를 선택하세요.');return;
+    }
+    form.elements.tags.value=selectedTags();
+    try{localStorage.setItem(draftKey,JSON.stringify(snapshot()));}catch{if(!confirm('브라우저 임시저장에 실패했습니다. 발행을 계속할까요?'))return;}
+    const payload=new FormData(form);
+    const isDraft=payload.get('intent')==='draft';
+    saving=true;lastSave=null;checkGeneration++;
+    result('saving',isDraft?'임시저장 중':'발행 요청 중','게시글을 GitHub에 저장하고 있습니다.');
+    try{
+      const r=await fetch('/admin/save',{method:'POST',body:payload,headers:{Accept:'application/json'},credentials:'same-origin'});
+      let data;try{data=await r.json();}catch{result('unknown','저장 결과 확인 필요',r.status===401||r.status===403?'로그인 세션 또는 접근 권한을 확인하세요. 작성 내용은 화면에 유지됩니다.':'서버 응답을 확인하지 못했습니다. 글 목록에서 저장 여부를 먼저 확인하세요.');return;}
+      if(!r.ok||!data.ok){result('error',isDraft?'임시저장 실패':'발행 실패',data.error||'서버에 저장하지 못했습니다. 작성 내용은 유지됩니다.');return;}
+      lastSave=data;
+      if(data.sha&&/^[a-f0-9]{40}$/.test(data.sha)){
+        let sha=form.elements.namedItem('sha');if(!sha){sha=node('input');sha.type='hidden';sha.name='sha';form.append(sha);}sha.value=data.sha;
+        form.elements.slug.value=data.slug;form.elements.slug.readOnly=true;form.dataset.published=String(!data.draft);
+        try{history.replaceState(null,'',data.editUrl);}catch{}
+        try{localStorage.removeItem(draftKey);}catch{}draftKey='kore-compose-draft:'+data.slug;
+      }else{
+        result('pending','저장 완료','저장소가 성공 응답을 반환했습니다. 글 목록에서 최신 글을 다시 열어 수정하세요.');return;
+      }
+      closePanel();
+      if(data.draft){result('success','임시저장 완료','게시글을 저장했습니다. 글 목록의 임시저장 탭에서 확인할 수 있습니다.');message('임시저장 완료');}
+      else{result('pending','저장 완료 · 배포 확인 중','GitHub 저장에 성공했습니다. 공개 페이지에 이번 수정본이 반영됐는지 확인하고 있습니다.');message('저장 완료 / 배포 확인 중');void checkPublication(true);}
+    }catch{result('unknown','저장 결과 확인 필요','연결이 끊겼거나 응답을 받지 못했습니다. 중복 발행을 피하려면 글 목록을 먼저 확인하세요. 작성 내용은 유지됩니다.');}
+    finally{saving=false;resultClose.disabled=false;form.elements.intent.value='publish';}
+  }
   function perform(cmd){
+    if(cmd==='resultclose'){if(!saving)resultDialog.close();return;}
+    if(cmd==='recheck'){void checkPublication(false);return;}
     if(['settings','close','preview','previewclose','local','restore','serverdraft','cover','image'].includes(cmd)){
       if(cmd==='settings'){form.elements.intent.value='publish';showPanel();}if(cmd==='close')closePanel();if(cmd==='preview')preview();if(cmd==='previewclose')modal.hidden=true;if(cmd==='local')local();if(cmd==='restore')restore();
       if(cmd==='cover'||cmd==='image'){uploadTarget=cmd==='cover'?'cover':'body';file.click();}
@@ -152,8 +227,9 @@
   form.addEventListener('change',e=>{if(e.target.name==='editor-section'||e.target.name.startsWith('topic-'))chooseSection();});
   document.querySelector('#custom-category').addEventListener('input',chooseSection);
   shade.addEventListener('click',closePanel);
-  form.addEventListener('submit',e=>{if(saving||uploading){e.preventDefault();message('진행 중인 작업이 완료된 후 저장하세요.');return;}chooseSection();sync();if(!form.elements.category.value&&form.elements.intent.value!=='draft'){e.preventDefault();showPanel();alert('게시 영역과 세부 주제를 선택하세요.');return;}form.elements.tags.value=selectedTags();try{localStorage.setItem(draftKey,JSON.stringify(snapshot()));}catch{if(!confirm('브라우저 임시저장에 실패했습니다. 발행을 계속할까요?')){e.preventDefault();return;}}saving=true;message('저장 중');});
+  form.addEventListener('submit',submitArticle);
+  form.addEventListener('invalid',e=>{if(panel.contains(e.target))showPanel();},true);
   panel.querySelector('button[type=submit]').addEventListener('click',()=>{form.elements.intent.value='publish';});
   renderMarkdown(source.value,body);resizeTitle();chooseSection();sync();
-  if(document.querySelector('.compose-error'))showPanel();
+  if(document.querySelector('.compose-error')){showPanel();result('error','저장 실패',document.querySelector('.compose-error').textContent);}
 })();
