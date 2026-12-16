@@ -1,0 +1,124 @@
+<kore-header-search class="kore-header-search">
+  <form action="/search" method="get" role="search" aria-label="블로그 게시글 검색" class="header-search-form">
+    <label class="sr-only" for="header-search-query">글 검색</label>
+    <input id="header-search-query" type="search" name="q" placeholder="글 검색" autocomplete="off" maxlength="150" aria-controls="header-search-results" />
+    <button type="submit" aria-label="검색">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+    </button>
+  </form>
+  <div class="header-search-panel" hidden>
+    <p class="header-search-status" role="status" aria-live="polite"></p>
+    <ul id="header-search-results" aria-label="검색 결과"></ul>
+  </div>
+</kore-header-search>
+<script>
+  type SearchEntry = { title: string; href: string; category: string; excerpt: string; tags: string[]; body: string };
+  let indexPromise: Promise<SearchEntry[]> | undefined;
+  const loadIndex = () => {
+    if (!indexPromise) indexPromise = fetch('/search-index.json')
+      .then(response => { if (!response.ok) throw new Error('Search index unavailable'); return response.json() as Promise<SearchEntry[]>; })
+      .catch(error => { indexPromise = undefined; throw error; });
+    return indexPromise;
+  };
+  const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/\s+/g, ' ').trim();
+  class KoreHeaderSearch extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form');
+      const input = this.querySelector<HTMLInputElement>('input');
+      const panel = this.querySelector<HTMLElement>('.header-search-panel');
+      const status = this.querySelector<HTMLElement>('.header-search-status');
+      const list = this.querySelector<HTMLUListElement>('ul');
+      if (!form || !input || !panel || !status || !list || this.dataset.ready) return;
+      this.dataset.ready = 'true';
+      let revision = 0;
+      const close = () => { revision++; panel.hidden = true; };
+      const search = async () => {
+        const id = ++revision;
+        const query = normalize(input.value);
+        list.replaceChildren();
+        if (!query) { panel.hidden = true; return; }
+        panel.hidden = false;
+        status.textContent = '검색 중…';
+        try {
+          const entries = await loadIndex();
+          if (id !== revision || !this.isConnected) return;
+          const tokens = query.split(' ').filter(Boolean);
+          const ranked = entries.map((entry, i) => {
+            const title = normalize(entry.title);
+            const meta = normalize([entry.category, entry.excerpt, ...entry.tags].join(' '));
+            const body = normalize(entry.body);
+            let score = 0;
+            for (const token of tokens) {
+              const weight = title.includes(token) ? 8 : meta.includes(token) ? 4 : body.includes(token) ? 1 : 0;
+              if (!weight) return { entry, score: -1, i };
+              score += weight;
+            }
+            return { entry, score: score + (title.includes(query) ? 5 : 0), i };
+          }).filter(item => item.score >= 0).sort((a, b) => b.score - a.score || a.i - b.i);
+          status.textContent = ranked.length ? '검색 결과 ' + ranked.length + '개' : '검색 결과가 없습니다.';
+          for (const { entry } of ranked) {
+            if (!entry.href.startsWith('/') || entry.href.startsWith('//')) continue;
+            const li = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = entry.href;
+            const category = document.createElement('span');
+            category.className = 'header-search-category';
+            category.textContent = entry.category;
+            const title = document.createElement('strong');
+            title.textContent = entry.title;
+            const excerpt = document.createElement('span');
+            excerpt.className = 'header-search-excerpt';
+            excerpt.textContent = entry.excerpt;
+            link.append(category, title, excerpt);
+            li.append(link);
+            list.append(li);
+          }
+        } catch {
+          if (id !== revision) return;
+          status.textContent = '검색을 불러오지 못했습니다. 다시 검색해 주세요.';
+        }
+      };
+      input.addEventListener('input', () => { void search(); });
+      input.addEventListener('focus', () => { if (input.value.trim()) void search(); });
+      form.addEventListener('submit', event => { event.preventDefault(); void search(); });
+      this.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { close(); input.focus(); }
+        if (event.key === 'ArrowDown' && event.target === input && !panel.hidden) {
+          const first = list.querySelector('a');
+          if (first) { event.preventDefault(); first.focus(); }
+        }
+      });
+      this.addEventListener('focusout', event => {
+        if (event.relatedTarget instanceof Node && !this.contains(event.relatedTarget)) close();
+      });
+      this.addEventListener('pointerdown', event => { event.stopPropagation(); });
+      const onOutside = (event: PointerEvent) => { if (event.target instanceof Node && !this.contains(event.target)) close(); };
+      document.addEventListener('pointerdown', onOutside);
+      this.cleanup = () => document.removeEventListener('pointerdown', onOutside);
+    }
+    cleanup?: () => void;
+    disconnectedCallback() { this.cleanup?.(); delete this.dataset.ready; }
+  }
+  if (!customElements.get('kore-header-search')) customElements.define('kore-header-search', KoreHeaderSearch);
+</script>
+<style is:global>
+  .kore-header-search { display: block; position: relative; width: 210px; min-width: 0; }
+  .header-search-form { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 11px; border: 1px solid color-mix(in srgb, var(--aw-color-text-default) 19%, transparent); border-radius: 5px; background: var(--aw-color-bg-page); }
+  .header-search-form:focus-within { border-color: var(--aw-color-primary); }
+  .header-search-form input { width: 100%; min-width: 0; padding: 8px 0; font-size: 14px; background: transparent; outline: none; }
+  .header-search-form button { display: grid; place-items: center; color: var(--aw-color-text-muted); flex: none; cursor: pointer; }
+  .header-search-panel { position: absolute; top: calc(100% + 10px); right: 0; width: min(420px, calc(100vw - 40px)); max-height: min(480px, 60vh); overflow-y: auto; background: var(--aw-color-bg-page); border: 1px solid color-mix(in srgb, var(--aw-color-text-default) 16%, transparent); border-radius: 6px; box-shadow: 0 8px 28px #0002; z-index: 60; }
+  .header-search-panel[hidden] { display: none; }
+  .header-search-status { padding: 12px 16px; font-size: 12px; color: var(--aw-color-text-muted); }
+  .header-search-panel li { border-top: 1px solid color-mix(in srgb, var(--aw-color-text-default) 12%, transparent); }
+  .header-search-panel li a { display: flex; flex-direction: column; gap: 5px; padding: 13px 16px; word-break: keep-all; overflow-wrap: anywhere; }
+  .header-search-panel li a:hover, .header-search-panel li a:focus-visible { background: color-mix(in srgb, var(--aw-color-primary) 7%, transparent); }
+  .header-search-panel strong { font-size: 15px; line-height: 1.45; }
+  .header-search-category { color: var(--aw-color-primary); font-size: 11px; font-weight: 600; }
+  .dark .header-search-category { color: #99e6df; }
+  .header-search-excerpt { color: var(--aw-color-text-muted); font-size: 12px; line-height: 1.5; }
+  @media (max-width: 900px) {
+    .kore-header-search { width: 100%; }
+    .header-search-panel { width: 100%; }
+  }
+</style>
