@@ -9,7 +9,7 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T08:09:18.464Z'
+updateDate: '2026-12-16T08:13:26.344Z'
 featuredSlot: 1
 image: /uploads/db1f9fd7-645c-4c6a-b633-7cf99a35544a.png
 imageAlt: ''
@@ -365,7 +365,11 @@ imageAlt: ''
 > 
 > 
 > 
-> 과연 사고의 영역에 속해 있었는가.<br>아니면 숙련된 반복의 영역에 속해 있었는가.
+> 과연 사고의 영역에 속해 있었는가.
+> 
+> 
+> 
+> 아니면 숙련된 반복의 영역에 속해 있었는가.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
