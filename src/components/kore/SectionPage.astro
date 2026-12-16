@@ -9,6 +9,25 @@ const posts = all.filter(p => {
   const c = p.category?.slug || '';
   return section === 'Insights' ? !['research','journal'].includes(c) : c === section.toLowerCase();
 });
+const groups = topics.map(topic => {
+  const terms: Record<string,string[]> = {
+    'Technical SEO':['technical seo','technical-seo','테크니컬 seo'],
+    'GEO / AI Search':['geo','ai search','ai-search','generative engine'],
+    'Analytics':['analytics','ga4','데이터 분석','측정'],
+    'Case Study':['case study','case-study','사례'],
+    '검색 실험':['검색 실험','experiment','실험'],
+    '방법론':['방법론','methodology','framework'],
+    '산업 분석':['산업 분석','industry','trend','트렌드'],
+    '커리어':['커리어','career'],
+    '일과 삶':['일과 삶','work and life','work-life'],
+    '생각과 일상':['생각과 일상','일상','personal'],
+  };
+  const matches = terms[topic] || [topic.toLowerCase()];
+  return {topic, posts: posts.filter(p => {
+    const labels = [p.category?.title,p.category?.slug,...(p.tags || []).flatMap(t => [t.title,t.slug])].filter(Boolean).map(x => x!.toLowerCase());
+    return labels.some(label => matches.some(term => label === term || label.includes(term)));
+  })};
+});
 ---
 <Layout metadata={{ title: section, description }}>
   <section class="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24">
@@ -16,8 +35,28 @@ const posts = all.filter(p => {
     <h1 class="mt-4 text-5xl sm:text-6xl font-bold tracking-tight">{section}</h1>
     <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted break-keep">{description}</p>
     <div class="flex flex-wrap gap-2 mt-7" aria-label="콘텐츠 주제">
-      {topics.map(topic => <span class="border border-gray-200 dark:border-slate-700 rounded-full px-4 py-2 text-sm">{topic}</span>)}
+      <a href="#all" class="kore-topic border border-gray-200 dark:border-slate-700 rounded-full px-4 py-2 text-sm" data-topic="all">전체</a>
+      {groups.map(({topic},i) => <a href={`#topic-${i}`} data-topic={`topic-${i}`} class="kore-topic border border-gray-200 dark:border-slate-700 rounded-full px-4 py-2 text-sm hover:border-teal-600 hover:text-teal-700">{topic}</a>)}
     </div>
-    <div class="mt-14"><ArticleCards posts={posts} /></div>
+    <div class="mt-10" data-topic-panel="all"><ArticleCards posts={posts} /></div>
+    {groups.map(({topic,posts: group},i) => <div class="mt-10" data-topic-panel={`topic-${i}`} hidden><h2 class="text-xl font-semibold mb-5">{topic}</h2><ArticleCards posts={group} empty="해당 주제의 게시글을 준비하고 있습니다." /></div>)}
   </section>
 </Layout>
+
+<style>
+  [data-topic-panel][hidden] { display: none !important; }
+  .kore-topic[aria-current="true"] { color: #0f766e; border-color: #0f766e; font-weight: 600; }
+</style>
+<script>
+  function applyTopic() {
+    const hash = location.hash.slice(1);
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-topic-panel]'));
+    if (!panels.length) return;
+    const active = panels.some(p => p.dataset.topicPanel === hash) ? hash : 'all';
+    panels.forEach(p => p.hidden = p.dataset.topicPanel !== active);
+    document.querySelectorAll<HTMLElement>('[data-topic]').forEach(a => a.setAttribute('aria-current', String(a.dataset.topic === active)));
+  }
+  window.addEventListener('hashchange', applyTopic);
+  document.addEventListener('astro:page-load', applyTopic);
+  applyTopic();
+</script>
