@@ -9,7 +9,7 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T07:31:02.124Z'
+updateDate: '2026-12-16T07:44:44.265Z'
 featuredSlot: 1
 image: /uploads/db1f9fd7-645c-4c6a-b633-7cf99a35544a.png
 imageAlt: ''
@@ -19,7 +19,11 @@ imageAlt: ''
 
 적어도 내게 좋은 회사란
 
-그곳을 떠난 뒤에도 그곳에서 배운 방식으로 세상을 바라보게 되는 회사다.
+그곳을 떠난 뒤에도
+
+그곳에서 배운 방식으로 세상을 바라보게 되는 회사다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -27,25 +31,43 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 여러 사정으로 재직 기간은 길지 못했다.
 
-그러나 경험의 깊이가 반드시 시간의 길이에 비례하는 것은 아니듯,
+그러나
+
+경험의 깊이가 반드시 시간의 길이에 비례하는 것은 아니듯,
 
 그곳에서 보낸 시간은 단언컨대 내 인생을 바꾸어 놓았다.
 
-<p><img src="/uploads/06be0430-775f-4cc5-b9b9-46c474814306.png" alt="아티언스(Artience) 기업 로고"><em><p style="text-align: right;"><em><span style="font-size: 9px;"><span style="font-size: 13px;">아티언스(Artience), SEO 및 GEO 컨설팅을 제공하는 글로벌 디지털 마케팅 전문 에이전시.&nbsp;</span></span></em></p></em></p>
+![아티언스(Artience) 기업 로고](/uploads/06be0430-775f-4cc5-b9b9-46c474814306.png)
+
+<p style="text-align: right;"><em><em><span style="font-size: 9px;"><span style="font-size: 13px;">아티언스(Artience), SEO 및 GEO 컨설팅을 제공하는 글로벌 디지털 마케팅 전문 에이전시.&nbsp;</span></span></em></em></p>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 누군가에게 일을 배운다는 것은
 
-대개 그 일을 더 능숙하게 해내는 방법을 익히는 것을 의미한다.
+대개
+
+그 일을 더 능숙하게 해내는 방법을 익히는 것을 의미한다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 그러나 일을 통해 어떠한 가치를 추구해야 하는지,
 
-무엇을 기준으로 판단해야 하는지를 배운다는 것은 전혀 다른 차원의 경험이다.
+무엇을 기준으로 판단해야 하는지를 배운다는 것은
+
+전혀 다른 차원의 경험이다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -59,7 +81,13 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-아티언스는 소통이라는 커다란 가치 아래 여러 가지 행동의 기준을 둔다.
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+아티언스는
+
+소통이라는 커다란 가치 아래 여러 가지 행동의 기준을 둔다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -71,19 +99,29 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-재미있는 것은 이 중 어느 하나도 우리가 처음 듣는 이야기가 아니라는 점이다.
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+재미있는 것은
+
+이 중 어느 하나도 우리가 처음 듣는 이야기가 아니라는 점이다.
 
 우리는 어린 시절부터 상대방의 입장에서 생각하라는 가르침을 받아 왔다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 그럼에도 어른이 되어 타인과 함께 일하면서
 
-가장 빈번하게 마주하는 문제는 서로가 서로를 제대로 이해하지 못했다는 데서 비롯된다.
+가장 빈번하게 마주하는 문제는
+
+서로가 서로를 제대로 이해하지 못했다는 데서 비롯된다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 ## 왜 그럴까?
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -93,9 +131,13 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 상대의 말을 듣고 있다고 생각하지만,
 
-실상은 자신의 경험과 지식을 동원해 그 말을 재해석하고 있는 경우가 많다.
+실상은
+
+자신의 경험과 지식을 동원해 그 말을 재해석하고 있는 경우가 많다.
 
 그리고 그 해석을 너무나도 쉽게 상대의 의도라고 확신해 버린다.
 
@@ -109,15 +151,29 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-돌이켜 보면 아티언스에서 내가 배웠던 소통의 본질은 화술에 있지 않았다.
+돌이켜 보면
+
+아티언스에서 내가 배웠던 소통의 본질은 화술에 있지 않았다.
 
 그것은 오히려 사고의 문제에 가까웠다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-상대가 무엇을 말했는지 이해하기 위해서는 그가 처한 상황을 알아야 한다.
+<div class="kore-blank-line" aria-hidden="true"></div>
 
-그리고 그 상황을 이해하려면 잠시나마 내가 바라보던 세계에서 벗어날 수 있어야 한다.
+상대가 무엇을 말했는지 이해하기 위해서는
+
+그가 처한 상황을 알아야 한다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+그리고 그 상황을 이해하려면
+
+잠시나마 내가 바라보던 세계에서 벗어날 수 있어야 한다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -129,7 +185,11 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 그러나 그 이면에는<br><br>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 누군가를 설득해야 하는 상황이,
 
@@ -139,13 +199,21 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 보고서를 작성하는 데만 집중한다면
 
-주어진 데이터를 정리하고 양식에 맞추는 것으로 일을 끝낼 수 있다.
+주어진 데이터를 정리하고
+
+양식에 맞추는 것으로 일을 끝낼 수 있다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 반면 그 보고서가 필요한 이유를 이해했다면<br><br>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 어떤 데이터를 선별하고,
 
@@ -155,9 +223,13 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 같은 요청을 받더라도 어디까지 사고하느냐에 따라
 
 전혀 다른 일이 시작되는 것이다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -165,9 +237,9 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-**주어진 일을 능숙하게 처리하는 사람과**
+<div class="kore-blank-line" aria-hidden="true"></div>
 
-**그 일이 주어진 이유를 이해하는 사람은 근본적으로 다른 방식으로 일한다**는 것을.
+**주어진 일을 능숙하게 처리하는 사람과** **그 일이 주어진 이유를 이해하는 사람은** **근본적으로 다른 방식으로 일한다**는 것을.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -179,9 +251,15 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 생성형 AI의 등장은 역설적으로
 
-인간이 그동안 얼마나 기계적으로 일해 왔는지를 여실히 드러내고 있다.
+인간이 그동안
+
+얼마나 기계적으로 일해 왔는지를 여실히 드러내고 있다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -207,19 +285,33 @@ imageAlt: ''
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 불과 얼마 전까지만 하더라도 우리는
 
 이러한 일을 능숙하게 해내는 사람을 유능한 사람이라 불렀다.
 
-그 과정에 상당한 시간과 노동이 필요했기 때문이다.
-
-그러나 이제 그 노동에 소요되는 시간은 더 이상 능력의 가치를 온전히 설명하지 못한다.
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-한 사람이 하루를 꼬박 들여 작성하던 보고서를 몇 분 만에 만들어 낼 수 있는 시대에,
+그 과정에 상당한 시간과 노동이 필요했기 때문이다.
 
-보고서를 작성하는 능력 그 자체는 얼마나 오랫동안 경쟁력으로 남을 수 있을까.
+그러나 이제 그 노동에 소요되는 시간은
+
+더 이상 능력의 가치를 온전히 설명하지 못한다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+한 사람이 하루를 꼬박 들여 작성하던 보고서를
+
+몇 분 만에 만들어 낼 수 있는 시대에,
+
+보고서를 작성하는 능력 그 자체는
+
+얼마나 오랫동안 경쟁력으로 남을 수 있을까.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -230,6 +322,8 @@ imageAlt: ''
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 > 그동안 내가 잘한다고 생각했던 일은 과연 사고의 영역에 속해 있었는가.<br>아니면 숙련된 반복의 영역에 속해 있었는가.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -257,6 +351,8 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 그러나 무엇을 중요하게 여길 것인지,
 
 서로 충돌하는 가치 가운데 무엇을 우선할 것인지,
@@ -267,9 +363,15 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 가령 검색엔진 최적화의 영역에서 AI에게 웹사이트의 문제를 분석하도록 요청하면,
 
 수십 가지의 개선 방안을 얻는 것은 그리 어려운 일이 아니다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 하지만
 
@@ -277,7 +379,13 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 기업의 사업적 목표,
 
-조직 내부의 이해관계까지 고려했을 때 지금 당장 무엇을 개선해야 하는가.
+조직 내부의 이해관계까지 고려했을 때
+
+지금 당장 무엇을 개선해야 하는가.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -293,9 +401,13 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 ![아폴로 13호 달 착륙 계획 취소 후 승무원의 귀환을 논의하는 NASA 관제실 관계자들](https://upload.wikimedia.org/wikipedia/commons/d/d7/View_of_Mission_Control_Center_during_the_Apollo_13_emergency_return_%28s70-35368%29.jpg)
 
 <p style="text-align: right;"><em><span style="font-size: 13px;">1970년 4월 16일, 승무원의 안전한 귀환을 위해 대응하던 아폴로 13호 관제실.&nbsp;</span></em></p>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -327,9 +439,13 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 그러나 답을 얻는 데 드는 비용이 급격히 낮아지고 있는 지금,
 
 희소해지는 것은 오히려 질문의 질이다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -343,11 +459,15 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 나는 이러한 능력이야말로
 
 앞으로 전략과 기획의 영역에서 더욱 높은 가치를 지니게 될 것이라 생각한다.
 
 물론 그것은 프롬프트를 능숙하게 작성하는 기술만으로 얻어지는 능력이 아니다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -359,17 +479,25 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 그토록 오래되고 평범한 가치들이
 
-오히려 가장 첨단의 기술이 지배하는 시대에 인간의 경쟁력을 구성한다는 것은 꽤 흥미로운 역설이다.
+오히려 가장 첨단의 기술이 지배하는 시대에
+
+인간의 경쟁력을 구성한다는 것은 꽤 흥미로운 역설이다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-## 인간답게 일한다는 것
+## 인간답
+
+## 게 일한다는 것
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-생각해 보면 내가 아티언스에서 배웠던 가치들은 놀라울 만큼 인간적인 것들이었다.
+생각해 보면 내가 아티언스에서 배웠던 가치들은
+
+놀라울 만큼 인간적인 것들이었다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -381,11 +509,15 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 어느 하나도 첨단의 기술을 필요로 하지 않는다.
 
 그러나 역설적이게도 인간의 경쟁력을 가장 치열하게 고민해야 하는 시대에 이르러,
 
 나는 그 평범한 가치들의 의미를 다시 생각하게 된다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -395,9 +527,13 @@ AI를 활용하여 업무를 수행하는 능력은 앞으로 많은 사람이 �
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 무엇을 만들어야 하는지,
 
 그것이 누구에게 왜 필요한지를 얼마나 깊이 이해하고 있느냐에 있지 않을까.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -409,6 +545,8 @@ AI를 활용하여 업무를 수행하는 능력은 앞으로 많은 사람이 �
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 아티언스에서 배웠던 소통의 가치를 나는 이제 조금 다르게 이해한다.
 
 그것은 타인과 원만하게 일하기 위한 방법을 넘어,
@@ -417,11 +555,15 @@ AI를 활용하여 업무를 수행하는 능력은 앞으로 많은 사람이 �
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 기계가 점점 더 인간처럼 일할 수 있게 되는 시대라면,
 
 인간은 그 어느 때보다도 인간답게 일해야 한다.
 
 결국 인간답게 일한다는 것은, 생각하면서 일하는 것이 아닐까.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
