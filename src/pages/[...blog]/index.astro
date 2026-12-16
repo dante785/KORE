@@ -14,6 +14,7 @@ import {
   blogPostRobots,
 } from '~/utils/blog';
 import { findImage } from '~/utils/images';
+import { coverSourceName, coverVariant } from '~/utils/cover';
 import { truncateAtWord } from '~/utils/utils';
 import type { MetaData } from '~/types';
 import RelatedPosts from '~/components/blog/RelatedPosts.astro';
@@ -34,6 +35,7 @@ const { post } = Astro.props as Props;
 const url = getCanonical(getPermalink(post.permalink, 'post'));
 const image = (await findImage(post.image)) as ImageMetadata | string | undefined;
 
+const coverName = typeof image === 'string' ? coverSourceName(image) : null;
 const metadata = merge(
   {
     title: post.title,
@@ -53,7 +55,7 @@ const metadata = merge(
         ...(post.tags?.length ? { tags: post.tags.map((tag) => tag.title) } : {}),
       },
       ...(image
-        ? { images: [{ url: image, width: (image as ImageMetadata)?.width, height: (image as ImageMetadata)?.height }] }
+        ? { images: [{ url: coverName ? coverVariant(coverName, 1200) : image, width: coverName ? 1200 : (image as ImageMetadata)?.width, height: coverName ? 675 : (image as ImageMetadata)?.height }] }
         : {}),
     },
   },
