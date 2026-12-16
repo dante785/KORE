@@ -36,7 +36,7 @@ const sameOrigin = req => {
 const gh=async(env,path,options={})=>fetch("https://api.github.com/repos/"+repo+"/contents/"+path,{...options,headers:{"Authorization":"Bearer "+env.GITHUB_TOKEN,"Accept":"application/vnd.github+json","User-Agent":"KORE-Admin","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json",...options.headers}});
 async function githubWriteError(res){
   let message="";
-  try{const data=await res.json();message=typeof data.message==="string"?data.message.toLowerCase():"";}catch{}
+  try{const data=await res.json();message=typeof data.message==="string"?data.message.toLowerCase():"";}catch{/* Optional operation failed; continue with the remaining workflow. */}
   const code=" (GitHub HTTP "+res.status+")";
   if(res.status===401)return "GitHub 토큰 인증에 실패했습니다. 유효한 토큰을 런타임에 등록하세요."+code;
   if(res.status===429||res.headers.get("x-ratelimit-remaining")==="0"||message.includes("rate limit"))return "GitHub 요청 한도에 도달했습니다. 작성 내용은 유지됩니다."+code;
@@ -50,9 +50,7 @@ async function githubWriteError(res){
   return "GitHub 저장 요청이 실패했습니다."+code;
 }
 const slugOk=s=>typeof s==="string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length<=100;
-const dateOk=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 const postPath=slug=>"src/data/post/"+slug+".md";
-const yq=JSON.stringify;
 const login=(error="",status=200)=>html("로그인",'<section class="login"><h1>관리자 로그인</h1><p class="muted">KORE 게시글 관리</p>'+ (error?'<p class="error">'+escape(error)+'</p>':'')+'<form method="post" action="/admin/login"><label for="password">비밀번호</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"><div class="actions"><button type="submit">로그인</button></div></form></section>',status);
 const toolbar='<div class="actions"><a class="button" href="/admin/new">새 글 작성</a><a class="button secondary" href="/admin">게시글 관리</a><form method="post" action="/admin/logout"><button class="secondary">로그아웃</button></form></div>';
 const editor=(error="",d={},status=200)=>html(d.sha?"글 수정":"글쓰기",editorPage(d,error),status,composeHead);
