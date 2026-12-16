@@ -9,7 +9,7 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T07:51:44.311Z'
+updateDate: '2026-12-16T08:09:18.464Z'
 featuredSlot: 1
 image: /uploads/db1f9fd7-645c-4c6a-b633-7cf99a35544a.png
 imageAlt: ''
@@ -353,6 +353,18 @@ imageAlt: ''
 > 
 > 
 > 
+> <div class="kore-blank-line" aria-hidden="true"></div>
+> 
+> 
+> 
+> <div class="kore-blank-line" aria-hidden="true"></div>
+> 
+> 
+> 
+> <div class="kore-blank-line" aria-hidden="true"></div>
+> 
+> 
+> 
 > 과연 사고의 영역에 속해 있었는가.<br>아니면 숙련된 반복의 영역에 속해 있었는가.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
@@ -427,17 +439,17 @@ AI에게 웹사이트의 문제를 분석하도록 요청하면,
 
 조직 내부의 이해관계까지 고려했을 때
 
-지금 당장 무엇을 개선해야 하는가.
-
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+'지금 당장 무엇을 개선해야 하는가?'
+
+'어떤 문제는 해결해야 하고, 어떤 문제는 당분간 남겨 두어야 하는가?'
+
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-어떤 문제는 해결해야 하고,
-
-어떤 문제는 당분간 남겨 두어야 하는가.
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 나아가, 우리가 애초에 해결하고자 했던 문제가
 
@@ -483,7 +495,13 @@ AI에게 웹사이트의 문제를 분석하도록 요청하면,
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-오랫동안 우리는 정답을 가진 사람에게 높은 가치를 부여해 왔다.
+오랫동안 우리는 정답을 가진 사람에게
+
+높은 가치를 부여해 왔다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 많은 것을 알고 있는 사람,
 
@@ -491,13 +509,19 @@ AI에게 웹사이트의 문제를 분석하도록 요청하면,
 
 복잡한 정보를 기억하고
 
-필요할 때 꺼내 쓸 수 있는 사람이 경쟁에서 우위를 점했다.
+필요할 때 꺼내 쓸 수 있는 사람이
+
+경쟁에서 우위를 점했다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-그러나 답을 얻는 데 드는 비용이 급격히 낮아지고 있는 지금,
+그러나
+
+답을 얻는 데 드는 비용이
+
+급격히 낮아지고 있는 지금,
 
 희소해지는 것은 오히려 질문의 질이다.
 
@@ -523,9 +547,15 @@ AI에게 웹사이트의 문제를 분석하도록 요청하면,
 
 더욱 높은 가치를 지니게 될 것이라 생각한다.
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 물론 그것은
 
-프롬프트를 능숙하게 작성하는 기술만으로 얻어지는 능력이 아니다.
+프롬프트를 능숙하게 작성하는 기술만으로
+
+얻어지는 능력이 아니다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -563,7 +593,7 @@ AI에게 웹사이트의 문제를 분석하도록 요청하면,
 
 말의 이면에 존재하는 의도를 헤아리며,
 
-내가 이해한 것이 과연 옳은지를 끊임없이 되묻는 것.
+내가 이해한 것이 과연 옳은 지를 끊임없이 되묻는 것.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
