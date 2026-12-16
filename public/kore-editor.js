@@ -88,7 +88,7 @@
       const r=await fetch('/admin/upload',{method:'POST',body:data,credentials:'same-origin'});
       const v=await r.json();if(!r.ok||!v.url)throw Error(v.error||'업로드 실패');
       if(destination==='cover'){form.elements.image.value=v.url;form.elements.imageAlt.value=alt;}
-      else {const clean=alt.replace(/[\[\]\r\n]/g,' ');insert('\n!['+clean+']('+v.url+')\n');}
+      else {const clean=alt.replace(/[[\]\r\n]/g,' ');insert('\n!['+clean+']('+v.url+')\n');}
       message('이미지 저장 완료. 사이트에 표시되려면 배포가 완료되어야 합니다.');update();
     }catch(e){message('이미지를 저장하지 못했습니다. '+e.message);}
   }
