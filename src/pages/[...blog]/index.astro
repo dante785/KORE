@@ -6,7 +6,7 @@ import type { ImageMetadata } from 'astro';
 import Layout from '~/layouts/PageLayout.astro';
 import SinglePost from '~/components/blog/SinglePost.astro';
 import AuthorBio from '~/components/kore/AuthorBio.astro';
-import { authorName, authorId, authorUrl, authorKoreanName } from '~/utils/author';
+import { authorName, authorId, authorUrl, authorKoreanName, isSiteAuthor } from '~/utils/author';
 
 import { getCanonical, getPermalink } from '~/utils/permalinks';
 import {
@@ -60,7 +60,7 @@ const metadata = merge(
   { ...(post?.metadata ? { ...post.metadata, canonical: post.metadata?.canonical || url } : {}) }
 ) as MetaData;
 
-const isKoreAuthor = post.author === authorName || post.author === authorKoreanName;
+const isKoreAuthor = isSiteAuthor(post.author);
 const section = post.category?.slug === 'research' ? 'Research' : post.category?.slug === 'journal' ? 'Journal' : 'Insights';
 const sectionUrl = section === 'Research' ? '/research' : section === 'Journal' ? '/journal' : '/blog';
 

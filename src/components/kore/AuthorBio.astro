@@ -1,5 +1,5 @@
 ---
-import { authorName, authorKoreanName, authorRole, authorDescription } from '~/utils/author';
+import { authorName, authorKoreanName, authorRole, authorDescription, authorProjects } from '~/utils/author';
 
 interface Props {
   showLink?: boolean;
@@ -7,12 +7,30 @@ interface Props {
 const { showLink = true } = Astro.props;
 ---
 
-<section aria-labelledby="author-heading" class="border-t border-gray-200 dark:border-slate-800 py-10 sm:py-12">
+<section aria-labelledby="author-heading" class="border-t border-gray-200 py-10 sm:py-12 dark:border-slate-800">
   <p class="text-xs font-semibold tracking-[0.2em] text-teal-700 dark:text-teal-300">ABOUT THE AUTHOR</p>
-  <h2 id="author-heading" class="mt-4 text-2xl font-bold tracking-tight">{authorKoreanName} <span class="ml-2 text-sm font-medium text-muted">{authorName}</span></h2>
+  <h2 id="author-heading" class="mt-4 text-2xl font-bold tracking-tight">
+    {authorKoreanName}
+    <span class="ml-2 text-sm font-medium text-muted">{authorName}</span>
+  </h2>
   <p class="mt-2 text-sm font-medium text-muted">{authorRole}</p>
-  <p class="mt-4 max-w-2xl leading-relaxed text-muted break-keep">
-    {authorDescription}
-  </p>
-  {showLink && <a href="/about" class="mt-5 inline-block text-sm font-medium underline underline-offset-4">저자 소개 <span aria-hidden="true">↗</span></a>}
+  <p class="mt-4 max-w-2xl leading-relaxed text-muted break-keep">{authorDescription}</p>
+  <h3 class="mt-7 text-sm font-semibold">주요 프로젝트</h3>
+  <dl class="mt-3 max-w-2xl divide-y divide-gray-200 border-y border-gray-200 text-sm dark:divide-slate-800 dark:border-slate-800">
+    {
+      authorProjects.map((project) => (
+        <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+          <dt class="font-medium">{project.name}</dt>
+          <dd class="text-muted break-keep">{project.description}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  {
+    showLink && (
+      <a href="/about" class="mt-5 inline-block text-sm font-medium underline underline-offset-4">
+        저자 소개 <span aria-hidden="true">↗</span>
+      </a>
+    )
+  }
 </section>

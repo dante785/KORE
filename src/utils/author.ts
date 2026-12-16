@@ -1,18 +1,29 @@
 import { SITE } from 'astrowind:config';
 
-export const authorName = 'Korea Choi';
-export const authorKoreanName = '최고려';
+export const authorName = 'Choi Korea';
+export const authorKoreanName = '최 고려';
 export const authorRole = 'Technical SEO & GEO Specialist';
 export const authorDescription =
-  '검색엔진과 AI 검색의 작동 방식을 분석하고, 데이터와 실험을 바탕으로 검색 가시성을 개선하는 일을 합니다. 실무에서 마주한 문제와 해결 과정, 그리고 일과 삶에 대한 생각을 기록합니다.';
+  '매드코퍼레이션에서 Technical SEO와 GEO를 담당하고 있으며, 아티언스 SEO 컨설턴트와 KindaGrowth SEO Lead를 거쳤습니다. Google 및 Naver 검색엔진 최적화, 검색 전략 수립과 프로젝트 운영 경험을 보유하고 있습니다.';
+export const authorProjects = [
+  { name: '삼성전자', description: 'Monitor / Display 글로벌 사이트 Technical SEO' },
+  { name: '직방 / 호갱노노', description: 'Naver SEO 전략 및 운영' },
+  { name: '프리윌린', description: 'Naver SEO 전략 및 운영' },
+  { name: '파고다어학원', description: 'Naver SEO' },
+];
 export const authorUrl = new URL('/about', SITE.site).toString();
 export const authorId = authorUrl + '#person';
+
+export const isSiteAuthor = (name?: string) =>
+  [authorName, authorKoreanName, 'Korea Choi', '최고려'].includes(name || '');
 
 export const authorEntity = {
   '@type': 'Person',
   '@id': authorId,
   name: authorName,
   alternateName: authorKoreanName,
+  familyName: 'Choi',
+  givenName: 'Korea',
   jobTitle: authorRole,
   description: authorDescription,
   url: authorUrl,
