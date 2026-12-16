@@ -1,0 +1,263 @@
+(() => {
+  const form=document.querySelector('#kore-compose');
+  if(!form)return;
+  const body=document.querySelector('#visual-body'), source=form.elements.body, title=form.elements.title;
+  const panel=document.querySelector('#publish-panel'), shade=document.querySelector('#panel-shade'), modal=document.querySelector('#preview-modal');
+  const file=document.querySelector('#compose-image'), status=document.querySelector('#editor-status');
+  let draftKey='kore-compose-draft:'+ (form.elements.sha?form.elements.slug.value:'new');
+  let dirty=false, savedRange=null, uploadTarget='body', uploading=false, saving=false;
+  const message=s=>{status.textContent=s;};
+  const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+  const safeUrl=s=>{if(/^\/(?!\/)/.test(s)&&!s.includes('\\'))return s;try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null;}catch{return null;}};
+  function appendInline(parent,text) {
+    // Preserve each explicit break independently, without parsing arbitrary HTML.
+    const segments=text.split(/(<br\s*\/?>)/gi);
+    if(segments.length>1){
+      for(const segment of segments){if(/^<br\s*\/?>$/i.test(segment))parent.append(node('br'));else if(segment)appendInline(parent,segment);}
+      return;
+    }
+    const re=/(!?)\[([^\]\n]*)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*|~~([^~\n]+)~~|\*([^*\n]+)\*|`([^`\n]+)`/g;
+    let at=0;
+    for(const m of text.matchAll(re)){
+      parent.append(document.createTextNode(text.slice(at,m.index)));
+      if(m[3]){
+        const url=safeUrl(m[3]);
+        if(!url)parent.append(document.createTextNode(m[0]));
+        else if(m[1]){const img=node('img');img.src=url;img.alt=m[2];parent.append(img);}
+        else{const a=node('a',m[2]);a.href=url;a.dataset.originalHref=m[3];parent.append(a);}
+      }else parent.append(node(m[4]?'strong':m[5]?'s':m[6]?'em':'code',m[4]||m[5]||m[6]||m[7]));
+      at=m.index+m[0].length;
+    }
+    parent.append(document.createTextNode(text.slice(at)));
+  }
+  const blankMarker="<div class=\"kore-blank-line\" aria-hidden=\"true\"></div>";
+  function isBlankMarker(line){
+    const normalized=line.trim().replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&quot;|&#34;/gi,'"').replace(/&amp;/gi,'&').replace(/\\(["'])/g,'$1');
+    return /^(?:&nbsp;|&#160;|\u00a0)$/i.test(line.trim()) || /^<div\s+class\s*=\s*["']kore-blank-line["']\s+aria-hidden\s*=\s*["']true["']\s*>\s*<\/div\s*>$/i.test(normalized);
+  }
+  function renderMarkdown(raw,root){
+    root.replaceChildren();const lines=raw.replace(/\r\n/g,'\n').split('\n');
+    let p=null,list=null,table=null,code=null,fence='',quote=null;
+    for(let i=0;i<lines.length;i++){
+      const line=lines[i],fm=/^(\x60{3,}|~{3,})(.*)$/.exec(line);
+      if(code){if(fm&&fm[1][0]===fence[0]&&fm[1].length>=fence.length){code=null;fence='';}else code.append(document.createTextNode(line+'\n'));continue;}
+      if(fm){p=list=table=quote=null;const pre=node('pre');code=node('code');code.dataset.language=fm[2].trim();pre.append(code);root.append(pre);fence=fm[1];continue;}
+      if(isBlankMarker(line)){p=list=table=quote=null;const gap=node('p');gap.append(node('br'));root.append(gap);continue;}
+      if(!line.trim()){p=list=table=quote=null;continue;}
+      const heading=/^(#{1,6})\s+(.+)$/.exec(line);
+      if(heading){p=list=table=quote=null;const h=node('h'+heading[1].length);appendInline(h,heading[2]);root.append(h);continue;}
+      if(/^\s*(?:---+|\*\*\*+|___+)\s*$/.test(line)){p=list=table=quote=null;root.append(node('hr'));continue;}
+      const li=/^(\s*)([-*+]|\d+\.)\s+(.+)$/.exec(line);
+      if(li){p=table=quote=null;const tag=/\d/.test(li[2])?'OL':'UL';if(!list||list.tagName!==tag){list=node(tag);root.append(list);}const item=node('li');appendInline(item,li[3]);list.append(item);continue;}
+      list=null;
+      if(line.trim().startsWith('|')&&line.trim().endsWith('|')){
+        p=quote=null;const cells=line.trim().slice(1,-1).split(/(?<!\\)\|/).map(x=>x.trim());
+        if(cells.every(x=>/^:?-{3,}:?$/.test(x)))continue;
+        if(!table){table=node('table');root.append(table);}
+        const row=node('tr');cells.forEach(t=>{const cell=node(table.rows.length?'td':'th');appendInline(cell,t);row.append(cell);});table.append(row);continue;
+      }
+      table=null;
+      if(line.startsWith('>')){p=null;if(!quote){quote=node('blockquote');root.append(quote);}const q=node('p');appendInline(q,line.replace(/^>\s?/,''));quote.append(q);continue;}
+      quote=null;
+      if(!p){p=node('p');root.append(p);}
+      else if(p.lastChild?.nodeName!=='BR')p.append(document.createTextNode(' '));
+      const hardBreak=/ {2,}$|\\$/.test(line);
+      appendInline(p,hardBreak?line.replace(/ {2,}$|\\$/,''):line);
+      if(hardBreak)p.append(node('br'));
+    }
+  }
+  const escapeMd=s=>s.replace(/\\/g,'\\\\').replace(/([*_[\]~\x60])/g,'\\$1');
+  function md(n){
+    if(n.nodeType===Node.TEXT_NODE)return escapeMd(n.textContent);
+    if(n.nodeType!==Node.ELEMENT_NODE)return '';
+    const tag=n.tagName.toLowerCase(), inner=()=>Array.from(n.childNodes).map(md).join('');
+    if(tag==='br')return '<br>';
+    if(tag==='img'){const url=safeUrl(n.dataset.savedSrc||n.getAttribute('src')||'');return url?'!['+escapeMd(n.alt)+']('+url.replace(/\)/g,'%29')+')':'';}
+    if(tag==='a'){const url=safeUrl(n.dataset.originalHref||n.getAttribute('href')||'');return url?'['+inner()+']('+url.replace(/\)/g,'%29')+')':inner();}
+    if(['b','strong'].includes(tag))return '**'+inner()+'**';
+    if(['i','em'].includes(tag))return '*'+inner()+'*';
+    if(['s','strike','del'].includes(tag))return '~~'+inner()+'~~';
+    if(tag==='pre'){const raw=n.textContent.replace(/\n$/,'');let fence='~~~';while(raw.includes(fence))fence+='~';const lang=(n.querySelector('code')?.dataset.language||'').replace(/[^a-zA-Z0-9_+-]/g,'');return '\n\n'+fence+lang+'\n'+raw+'\n'+fence+'\n\n';}
+    if(tag==='code'){let fence='\x60';while(n.textContent.includes(fence))fence+='\x60';return fence+n.textContent+fence;}
+    if(/^h[1-6]$/.test(tag))return '\n\n'+'#'.repeat(Math.max(2,Number(tag[1])))+' '+inner().trim()+'\n\n';
+    if(tag==='hr')return '\n\n---\n\n';
+    if(tag==='blockquote')return '\n\n'+inner().trim().split('\n').map(l=>'> '+l).join('\n')+'\n\n';
+    if(tag==='ul'||tag==='ol')return '\n\n'+Array.from(n.children).filter(x=>x.tagName==='LI').map((li,i)=>(tag==='ol'?(i+1)+'. ':'- ')+Array.from(li.childNodes).map(md).join('').trim().replace(/\n/g,'\n  ')).join('\n')+'\n\n';
+    if(tag==='table'){const rows=Array.from(n.rows).map(row=>Array.from(row.cells).map(cell=>Array.from(cell.childNodes).map(md).join('').trim().replace(/\n+/g,' ').replace(/(?<!\\)\|/g,'\\|')));if(!rows.length)return '';const width=Math.max(...rows.map(r=>r.length));const row=r=>'| '+Array.from({length:width},(_,i)=>r[i]||'').join(' | ')+' |';return '\n\n'+row(rows[0])+'\n'+row(Array(width).fill('---'))+'\n'+rows.slice(1).map(row).join('\n')+'\n\n';}
+    if(tag==='p'||tag==='div'){
+      const blockChildren=Array.from(n.childNodes).some(x=>x.nodeType===Node.ELEMENT_NODE&&['DIV','P','H2','H3','H4','PRE','UL','OL','TABLE','BLOCKQUOTE'].includes(x.tagName));
+      if(blockChildren)return '\n\n'+inner()+'\n\n';
+      const meaningful=Boolean(n.textContent.replace(/\u00a0/g,' ').trim())||Boolean(n.querySelector?.('img,hr'));
+      if(!meaningful){
+        const count=Math.max(1,n.querySelectorAll?.('br').length||Array.from(n.childNodes).filter(x=>x.tagName==='BR').length);
+        return '\n\n'+Array(count).fill(blankMarker).join('\n\n')+'\n\n';
+      }
+      return '\n\n'+inner().trim()+'\n\n';
+    }
+    return inner();
+  }
+  function sync(){if(dirty){
+    const chunks=Array.from(body.childNodes).map(md);
+    source.value=chunks.map((chunk,i)=>chunk.startsWith('\n\n')&&chunks[i-1]?.endsWith('\n\n')?chunk.slice(2):chunk).join('').trim();
+  }document.querySelector('#compose-count').textContent=(body.innerText||'').length+'자';}
+  function resizeTitle(){title.style.height='auto';title.style.height=Math.max(50,title.scrollHeight)+'px';}
+  function capture(){const s=getSelection();if(s?.rangeCount&&body.contains(s.anchorNode)&&body.contains(s.focusNode))savedRange=s.getRangeAt(0).cloneRange();}
+  function focusBody(){body.focus();const s=getSelection();if(savedRange&&body.contains(savedRange.commonAncestorContainer)){s.removeAllRanges();s.addRange(savedRange);}else{const r=document.createRange();r.selectNodeContents(body);r.collapse(false);s.removeAllRanges();s.addRange(r);}}
+  function insert(n){focusBody();const s=getSelection();if(!s.rangeCount)return;const r=s.getRangeAt(0);r.deleteContents();r.insertNode(n);r.setStartAfter(n);r.collapse(true);s.removeAllRanges();s.addRange(r);capture();changed();}
+  function changed(){dirty=true;sync();states();}
+  const toggleCmds=['bold','italic','strikeThrough','insertUnorderedList','insertOrderedList'];
+  function states(){const s=getSelection();if(!s||!body.contains(s.anchorNode))return;for(const cmd of toggleCmds){const b=form.querySelector('[data-cmd="'+cmd+'"]');b?.setAttribute('aria-pressed',String(document.queryCommandState(cmd)));}const block=String(document.queryCommandValue('formatBlock')||'p').replace(/[<>]/g,'').toLowerCase();const sel=document.querySelector('#paragraph-style');if([...sel.options].some(o=>o.value===block))sel.value=block;}
+  function chooseSection(){
+    const sec=form.querySelector('[name=editor-section]:checked')?.value||'';
+    for(const field of form.querySelectorAll('[data-topic-section]')){field.disabled=field.dataset.topicSection!==sec;field.hidden=field.disabled;}
+    const choice=form.querySelector('[name=topic-Insights]:checked')?.value;
+    const custom=document.querySelector('#custom-category');
+    custom.disabled=sec!=='Insights'||choice!=='__custom';custom.hidden=custom.disabled;
+    form.elements.category.value=sec==='Insights'?(choice==='__custom'?custom.value:choice||''):sec;
+  }
+  function selectedTags(){
+    const sec=form.querySelector('[name=editor-section]:checked')?.value;
+    const tags=form.elements.tags.value.split(',').map(x=>x.trim()).filter(Boolean);
+    const extra=sec&&sec!=='Insights'?[...form.querySelectorAll('[name="topic-'+sec+'"]:checked')].map(x=>x.value):[];
+    const allTopics=sec&&sec!=='Insights'?[...form.querySelectorAll('[data-topic-section="'+sec+'"] input[type=checkbox]')].map(x=>x.value):[];
+    return [...new Set([...tags.filter(t=>!allTopics.includes(t)),...extra])].join(', ');
+  }
+  function showPanel(){chooseSection();panel.hidden=false;shade.hidden=false;panel.querySelector('input[type=radio]')?.focus();}
+  function closePanel(){panel.hidden=true;shade.hidden=true;}
+  function preview(){sync();const dest=document.querySelector('#preview-content');dest.replaceChildren(node('h1',title.value),Object.assign(node('p',form.elements.excerpt.value),{className:'preview-excerpt'}));dest.append(...[...body.childNodes].map(n=>n.cloneNode(true)));modal.hidden=false;}
+  function snapshot(){sync();const data={};for(const f of form.elements)if(f.name&&f.type!=='file'&&f.type!=='submit'&&f.type!=='button'){if(f.type==='radio'){if(f.checked)data[f.name]=f.value;}else if(f.type==='checkbox'){if(f.name.startsWith('topic-')){if(f.checked)(data[f.name]||=[]).push(f.value);}else data[f.name]=f.checked;}else data[f.name]=f.value;}return data;}
+  function local(){try{localStorage.setItem(draftKey,JSON.stringify(snapshot()));message('임시저장 완료');}catch{message('임시저장 실패: 브라우저 저장 공간을 확인하세요.');}}
+  function restore(){try{const data=JSON.parse(localStorage.getItem(draftKey)||'null');if(!data){message('저장된 글이 없습니다.');return;}if(!confirm('현재 내용을 임시저장된 글로 바꿀까요?'))return;for(const f of form.elements){if(!f.name||f.name==='sha'||f.name==='intent'||f.name==='slug'&&form.elements.sha)continue;if(!(f.name in data)){if(f.type==='checkbox'||f.type==='radio')f.checked=false;continue;}const v=data[f.name];if(f.type==='radio')f.checked=f.value===v;else if(f.type==='checkbox')f.checked=Array.isArray(v)?v.includes(f.value):Boolean(v);else if(f.type!=='file')f.value=v;}const custom=document.querySelector('#custom-category');if(data.category)custom.value=data.category;renderMarkdown(source.value,body);dirty=false;chooseSection();resizeTitle();sync();message('임시저장 불러오기 완료');}catch{message('임시저장 내용을 읽을 수 없습니다.');}}
+  async function upload(image,destination){
+    if(!image||uploading)return;
+    if(image.size>8*1024*1024){message('8MB 이하의 사진을 선택하세요.');return;}
+    if(!confirm('사진은 공개 GitHub 저장소에 업로드됩니다. 계속할까요?'))return;
+    const alt=prompt('이미지 대체 텍스트 (ALT)','');if(alt===null)return;
+    uploading=true;message('사진 업로드 중');
+    try{const data=new FormData();data.append('image',image);const r=await fetch('/admin/upload',{method:'POST',body:data,credentials:'same-origin'});const v=await r.json();if(!r.ok||!v.url)throw Error(v.error||'업로드 실패');
+      if(destination==='cover'){form.elements.image.value=v.url;form.elements.imageAlt.value=alt;}else{const img=node('img');img.src=URL.createObjectURL(image);img.dataset.savedSrc=v.url;img.alt=alt;const p=node('p');p.append(img);insert(p);}
+      message('사진 저장 완료');
+    }catch(e){message('사진 업로드 실패: '+e.message);}finally{uploading=false;}
+  }
+  const resultDialog=document.querySelector('#save-result');
+  const resultTitle=document.querySelector('#save-result-title'), resultMessage=document.querySelector('#save-result-message'), resultIcon=document.querySelector('#save-result-icon');
+  const resultClose=document.querySelector('#save-result-close'), resultList=document.querySelector('#save-result-list'), resultView=document.querySelector('#save-result-view'), resultRecheck=document.querySelector('#save-result-recheck');
+  let lastSave=null, checkGeneration=0;
+  function result(state,heading,description){
+    resultDialog.dataset.state=state;
+    resultTitle.textContent=heading;resultMessage.textContent=description;
+    resultIcon.textContent=state==='success'?'✓':state==='error'?'!':state==='unknown'?'?':'';
+    resultClose.disabled=state==='saving';
+    resultList.hidden=!lastSave||state==='saving';
+    resultView.hidden=!lastSave?.url||state!=='success';
+    if(lastSave?.url)resultView.href=lastSave.url;
+    resultRecheck.hidden=!lastSave?.revision||state!=='pending';
+    if(!resultDialog.open)resultDialog.showModal();
+  }
+  resultDialog.addEventListener('cancel',e=>{if(saving)e.preventDefault();});
+  async function checkPublication(poll=false){
+    if(!lastSave?.url||!lastSave.revision)return;
+    const current=lastSave, generation=++checkGeneration;
+    const rounds=poll?15:1;
+    for(let i=0;i<rounds;i++){
+      if(generation!==checkGeneration||lastSave!==current)return;
+      try{
+        const u=new URL(current.url,location.origin);u.searchParams.set('_kore_check',String(Date.now()));
+        const r=await fetch(u,{cache:'no-store',credentials:'same-origin'});
+        if(r.ok){
+          const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+          if(doc.querySelector('[data-kore-revision]')?.getAttribute('data-kore-revision')===current.revision){
+            if(generation!==checkGeneration)return;
+            if(resultDialog.open)result('success','발행 완료','저장한 최신 내용이 실제 게시글 페이지에 반영된 것을 확인했습니다.');
+            else{resultDialog.dataset.state='success';resultView.hidden=false;resultRecheck.hidden=true;}
+            message('발행 완료');return;
+          }
+        }
+      }catch{}
+      if(i<rounds-1)await new Promise(resolve=>setTimeout(resolve,4000));
+    }
+    if(generation!==checkGeneration)return;
+    if(resultDialog.open)result('pending','저장 완료 · 배포 확인 중','GitHub 저장은 성공했습니다. 공개 페이지에서는 아직 이번 수정본이 확인되지 않았습니다. 배포 상태 확인 버튼으로 다시 확인할 수 있습니다.');
+    message('저장 완료 / 배포 미확인');
+  }
+  async function submitArticle(e){
+    e.preventDefault();
+    if(saving||uploading){message('진행 중인 작업이 완료된 후 저장하세요.');return;}
+    chooseSection();sync();
+    if(!form.elements.category.value&&form.elements.intent.value!=='draft'){
+      showPanel();result('error','발행할 수 없습니다','게시 영역과 세부 주제를 선택하세요.');return;
+    }
+    form.elements.tags.value=selectedTags();
+    try{localStorage.setItem(draftKey,JSON.stringify(snapshot()));}catch{if(!confirm('브라우저 임시저장에 실패했습니다. 발행을 계속할까요?'))return;}
+    const payload=new FormData(form);
+    const isDraft=payload.get('intent')==='draft';
+    saving=true;lastSave=null;checkGeneration++;
+    result('saving',isDraft?'임시저장 중':'발행 요청 중','게시글을 GitHub에 저장하고 있습니다.');
+    try{
+      const r=await fetch('/admin/save',{method:'POST',body:payload,headers:{Accept:'application/json'},credentials:'same-origin'});
+      let data;try{data=await r.json();}catch{result('unknown','저장 결과 확인 필요',r.status===401||r.status===403?'로그인 세션 또는 접근 권한을 확인하세요. 작성 내용은 화면에 유지됩니다.':'서버 응답을 확인하지 못했습니다. 글 목록에서 저장 여부를 먼저 확인하세요.');return;}
+      if(!r.ok||!data.ok){result('error',isDraft?'임시저장 실패':'발행 실패',data.error||'서버에 저장하지 못했습니다. 작성 내용은 유지됩니다.');return;}
+      lastSave=data;
+      if(data.sha&&/^[a-f0-9]{40}$/.test(data.sha)){
+        let sha=form.elements.namedItem('sha');if(!sha){sha=node('input');sha.type='hidden';sha.name='sha';form.append(sha);}sha.value=data.sha;
+        form.elements.slug.value=data.slug;form.elements.slug.readOnly=true;form.dataset.published=String(!data.draft);
+        try{history.replaceState(null,'',data.editUrl);}catch{}
+        try{localStorage.removeItem(draftKey);}catch{}draftKey='kore-compose-draft:'+data.slug;
+      }else{
+        result('pending','저장 완료','저장소가 성공 응답을 반환했습니다. 글 목록에서 최신 글을 다시 열어 수정하세요.');return;
+      }
+      closePanel();
+      if(data.draft){result('success','임시저장 완료','게시글을 저장했습니다. 글 목록의 임시저장 탭에서 확인할 수 있습니다.');message('임시저장 완료');}
+      else{result('pending','저장 완료 · 배포 확인 중','GitHub 저장에 성공했습니다. 공개 페이지에 이번 수정본이 반영됐는지 확인하고 있습니다.');message('저장 완료 / 배포 확인 중');void checkPublication(true);}
+    }catch{result('unknown','저장 결과 확인 필요','연결이 끊겼거나 응답을 받지 못했습니다. 중복 발행을 피하려면 글 목록을 먼저 확인하세요. 작성 내용은 유지됩니다.');}
+    finally{saving=false;resultClose.disabled=false;form.elements.intent.value='publish';}
+  }
+  function perform(cmd){
+    if(cmd==='resultclose'){if(!saving)resultDialog.close();return;}
+    if(cmd==='recheck'){void checkPublication(false);return;}
+    if(['settings','close','preview','previewclose','local','restore','serverdraft','cover','image'].includes(cmd)){
+      if(cmd==='settings'){form.elements.intent.value='publish';showPanel();}if(cmd==='close')closePanel();if(cmd==='preview')preview();if(cmd==='previewclose')modal.hidden=true;if(cmd==='local')local();if(cmd==='restore')restore();
+      if(cmd==='cover'||cmd==='image'){uploadTarget=cmd==='cover'?'cover':'body';file.click();}
+      if(cmd==='serverdraft'){
+        if(saving||uploading){message('진행 중인 작업이 완료된 후 저장하세요.');return;}
+        if(form.dataset.published==='true'){local();message('수정 내용을 이 브라우저에 임시저장했습니다. 공개 글은 유지됩니다.');return;}
+        if(!confirm('임시저장한 글은 사이트에 공개되지 않지만 공개 GitHub 저장소에서는 열람될 수 있습니다. 저장할까요?'))return;
+        if(!title.value.trim()){title.value='제목 없는 글';resizeTitle();}
+        if(!form.elements.slug.value.trim())form.elements.slug.value='draft-'+crypto.randomUUID();
+        if(!form.elements.publishDate.value)form.elements.publishDate.value=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+        form.elements.intent.value='draft';
+        if(!form.checkValidity()){showPanel();form.reportValidity();form.elements.intent.value='publish';return;}
+        local();
+        form.requestSubmit();
+      }
+      return;
+    }
+    focusBody();
+    if(cmd==='link'){const url=prompt('링크 주소 (https://...)');const valid=url&&safeUrl(url);if(valid){const a=node('a',getSelection()?.toString()||valid);a.href=valid;a.dataset.originalHref=valid;insert(a);}return;}
+    if(cmd==='table'){const rows=Number(prompt('행 수 (1~20)','3')),cols=Number(prompt('열 수 (1~8)','2'));if(!Number.isInteger(rows)||!Number.isInteger(cols)||rows<1||rows>20||cols<1||cols>8)return;const table=node('table');for(let i=0;i<rows;i++){const tr=table.insertRow();for(let j=0;j<cols;j++){const td=node(i===0?'th':'td',i===0?'제목':'내용');tr.append(td);}}insert(table);return;}
+    if(cmd==='quote'){document.execCommand('formatBlock',false,'blockquote');}
+    else if(cmd==='rule'){insert(node('hr'));return;}
+    else if(cmd==='code'){const pre=node('pre'),code=node('code',getSelection()?.toString()||'코드를 입력하세요.');pre.append(code);insert(pre);return;}
+    else if(cmd==='inlinecode'){insert(node('code',getSelection()?.toString()||'코드'));return;}
+    else document.execCommand(cmd,false,null);
+    capture();changed();
+  }
+  form.addEventListener('mousedown',e=>{if(e.target.closest('.compose-tools button,.format-tools button'))e.preventDefault();});
+  form.addEventListener('click',e=>{const b=e.target.closest('button[data-cmd]');if(b)perform(b.dataset.cmd);});
+  document.querySelector('#paragraph-style').addEventListener('change',e=>{focusBody();document.execCommand('formatBlock',false,e.target.value);capture();changed();});
+  document.addEventListener('selectionchange',()=>{capture();states();});
+  body.addEventListener('focus',()=>{try{document.execCommand('defaultParagraphSeparator',false,'p');}catch{}});
+  body.addEventListener('input',changed);
+  title.addEventListener('input',resizeTitle);
+  body.addEventListener('paste',e=>{e.preventDefault();const image=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(image){void upload(image,'body');return;}document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));changed();});
+  body.addEventListener('drop',e=>{e.preventDefault();const img=[...e.dataTransfer.files].find(f=>f.type.startsWith('image/'));if(img)void upload(img,'body');});
+  file.addEventListener('change',()=>{const f=file.files[0];file.value='';void upload(f,uploadTarget);});
+  form.addEventListener('change',e=>{if(e.target.name==='editor-section'||e.target.name.startsWith('topic-'))chooseSection();});
+  document.querySelector('#custom-category').addEventListener('input',chooseSection);
+  shade.addEventListener('click',closePanel);
+  form.addEventListener('submit',submitArticle);
+  form.addEventListener('invalid',e=>{if(panel.contains(e.target))showPanel();},true);
+  panel.querySelector('button[type=submit]').addEventListener('click',()=>{form.elements.intent.value='publish';});
+  renderMarkdown(source.value,body);resizeTitle();chooseSection();sync();
+  if(document.querySelector('.compose-error')){showPanel();result('error','저장 실패',document.querySelector('.compose-error').textContent);}
+})();
