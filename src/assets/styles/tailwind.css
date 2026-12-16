@@ -150,3 +150,40 @@
   color: var(--shiki-dark) !important;
   background-color: var(--shiki-dark-bg) !important;
 }
+
+/* KORE editorial rhythm: headings establish a stronger separation than body paragraphs.
+   Scope to public main content, including article prose and shared page components. */
+#main-content {
+  --kore-paragraph-gap: 0.625rem;
+  --kore-page-title-gap: 2rem;
+  --kore-section-title-gap: 1.75rem;
+  --kore-subtitle-gap: 1.25rem;
+}
+#main-content p + p {
+  margin-block-start: var(--kore-paragraph-gap);
+}
+#main-content h1 + :is(p, ul, ol, dl, blockquote, div) {
+  margin-block-start: var(--kore-page-title-gap);
+}
+#main-content h2 + :is(p, ul, ol, dl, blockquote, div) {
+  margin-block-start: var(--kore-section-title-gap);
+}
+#main-content :is(h3, h4, h5, h6) + :is(p, ul, ol, dl, blockquote, div) {
+  margin-block-start: var(--kore-subtitle-gap);
+}
+/* Compact cards retain their density while still distinguishing heading and body. */
+#main-content article.group h2 + p {
+  margin-block-start: var(--kore-subtitle-gap);
+}
+/* Blank lines authored in a post remain independent spacing blocks. */
+#main-content .kore-post-body .kore-blank-line {
+  margin-block: 0;
+  height: 1.75em;
+}
+@media (width < 40rem) {
+  #main-content {
+    --kore-page-title-gap: 1.75rem;
+    --kore-section-title-gap: 1.5rem;
+    --kore-subtitle-gap: 1.125rem;
+  }
+}
