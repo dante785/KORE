@@ -92,7 +92,7 @@
     const sec=form.querySelector('[name=editor-section]:checked')?.value;
     const tags=form.elements.tags.value.split(',').map(x=>x.trim()).filter(Boolean);
     const extra=sec&&sec!=='Insights'?[...form.querySelectorAll('[name="topic-'+sec+'"]:checked')].map(x=>x.value):[];
-    const allTopics=[...form.querySelectorAll('[data-topic-section] input[type=checkbox]')].map(x=>x.value);
+    const allTopics=sec&&sec!=='Insights'?[...form.querySelectorAll('[data-topic-section="'+sec+'"] input[type=checkbox]')].map(x=>x.value):[];
     return [...new Set([...tags.filter(t=>!allTopics.includes(t)),...extra])].join(', ');
   }
   function showPanel(){chooseSection();panel.hidden=false;shade.hidden=false;panel.querySelector('input[type=radio]')?.focus();}
