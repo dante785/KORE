@@ -24,6 +24,7 @@
     }
     parent.append(document.createTextNode(text.slice(at)));
   }
+  const blankMarker="<div class=\"kore-blank-line\" aria-hidden=\"true\"></div>";
   function renderMarkdown(raw,root){
     root.replaceChildren();const lines=raw.replace(/\r\n/g,'\n').split('\n');
     let p=null,list=null,table=null,code=null,fence='',quote=null;
@@ -31,6 +32,7 @@
       const line=lines[i],fm=/^(\x60{3,}|~{3,})(.*)$/.exec(line);
       if(code){if(fm&&fm[1][0]===fence[0]&&fm[1].length>=fence.length){code=null;fence='';}else code.append(document.createTextNode(line+'\n'));continue;}
       if(fm){p=list=table=quote=null;const pre=node('pre');code=node('code');code.dataset.language=fm[2].trim();pre.append(code);root.append(pre);fence=fm[1];continue;}
+      if(line.trim()===blankMarker){p=list=table=quote=null;const gap=node('p');gap.append(node('br'));root.append(gap);continue;}
       if(!line.trim()){p=list=table=quote=null;continue;}
       const heading=/^(#{1,6})\s+(.+)$/.exec(line);
       if(heading){p=list=table=quote=null;const h=node('h'+heading[1].length);appendInline(h,heading[2]);root.append(h);continue;}
@@ -47,8 +49,11 @@
       table=null;
       if(line.startsWith('>')){p=null;if(!quote){quote=node('blockquote');root.append(quote);}const q=node('p');appendInline(q,line.replace(/^>\s?/,''));quote.append(q);continue;}
       quote=null;
-      if(!p){p=node('p');root.append(p);}else p.append(document.createTextNode(' '));
-      appendInline(p,line);
+      if(!p){p=node('p');root.append(p);}
+      else if(p.lastChild?.nodeName!=='BR')p.append(document.createTextNode(' '));
+      const hardBreak=/ {2,}$|\\$/.test(line);
+      appendInline(p,hardBreak?line.replace(/ {2,}$|\\$/,''):line);
+      if(hardBreak)p.append(node('br'));
     }
   }
   const escapeMd=s=>s.replace(/\\/g,'\\\\').replace(/([*_[\]~\x60])/g,'\\$1');
@@ -56,7 +61,7 @@
     if(n.nodeType===Node.TEXT_NODE)return escapeMd(n.textContent);
     if(n.nodeType!==Node.ELEMENT_NODE)return '';
     const tag=n.tagName.toLowerCase(), inner=()=>Array.from(n.childNodes).map(md).join('');
-    if(tag==='br')return '\n';
+    if(tag==='br')return '  \n';
     if(tag==='img'){const url=safeUrl(n.dataset.savedSrc||n.getAttribute('src')||'');return url?'!['+escapeMd(n.alt)+']('+url.replace(/\)/g,'%29')+')':'';}
     if(tag==='a'){const url=safeUrl(n.dataset.originalHref||n.getAttribute('href')||'');return url?'['+inner()+']('+url.replace(/\)/g,'%29')+')':inner();}
     if(['b','strong'].includes(tag))return '**'+inner()+'**';
@@ -69,10 +74,17 @@
     if(tag==='blockquote')return '\n\n'+inner().trim().split('\n').map(l=>'> '+l).join('\n')+'\n\n';
     if(tag==='ul'||tag==='ol')return '\n\n'+Array.from(n.children).filter(x=>x.tagName==='LI').map((li,i)=>(tag==='ol'?(i+1)+'. ':'- ')+Array.from(li.childNodes).map(md).join('').trim().replace(/\n/g,'\n  ')).join('\n')+'\n\n';
     if(tag==='table'){const rows=Array.from(n.rows).map(row=>Array.from(row.cells).map(cell=>Array.from(cell.childNodes).map(md).join('').trim().replace(/\n+/g,' ').replace(/(?<!\\)\|/g,'\\|')));if(!rows.length)return '';const width=Math.max(...rows.map(r=>r.length));const row=r=>'| '+Array.from({length:width},(_,i)=>r[i]||'').join(' | ')+' |';return '\n\n'+row(rows[0])+'\n'+row(Array(width).fill('---'))+'\n'+rows.slice(1).map(row).join('\n')+'\n\n';}
-    if(tag==='p'||tag==='div')return '\n\n'+inner().trim()+'\n\n';
+    if(tag==='p'||tag==='div'){
+      const meaningful=Array.from(n.childNodes).some(x=>x.nodeType===Node.ELEMENT_NODE?x.tagName!=='BR':Boolean(x.textContent.replace(/\u00a0/g,' ').trim()));
+      if(!meaningful)return '\n\n'+blankMarker+'\n\n';
+      return '\n\n'+inner().trim()+'\n\n';
+    }
     return inner();
   }
-  function sync(){if(dirty)source.value=Array.from(body.childNodes).map(md).join('').trim();document.querySelector('#compose-count').textContent=(body.innerText||'').length+'자';}
+  function sync(){if(dirty){
+    const chunks=Array.from(body.childNodes).map(md);
+    source.value=chunks.map((chunk,i)=>chunk.startsWith('\n\n')&&chunks[i-1]?.endsWith('\n\n')?chunk.slice(2):chunk).join('').trim();
+  }document.querySelector('#compose-count').textContent=(body.innerText||'').length+'자';}
   function resizeTitle(){title.style.height='auto';title.style.height=Math.max(50,title.scrollHeight)+'px';}
   function capture(){const s=getSelection();if(s?.rangeCount&&body.contains(s.anchorNode)&&body.contains(s.focusNode))savedRange=s.getRangeAt(0).cloneRange();}
   function focusBody(){body.focus();const s=getSelection();if(savedRange&&body.contains(savedRange.commonAncestorContainer)){s.removeAllRanges();s.addRange(savedRange);}else{const r=document.createRange();r.selectNodeContents(body);r.collapse(false);s.removeAllRanges();s.addRange(r);}}
