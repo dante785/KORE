@@ -12,8 +12,9 @@ const bodies = new Map(entries.map(entry => [entry.id, (entry.body || '').replac
     <h1 id="search-heading" class="text-4xl font-bold tracking-tight">글 검색</h1>
     <form id="kore-search-form" action="/search" method="get" role="search" class="mt-8 flex items-center gap-3 rounded-md border border-gray-300 dark:border-slate-700 px-4 py-2 focus-within:border-teal-600">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+      <select id="kore-search-scope" name="scope" aria-label="검색 범위" class="bg-page text-sm border-r border-gray-300 dark:border-slate-700 pr-2"><option value="all">전체</option><option value="title">제목</option><option value="body">본문</option></select>
       <label class="sr-only" for="kore-search-input">검색어</label>
-      <input id="kore-search-input" type="search" name="q" placeholder="제목, 본문, 태그 검색" maxlength="150" class="min-w-0 flex-1 bg-transparent py-2 outline-none text-base" autocomplete="off" />
+      <input id="kore-search-input" type="search" name="q" placeholder="검색어 입력" maxlength="150" class="min-w-0 flex-1 bg-transparent py-2 outline-none text-base" autocomplete="off" />
       <button type="submit" class="text-sm font-semibold text-teal-700 dark:text-teal-300 py-2">검색</button>
     </form>
     <p id="kore-search-status" role="status" aria-live="polite" class="mt-8 mb-4 text-sm text-muted">전체 게시글 {posts.length}개</p>
@@ -36,13 +37,14 @@ const bodies = new Map(entries.map(entry => [entry.id, (entry.body || '').replac
   function initSearch() {
     const form = document.querySelector<HTMLFormElement>('#kore-search-form');
     const input = document.querySelector<HTMLInputElement>('#kore-search-input');
+    const scope = document.querySelector<HTMLSelectElement>('#kore-search-scope');
     const results = document.querySelector<HTMLElement>('#kore-search-results');
     const status = document.querySelector<HTMLElement>('#kore-search-status');
     const empty = document.querySelector<HTMLElement>('#kore-search-empty');
-    if (!form || !input || !results || !status || !empty || form.dataset.ready) return;
+    if (!form || !input || !scope || !results || !status || !empty || form.dataset.ready) return;
     form.dataset.ready = 'true';
     const items = Array.from(results.querySelectorAll<HTMLElement>('[data-search-title]')).map((element, index) => ({
-      element, index, title: normalize(element.dataset.searchTitle || ''), meta: normalize(element.dataset.searchMeta || ''), body: normalize(element.dataset.searchBody || ''),
+      element, index, title: normalize(element.dataset.searchTitle || ''), body: normalize(element.dataset.searchBody || ''),
     }));
     const search = () => {
       const query = normalize(input.value);
@@ -50,11 +52,11 @@ const bodies = new Map(entries.map(entry => [entry.id, (entry.body || '').replac
       const ranked = items.map(item => {
         let score = 0;
         for (const token of tokens) {
-          const weight = item.title.includes(token) ? 8 : item.meta.includes(token) ? 4 : item.body.includes(token) ? 1 : 0;
+          const weight = scope.value === 'title' ? (item.title.includes(token) ? 8 : 0) : scope.value === 'body' ? (item.body.includes(token) ? 1 : 0) : item.title.includes(token) ? 8 : item.body.includes(token) ? 1 : 0;
           if (!weight) return { ...item, score: -1 };
           score += weight;
         }
-        if (query && item.title.includes(query)) score += 5;
+        if (scope.value !== 'body' && query && item.title.includes(query)) score += 5;
         return { ...item, score };
       }).sort((a, b) => b.score - a.score || a.index - b.index);
       let count = 0;
@@ -67,11 +69,15 @@ const bodies = new Map(entries.map(entry => [entry.id, (entry.body || '').replac
       empty.hidden = count !== 0;
     };
     input.value = (new URL(location.href).searchParams.get('q') || '').slice(0, 150);
+    const initialScope = new URL(location.href).searchParams.get('scope');
+    scope.value = initialScope === 'title' || initialScope === 'body' ? initialScope : 'all';
     input.addEventListener('input', search);
+    scope.addEventListener('change', () => form.requestSubmit());
     form.addEventListener('submit', event => {
       event.preventDefault();
       const url = new URL(location.href);
       if (input.value.trim()) url.searchParams.set('q', input.value.trim()); else url.searchParams.delete('q');
+      if (scope.value === 'all') url.searchParams.delete('scope'); else url.searchParams.set('scope', scope.value);
       history.replaceState(history.state, '', url);
       search();
     });

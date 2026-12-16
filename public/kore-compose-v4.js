@@ -47,8 +47,11 @@
   };
   const fontKey=value=>Object.keys(fontStacks).find(key=>key.toLowerCase()===String(value||'').split(',')[0].trim().replace(/["']/g,'').toLowerCase())||'';
   const alignment=value=>['left','center','right','justify'].includes(String(value||'').toLowerCase())?String(value).toLowerCase():'';
+  const fontSize=value=>{const m=/^(\d+(?:\.\d+)?)px$/.exec(String(value||''));return m&&Number(m[1])>=8&&Number(m[1])<=128?Number(m[1])+'px':'';};
+  let pendingSize=16;
+  const normalizeSizes=()=>{for(const f of body.querySelectorAll('font[size="7"]')){f.style.fontSize=pendingSize+'px';f.removeAttribute('size');}};
   const hasTypography=n=>n.nodeType===Node.ELEMENT_NODE&&(
-    Boolean(fontKey(n.style?.fontFamily||n.getAttribute('face'))||alignment(n.style?.textAlign||n.getAttribute('align')))||
+    Boolean(fontKey(n.style?.fontFamily||n.getAttribute('face'))||alignment(n.style?.textAlign||n.getAttribute('align'))||fontSize(n.style?.fontSize))||
     Array.from(n.children).some(hasTypography));
   const richTags=new Set(['p','div','h2','h3','h4','h5','h6','span','font','strong','b','em','i','s','strike','del','u','br','a','img','ul','ol','li','blockquote','pre','code','table','thead','tbody','tfoot','tr','th','td','hr']);
   function safeRich(n){
@@ -61,6 +64,8 @@
       const font=fontKey(n.style?.fontFamily||n.getAttribute('face'));
       const align=alignment(n.style?.textAlign||n.getAttribute('align'));
       if(font)out.style.fontFamily=fontStacks[font];
+      const size=fontSize(n.style?.fontSize);
+      if(size)out.style.fontSize=size;
       if(align)out.style.textAlign=align;
       const weight=n.style?.fontWeight;
       if(weight&&/^(normal|bold|[1-9]00)$/.test(weight))out.style.fontWeight=weight;
@@ -168,9 +173,9 @@
   function capture(){const s=getSelection();if(s?.rangeCount&&body.contains(s.anchorNode)&&body.contains(s.focusNode))savedRange=s.getRangeAt(0).cloneRange();}
   function focusBody(){body.focus();const s=getSelection();if(savedRange&&body.contains(savedRange.commonAncestorContainer)){s.removeAllRanges();s.addRange(savedRange);}else{const r=document.createRange();r.selectNodeContents(body);r.collapse(false);s.removeAllRanges();s.addRange(r);}}
   function insert(n){focusBody();const s=getSelection();if(!s.rangeCount)return;const r=s.getRangeAt(0);r.deleteContents();r.insertNode(n);r.setStartAfter(n);r.collapse(true);s.removeAllRanges();s.addRange(r);capture();changed();}
-  function changed(){dirty=true;sync();states();}
+  function changed(){normalizeSizes();dirty=true;sync();states();}
   const toggleCmds=['bold','italic','strikeThrough','insertUnorderedList','insertOrderedList','justifyLeft','justifyCenter','justifyRight','justifyFull'];
-  function states(){const s=getSelection();if(!s||!body.contains(s.anchorNode))return;for(const cmd of toggleCmds){const b=form.querySelector('[data-cmd="'+cmd+'"]');b?.setAttribute('aria-pressed',String(document.queryCommandState(cmd)));}const block=String(document.queryCommandValue('formatBlock')||'p').replace(/[<>]/g,'').toLowerCase();const sel=document.querySelector('#paragraph-style');if([...sel.options].some(o=>o.value===block))sel.value=block;const font=document.querySelector('#font-family');const key=fontKey(document.queryCommandValue('fontName'));if(font&&key)font.value=key;}
+  function states(){const s=getSelection();if(!s||!body.contains(s.anchorNode))return;for(const cmd of toggleCmds){const b=form.querySelector('[data-cmd="'+cmd+'"]');b?.setAttribute('aria-pressed',String(document.queryCommandState(cmd)));}const block=String(document.queryCommandValue('formatBlock')||'p').replace(/[<>]/g,'').toLowerCase();const sel=document.querySelector('#paragraph-style');if([...sel.options].some(o=>o.value===block))sel.value=block;const font=document.querySelector('#font-family');const key=fontKey(document.queryCommandValue('fontName'));if(font&&key)font.value=key;const size=document.querySelector('#font-size');if(size&&document.activeElement!==size){const anchor=s.anchorNode.nodeType===Node.ELEMENT_NODE?s.anchorNode:s.anchorNode.parentElement;const computed=parseFloat(getComputedStyle(anchor).fontSize);if(Number.isFinite(computed))size.value=String(Math.max(8,Math.min(128,Math.round(computed))));}}
   function chooseSection(){
     const sec=form.querySelector('[name=editor-section]:checked')?.value||'';
     for(const field of form.querySelectorAll('[data-topic-section]')){field.disabled=field.dataset.topicSection!==sec;field.hidden=field.disabled;}
@@ -313,11 +318,15 @@
     const chosen=e.target.value;
     if(!fontStacks[chosen])return;
     focusBody();
-    document.execCommand('styleWithCSS',false,true);
-    document.execCommand('fontName',false,fontStacks[chosen]);
     document.execCommand('styleWithCSS',false,false);
+    document.execCommand('fontName',false,chosen);
+    for(const f of body.querySelectorAll('font[face]')){const key=fontKey(f.getAttribute('face'));if(key){f.style.fontFamily=fontStacks[key];f.removeAttribute('face');}}
     capture();changed();
   });
+  const sizeInput=document.querySelector('#font-size');
+  function applySize(){const size=Number(sizeInput.value);if(!Number.isInteger(size)||size<8||size>128){message('글자 크기는 8~128px로 입력하세요.');return;}pendingSize=size;focusBody();document.execCommand('styleWithCSS',false,false);document.execCommand('fontSize',false,'7');normalizeSizes();capture();changed();sizeInput.value=String(size);}
+  document.querySelector('#font-size-apply').addEventListener('click',applySize);
+  sizeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applySize();}});
   document.addEventListener('selectionchange',()=>{capture();states();});
   body.addEventListener('focus',()=>{try{document.execCommand('defaultParagraphSeparator',false,'p');}catch{/* Optional operation failed; continue with the remaining workflow. */}});
   body.addEventListener('input',changed);

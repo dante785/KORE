@@ -1,5 +1,6 @@
 <kore-header-search class="kore-header-search">
   <form action="/search" method="get" role="search" aria-label="블로그 게시글 검색" class="header-search-form">
+    <select name="scope" aria-label="검색 범위"><option value="all">전체</option><option value="title">제목</option><option value="body">본문</option></select>
     <label class="sr-only" for="header-search-query">글 검색</label>
     <input id="header-search-query" type="search" name="q" placeholder="글 검색" autocomplete="off" maxlength="150" aria-controls="header-search-results" />
     <button type="submit" aria-label="검색">
@@ -25,10 +26,11 @@
     connectedCallback() {
       const form = this.querySelector('form');
       const input = this.querySelector<HTMLInputElement>('input');
+      const scope = this.querySelector<HTMLSelectElement>('select[name="scope"]');
       const panel = this.querySelector<HTMLElement>('.header-search-panel');
       const status = this.querySelector<HTMLElement>('.header-search-status');
       const list = this.querySelector<HTMLUListElement>('ul');
-      if (!form || !input || !panel || !status || !list || this.dataset.ready) return;
+      if (!form || !input || !scope || !panel || !status || !list || this.dataset.ready) return;
       this.dataset.ready = 'true';
       let revision = 0;
       const close = () => { revision++; panel.hidden = true; };
@@ -45,15 +47,14 @@
           const tokens = query.split(' ').filter(Boolean);
           const ranked = entries.map((entry, i) => {
             const title = normalize(entry.title);
-            const meta = normalize([entry.category, entry.excerpt, ...entry.tags].join(' '));
             const body = normalize(entry.body);
             let score = 0;
             for (const token of tokens) {
-              const weight = title.includes(token) ? 8 : meta.includes(token) ? 4 : body.includes(token) ? 1 : 0;
+              const weight = scope.value === 'title' ? (title.includes(token) ? 8 : 0) : scope.value === 'body' ? (body.includes(token) ? 1 : 0) : title.includes(token) ? 8 : body.includes(token) ? 1 : 0;
               if (!weight) return { entry, score: -1, i };
               score += weight;
             }
-            return { entry, score: score + (title.includes(query) ? 5 : 0), i };
+            return { entry, score: score + (scope.value !== 'body' && title.includes(query) ? 5 : 0), i };
           }).filter(item => item.score >= 0).sort((a, b) => b.score - a.score || a.i - b.i);
           status.textContent = ranked.length ? '검색 결과 ' + ranked.length + '개' : '검색 결과가 없습니다.';
           for (const { entry } of ranked) {
@@ -78,6 +79,7 @@
           status.textContent = '검색을 불러오지 못했습니다. 다시 검색해 주세요.';
         }
       };
+      scope.addEventListener('change', () => { void search(); });
       input.addEventListener('input', () => { void search(); });
       input.addEventListener('focus', () => { if (input.value.trim()) void search(); });
       form.addEventListener('submit', event => { event.preventDefault(); void search(); });
@@ -101,9 +103,11 @@
   if (!customElements.get('kore-header-search')) customElements.define('kore-header-search', KoreHeaderSearch);
 </script>
 <style is:global>
-  .kore-header-search { display: block; position: relative; width: 210px; min-width: 0; }
+  .kore-header-search { display: block; position: relative; width: 245px; min-width: 0; }
   .header-search-form { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 11px; border: 1px solid color-mix(in srgb, var(--aw-color-text-default) 19%, transparent); border-radius: 5px; background: var(--aw-color-bg-page); }
   .header-search-form:focus-within { border-color: var(--aw-color-primary); }
+  .header-search-form select { flex: none; font-size: 13px; color: inherit; background: var(--aw-color-bg-page); border: 0; border-right: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding-right: 5px; cursor: pointer; }
+  .dark .header-search-form select { background: var(--aw-color-bg-page-dark); }
   .header-search-form input { width: 100%; min-width: 0; padding: 8px 0; font-size: 14px; background: transparent; outline: none; }
   .header-search-form button { display: grid; place-items: center; color: var(--aw-color-text-muted); flex: none; cursor: pointer; }
   .header-search-panel { position: absolute; top: calc(100% + 10px); right: 0; width: min(420px, calc(100vw - 40px)); max-height: min(480px, 60vh); overflow-y: auto; background: var(--aw-color-bg-page); border: 1px solid color-mix(in srgb, var(--aw-color-text-default) 16%, transparent); border-radius: 6px; box-shadow: 0 8px 28px #0002; z-index: 60; }
