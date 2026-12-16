@@ -17,8 +17,9 @@ const featured = featuredSlots.filter((post): post is NonNullable<typeof post> =
 const featuredIds = new Set(featured.map(post => post.id));
 const posts = all.filter(post => !featuredIds.has(post.id)).slice(0,6);
 const sections = [
-  { title:'Insights', subtitle:'실무에서 발견한 검색의 구조', description:'Technical SEO, GEO, AI Search, 검색 데이터 분석과 실무 사례.', href:'/blog' },
-  { title:'Research', subtitle:'질문을 검증하는 과정', description:'독립적인 검색 실험, 측정 방법론과 산업 변화에 대한 분석.', href:'/research' },
+  { title:'Insights', subtitle:'실무에서 발견한 검색의 구조', description:'검색 전략, 실무 사례, 실험과 심층 분석.', href:'/blog' },
+  { title:'Tips', subtitle:'실무에 바로 쓰는 노하우', description:'도구 활용법과 검색 최적화 문제 해결 방법.', href:'/tips' },
+  { title:'Industry News', subtitle:'검색 산업의 변화', description:'SEO / GEO 업계 동향과 AI 검색 업데이트.', href:'/news' },
   { title:'Journal', subtitle:'일과 삶에 관한 개인적인 기록', description:'커리어, 가치관, 일상에서 발견한 생각들.', href:'/journal' },
 ];
 const schema = {
@@ -45,9 +46,9 @@ const schema = {
     <a href="/blog" class="inline-flex items-center gap-3 mt-9 font-semibold border-b border-current pb-1">Insights 살펴보기 <span aria-hidden="true">↗</span></a>
   </section>
   <section aria-label="콘텐츠 영역" class="mx-auto max-w-6xl px-5 sm:px-8 pb-14 sm:pb-16">
-    <nav aria-label="콘텐츠 탐색" class="kore-home-nav grid sm:grid-cols-3 rounded-lg border border-slate-200/80 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/60">
+    <nav aria-label="콘텐츠 탐색" class="kore-home-nav grid sm:grid-cols-2 lg:grid-cols-4 rounded-lg border border-slate-200/80 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/60">
       {sections.map((item, i) => (
-        <a href={item.href} class:list={['group block px-5 py-5 sm:px-6 sm:py-6 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors focus-visible:outline-2 focus-visible:outline-teal-600 focus-visible:-outline-offset-2', i > 0 && 'border-t sm:border-t-0 sm:border-l border-slate-200/80 dark:border-slate-800']}>
+        <a href={item.href} class:list={['group block px-5 py-5 sm:px-6 sm:py-6 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors focus-visible:outline-2 focus-visible:outline-teal-600 focus-visible:-outline-offset-2', i > 0 && 'border-t border-slate-200/80 dark:border-slate-800', i % 2 === 1 && 'sm:border-t-0 sm:border-l', i === 2 && 'lg:border-t-0 lg:border-l']}>
           <div class="flex items-center justify-between gap-3">
             <h2 class="text-xl font-semibold tracking-tight group-hover:text-teal-700 dark:group-hover:text-teal-300">{item.title}</h2>
             <span aria-hidden="true" class="text-sm text-muted group-hover:text-teal-700 dark:group-hover:text-teal-300">↗</span>
@@ -61,12 +62,12 @@ const schema = {
   {featured.length > 0 && <section aria-labelledby="featured-heading" class="mx-auto max-w-6xl px-5 sm:px-8 pb-12">
     <div class="flex items-baseline justify-between gap-4 mb-7">
       <h2 id="featured-heading" class="text-3xl font-bold tracking-tight">Featured Post</h2>
-      <a href="/blog" class="text-sm text-muted">Insights ↗</a>
+      
     </div>
     <ArticleCards posts={featured} featuredSlots={featuredSlots} />
   </section>}
   <section class="mx-auto max-w-6xl px-5 sm:px-8 pb-20">
-    <div class="flex justify-between items-baseline gap-4 mb-7"><h2 class="text-3xl font-bold tracking-tight">Latest articles</h2><a href="/blog" class="text-sm text-muted">Insights ↗</a></div>
+    <div class="flex justify-between items-baseline gap-4 mb-7"><h2 class="text-3xl font-bold tracking-tight">Latest articles</h2></div>
     <ArticleCards posts={posts} empty="새로운 글을 준비하고 있습니다." />
   </section>
   <div class="mx-auto max-w-6xl px-5 sm:px-8 pb-8"><AuthorBio /></div>

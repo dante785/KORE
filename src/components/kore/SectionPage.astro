@@ -4,40 +4,24 @@ import ArticleCards from '~/components/kore/ArticleCards.astro';
 import { fetchPosts } from '~/utils/blog';
 import { sections, filterSectionPosts, type SectionKey } from '~/utils/koreTopics';
 
-interface Props {
-  section: 'Insights' | 'Research' | 'Journal';
-  description: string;
-  topics: readonly string[];
-  activeTopic?: string;
-}
-const { section, description, topics, activeTopic } = Astro.props;
-const key: SectionKey = section === 'Insights' ? 'blog' : section === 'Research' ? 'research' : 'journal';
-const definition = sections[key];
-const groups = definition.topics.filter(topic => topics.includes(topic.title));
-const active = groups.find(topic => topic.slug === activeTopic);
-const posts = filterSectionPosts(await fetchPosts(),key,active?.slug);
-const base = '/' + key;
-const canonical = new URL(active ? base + '/' + active.slug : base, Astro.site).toString();
-const pageTitle = active ? active.title + ' | ' + section : section;
+interface Props { sectionKey: SectionKey; }
+const { sectionKey } = Astro.props;
+const { section, description } = sections[sectionKey];
+const posts = filterSectionPosts(await fetchPosts(), sectionKey);
+const base = '/' + sectionKey;
+const canonical = new URL(base, Astro.site).toString();
 ---
-<Layout metadata={{ title: pageTitle, description: active ? active.title + ' 관련 게시글을 모았습니다. ' + description : description, canonical, ...(active && !posts.length ? {robots:{index:false,follow:true}} : {}) }}>
+<Layout metadata={{ title: section, description, canonical, ...(!posts.length ? { robots: { index: false, follow: true } } : {}) }}>
   <section class="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24">
-    <p class="text-xs font-semibold tracking-[0.2em] uppercase text-teal-700 dark:text-teal-300"><a href="/">KORE</a> / <a href={base}>{section}</a></p>
+    <p class="text-xs font-semibold tracking-[0.2em] uppercase text-teal-700 dark:text-teal-300"><a href="/">KORE</a> / {section}</p>
     <h1 class="mt-4 text-5xl sm:text-6xl font-bold tracking-tight">{section}</h1>
     <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted break-keep">{description}</p>
-    <nav class="flex flex-wrap gap-2 mt-7" aria-label="콘텐츠 주제">
-      <a href={base} data-astro-reload aria-current={!active ? 'page' : undefined} class="kore-topic border border-gray-200 dark:border-slate-700 rounded-full px-4 py-2 text-sm">전체</a>
-      {groups.map(topic => <a href={base + '/' + topic.slug} data-astro-reload aria-current={active?.slug === topic.slug ? 'page' : undefined} class="kore-topic border border-gray-200 dark:border-slate-700 rounded-full px-4 py-2 text-sm hover:border-teal-600 hover:text-teal-700">{topic.title}</a>)}
-    </nav>
     <div class="mt-10">
       <div class="mb-5 flex items-baseline justify-between gap-4">
-        <h2 class="text-xl font-semibold">{active?.title || '전체 게시글'}</h2>
+        <h2 class="text-xl font-semibold">전체 게시글</h2>
         <span class="text-sm text-muted">{posts.length}개 게시글</span>
       </div>
-      <ArticleCards posts={posts} empty="해당 주제에 발행된 게시글이 없습니다." />
+      <ArticleCards posts={posts} empty="아직 발행된 게시글이 없습니다." />
     </div>
   </section>
 </Layout>
-<style>
-  .kore-topic[aria-current="page"] { color: #0f766e; border-color: #0f766e; font-weight: 600; }
-</style>

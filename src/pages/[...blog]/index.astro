@@ -9,6 +9,7 @@ import AuthorBio from '~/components/kore/AuthorBio.astro';
 import { authorName, authorId, authorUrl, authorKoreanName, isSiteAuthor } from '~/utils/author';
 
 import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { sections, sectionForCategory } from '~/utils/koreTopics';
 import {
   getStaticPathsBlogPost,
   blogPostRobots,
@@ -63,8 +64,9 @@ const metadata = merge(
 ) as MetaData;
 
 const isKoreAuthor = isSiteAuthor(post.author);
-const section = post.category?.slug === 'research' ? 'Research' : post.category?.slug === 'journal' ? 'Journal' : 'Insights';
-const sectionUrl = section === 'Research' ? '/research' : section === 'Journal' ? '/journal' : '/blog';
+const sectionKey = sectionForCategory(post.category?.title);
+const section = sections[sectionKey].section;
+const sectionUrl = '/' + sectionKey;
 
 const imageUrl = typeof image === 'string' ? image : image?.src;
 

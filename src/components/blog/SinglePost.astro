@@ -4,7 +4,7 @@ import { Icon } from 'astro-icon/components';
 import PostTags from '~/components/blog/Tags.astro';
 import SocialShare from '~/components/common/SocialShare.astro';
 
-import { getPermalink } from '~/utils/permalinks';
+import { sectionForCategory } from '~/utils/koreTopics';
 import { getFormattedDate } from '~/utils/utils';
 
 import type { Post } from '~/types';
@@ -52,7 +52,7 @@ const { post, url } = Astro.props;
               <>
                 {' '}
                 /{' '}
-                <a class="hover:underline inline-block" href={getPermalink(post.category.slug, 'category')}>
+                <a class="hover:underline inline-block" href={'/' + sectionForCategory(post.category.title)}>
                   {post.category.title}
                 </a>
               </>

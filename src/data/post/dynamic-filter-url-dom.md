@@ -3,8 +3,9 @@ title: '동적 필터 페이지의 Technical SEO 진단: URL과 DOM은 왜 따�
 publishDate: 2026-12-16T03:00:00.000Z
 draft: false
 excerpt: 동적 필터 페이지의 URL 수집 및 DOM 검증
-category: Technical SEO
+category: Tips
 tags:
+  - Technical SEO
   - JavaScript SEO
   - Crawling
   - Rendering

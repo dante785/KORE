@@ -1,7 +1,8 @@
 export const headerData = {
   links: [
     { text: 'Insights', href: '/blog' },
-    { text: 'Research', href: '/research' },
+    { text: 'Tips', href: '/tips' },
+    { text: 'Industry News', href: '/news' },
     { text: 'Journal', href: '/journal' },
     { text: 'About', href: '/about' },
   ],

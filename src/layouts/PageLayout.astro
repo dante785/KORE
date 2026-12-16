@@ -4,7 +4,7 @@ import HeaderSearch from '~/components/kore/HeaderSearch.astro';
 import type { MetaData } from '~/types';
 export interface Props { metadata?: MetaData; }
 const { metadata } = Astro.props;
-const links = [{ text: 'Insights', href: '/blog' }, { text: 'Research', href: '/research' }, { text: 'Journal', href: '/journal' }];
+const links = [{ text: 'Insights', href: '/blog' }, { text: 'Tips', href: '/tips' }, { text: 'Industry News', href: '/news' }, { text: 'Journal', href: '/journal' }];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <Layout metadata={metadata}>
@@ -13,7 +13,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <header class="sticky top-0 z-40 bg-page border-b border-gray-200 dark:border-slate-800">
     <div class="mx-auto max-w-6xl px-5 sm:px-8 min-h-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5">
       <a href="/" aria-label="KORE 홈" class="text-3xl font-bold tracking-[-0.07em] leading-none">KORE<span class="text-teal-600">.</span></a>
-      <nav aria-label="주 메뉴" class="flex flex-wrap items-center gap-5 sm:gap-8 text-sm sm:text-base font-medium">
+      <nav aria-label="주 메뉴" class="flex flex-wrap items-center gap-4 sm:gap-5 text-sm font-medium">
         {links.map(({text,href}) => <a href={href} aria-current={path === href ? 'page' : undefined} class:list={['hover:text-teal-700 dark:hover:text-teal-300', path === href && 'text-teal-700 dark:text-teal-300']}>{text}</a>)}
       </nav>
       <div class="flex items-center gap-4 text-sm">
