@@ -43,15 +43,13 @@ const schema = {
     <p class="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-muted break-keep">검색 기술과 실무에 대한 탐구, 그리고 일과 삶에 관한 개인적인 기록.</p>
     <a href="/blog" class="inline-flex items-center gap-3 mt-9 font-semibold border-b border-current pb-1">Insights 살펴보기 <span aria-hidden="true">↗</span></a>
   </section>
-  {featured.length > 0 && (
     <section aria-labelledby="featured-heading" class="mx-auto max-w-6xl px-5 sm:px-8 pb-16">
       <div class="flex items-baseline justify-between gap-4 mb-7">
-        <h2 id="featured-heading" class="text-3xl font-bold tracking-tight">Featured articles</h2>
+        <h2 id="featured-heading" class="text-3xl font-bold tracking-tight">Featured Post</h2>
         <a href="/blog" class="text-sm text-muted">Insights ↗</a>
       </div>
-      <ArticleCards posts={featured} />
+      <ArticleCards posts={featured} empty="고정 아티클을 준비하고 있습니다." />
     </section>
-  )}
   <section aria-label="콘텐츠 영역" class="mx-auto max-w-6xl px-5 sm:px-8 pb-16">
     <div class="grid sm:grid-cols-3 border-y border-gray-200 dark:border-slate-800">
       {sections.map((item,i) => (
