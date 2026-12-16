@@ -7,12 +7,13 @@ import { fetchPosts } from '~/utils/blog';
 import { SITE } from 'astrowind:config';
 import { authorEntity, authorId } from '~/utils/author';
 const all = await fetchPosts();
-const featured = [1, 2, 3].flatMap(slot => {
+const featuredSlots = [1, 2, 3].map(slot => {
   const candidates = all.filter(post => post.featuredSlot === slot).sort((a,b) =>
     (b.updateDate ?? b.publishDate).getTime() - (a.updateDate ?? a.publishDate).getTime() || a.slug.localeCompare(b.slug)
   );
-  return candidates.slice(0,1);
+  return candidates[0];
 });
+const featured = featuredSlots.filter((post): post is NonNullable<typeof post> => Boolean(post));
 const featuredIds = new Set(featured.map(post => post.id));
 const posts = all.filter(post => !featuredIds.has(post.id)).slice(0,6);
 const sections = [
@@ -48,7 +49,7 @@ const schema = {
         <h2 id="featured-heading" class="text-3xl font-bold tracking-tight">Featured Post</h2>
         <a href="/blog" class="text-sm text-muted">Insights ↗</a>
       </div>
-      <ArticleCards posts={featured} empty="고정 아티클을 준비하고 있습니다." />
+      <ArticleCards posts={featured} featuredSlots={featuredSlots} />
     </section>
   <section aria-label="콘텐츠 영역" class="mx-auto max-w-6xl px-5 sm:px-8 pb-16">
     <div class="grid sm:grid-cols-3 border-y border-gray-200 dark:border-slate-800">
