@@ -65,6 +65,23 @@ const postCollection = defineCollection({
     author: z.string().optional(),
 
     metadata: metadataDefinition(),
+  }).superRefine((post, ctx) => {
+    if (post.draft) return;
+    if (!post.title.trim()) {
+      ctx.addIssue({ code: 'custom', path: ['title'], message: 'Published posts require a title.' });
+    }
+    if (!post.publishDate) {
+      ctx.addIssue({ code: 'custom', path: ['publishDate'], message: 'Published posts require a publication date.' });
+    }
+    if (!post.excerpt?.trim()) {
+      ctx.addIssue({ code: 'custom', path: ['excerpt'], message: 'Published posts require an excerpt.' });
+    }
+    if (!post.category?.trim()) {
+      ctx.addIssue({ code: 'custom', path: ['category'], message: 'Published posts require a category.' });
+    }
+    if (post.publishDate && post.updateDate && post.updateDate < post.publishDate) {
+      ctx.addIssue({ code: 'custom', path: ['updateDate'], message: 'Update date must not precede publication date.' });
+    }
   }),
 });
 

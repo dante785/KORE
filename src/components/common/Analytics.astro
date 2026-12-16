@@ -1,21 +1,25 @@
 ---
 import { ANALYTICS } from 'astrowind:config';
 
-const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.googleAnalytics.id) : '';
-const partytown = !!ANALYTICS?.vendors?.googleAnalytics?.partytown;
-const scriptType = partytown ? 'text/partytown' : undefined;
+const id = String(ANALYTICS?.vendors?.googleAnalytics?.id || '').trim();
+const enabled = /^G-[A-Z0-9]+$/.test(id);
 ---
 
-{id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} type={scriptType} />}
-
-<script is:inline id="ga-init" data-id={id} type={id ? scriptType : undefined}>
-  if (document.getElementById('ga-init').dataset.id) {
-    var d = document.getElementById('ga-init').dataset.id;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () {
-      dataLayer.push(arguments);
-    };
-    window.gtag('js', new Date());
-    window.gtag('config', d);
-  }
-</script>
+{enabled && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />}
+{
+  enabled && (
+    <script is:inline define:vars={{ id }}>
+      if (!window.__koreAnalyticsInitialized) {
+        window.__koreAnalyticsInitialized = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        // GA4 Enhanced Measurement handles browser history changes from Astro ClientRouter.
+        // Keep history-based page views enabled; do not add a second manual page_view.
+        window.gtag('config', id);
+      }
+    </script>
+  )
+}

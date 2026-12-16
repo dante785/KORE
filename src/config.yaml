@@ -3,6 +3,8 @@ site:
   site: 'https://kore.phileschoco.workers.dev'
   base: '/'
   trailingSlash: false
+  googleSiteVerificationId: ''
+  bingSiteVerificationId: ''
 
 # Default SEO metadata
 metadata:
@@ -64,6 +66,7 @@ analytics:
   vendors:
     googleAnalytics:
       id: null # or "G-XXXXXXXXXX"
+      partytown: false
 
 ui:
   theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"

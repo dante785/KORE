@@ -19,7 +19,7 @@ export const GET = async () => {
   const posts = await fetchPosts();
 
   const rss = await getRssString({
-    title: `${SITE.name}’s Blog`,
+    title: SITE.name,
     description: METADATA?.description || '',
     site: import.meta.env.SITE,
 
@@ -28,7 +28,6 @@ export const GET = async () => {
       title: post.title,
       description: post.excerpt,
       pubDate: post.publishDate,
-      ...(post.author ? { author: post.author } : {}),
       categories: [...(post.category ? [post.category.title] : []), ...(post.tags ?? []).map((tag) => tag.title)],
     })),
 
@@ -43,7 +42,7 @@ export const GET = async () => {
 
   return new Response(rss, {
     headers: {
-      'Content-Type': 'application/xml',
+      'Content-Type': 'application/rss+xml; charset=utf-8',
     },
   });
 };
