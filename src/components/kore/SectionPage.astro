@@ -1,0 +1,23 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ArticleCards from '~/components/kore/ArticleCards.astro';
+import { fetchPosts } from '~/utils/blog';
+interface Props { section: 'Insights' | 'Research' | 'Journal'; description: string; topics: string[]; }
+const { section, description, topics } = Astro.props;
+const all = await fetchPosts();
+const posts = all.filter(p => {
+  const c = p.category?.slug || '';
+  return section === 'Insights' ? !['research','journal'].includes(c) : c === section.toLowerCase();
+});
+---
+<Layout metadata={{ title: section, description }}>
+  <section class="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24">
+    <p class="text-xs font-semibold tracking-[0.2em] uppercase text-teal-700 dark:text-teal-300">KORE / {section}</p>
+    <h1 class="mt-4 text-5xl sm:text-6xl font-bold tracking-tight">{section}</h1>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted break-keep">{description}</p>
+    <div class="flex flex-wrap gap-2 mt-7" aria-label="콘텐츠 주제">
+      {topics.map(topic => <span class="border border-gray-200 dark:border-slate-700 rounded-full px-4 py-2 text-sm">{topic}</span>)}
+    </div>
+    <div class="mt-14"><ArticleCards posts={posts} /></div>
+  </section>
+</Layout>

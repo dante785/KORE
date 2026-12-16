@@ -16,6 +16,7 @@ metadata:
     follow: true
   openGraph:
     site_name: KORE
+    locale: ko_KR
     images:
       - url: '~/assets/images/default.png'
         width: 1200
@@ -35,12 +36,12 @@ apps:
 
     post:
       isEnabled: true
-      permalink: '/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
+      permalink: '/articles/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
       robots:
         index: true
 
     list:
-      isEnabled: true
+      isEnabled: false
       pathname: 'blog' # Blog main path, you can change this to "articles" (/articles)
       robots:
         index: true

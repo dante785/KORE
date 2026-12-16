@@ -1,35 +1,29 @@
 ---
 import Layout from '~/layouts/Layout.astro';
-import Header from '~/components/widgets/Header.astro';
-import Footer from '~/components/widgets/Footer.astro';
-import Announcement from '~/components/widgets/Announcement.astro';
-
-import { headerData, footerData } from '~/navigation';
-
 import type { MetaData } from '~/types';
-
-export interface Props {
-  metadata?: MetaData;
-}
-
+export interface Props { metadata?: MetaData; }
 const { metadata } = Astro.props;
+const links = [{ text: 'Insights', href: '/blog' }, { text: 'Research', href: '/research' }, { text: 'Journal', href: '/journal' }];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
-
 <Layout metadata={metadata}>
   <slot name="head" slot="head" />
-  {
-    /*
-    Slot fallbacks are rendered explicitly. With `<slot name="x">fallback</slot>`
-    Astro still evaluates the fallback when the page overrides the slot, and
-    astro-icon then believes the icons inside it (the RSS icon of the default
-    header, for instance) were already emitted, so their SVG sprite symbol
-    goes missing on that page.
-  */
-  }
-  {Astro.slots.has('announcement') ? <slot name="announcement" /> : <Announcement />}
-  {Astro.slots.has('header') ? <slot name="header" /> : <Header {...headerData} isSticky showRssFeed showToggleTheme />}
-  <main class="flex-1">
-    <slot />
-  </main>
-  {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerData} />}
+  <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 bg-page" href="#main-content">본문으로 이동</a>
+  <header class="border-b border-gray-200 dark:border-slate-800">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 min-h-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5">
+      <a href="/" aria-label="KORE 홈" class="text-3xl font-bold tracking-[-0.07em] leading-none">KORE<span class="text-teal-600">.</span></a>
+      <nav aria-label="주 메뉴" class="flex flex-wrap items-center gap-5 sm:gap-8 text-sm sm:text-base font-medium">
+        {links.map(({text,href}) => <a href={href} aria-current={path === href ? 'page' : undefined} class:list={['hover:text-teal-700 dark:hover:text-teal-300', path === href && 'text-teal-700 dark:text-teal-300']}>{text}</a>)}
+      </nav>
+      <a href="/about" class="hidden sm:inline text-sm text-muted hover:text-default">About</a>
+    </div>
+  </header>
+  <main id="main-content" class="flex-1"><slot /></main>
+  <footer class="border-t border-gray-200 dark:border-slate-800">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 py-10 flex flex-wrap justify-between gap-6">
+      <div><a href="/" class="font-bold text-xl tracking-tight">KORE.</a><p class="mt-2 text-sm text-muted">Search, work and life.</p></div>
+      <div class="flex gap-5 text-sm text-muted items-start"><a href="/about">About</a><a href="/rss.xml">RSS</a></div>
+      <p class="w-full text-xs text-muted">© {new Date().getFullYear()} KORE</p>
+    </div>
+  </footer>
 </Layout>
