@@ -92,6 +92,8 @@ const persistKey = `header-${Array.from(
           <Logo />
         </a>
         <div class="flex items-center lg:hidden">
+          <a href="/admin" data-astro-reload data-kore-login class="text-sm px-2 py-2">로그인</a>
+          <a href="/admin/new" data-astro-reload data-kore-write hidden class="text-sm px-2 py-2 font-semibold">글 작성</a>
           <ToggleMenu />
         </div>
       </div>
@@ -156,6 +158,8 @@ const persistKey = `header-${Array.from(
         ]}
       >
         <div class="items-center flex justify-between w-full lg:w-auto">
+          <a href="/admin" data-astro-reload data-kore-login class="text-sm px-3 py-2">로그인</a>
+          <a href="/admin/new" data-astro-reload data-kore-write hidden class="text-sm px-3 py-2 font-semibold">글 작성</a>
           <div class="flex">
             {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 lg:w-5 lg:h-5 lg:inline-block" />}
             {
@@ -201,6 +205,7 @@ const persistKey = `header-${Array.from(
     private onPageLoad = () => {
       this.updateActiveLinks();
       this.closeOpenDropdown();
+      void this.updateAdminLinks();
     };
 
     connectedCallback() {
@@ -213,6 +218,7 @@ const persistKey = `header-${Array.from(
       // the server-rendered `aw-link-active` class would go stale. Re-compute it
       // on every navigation (astro:page-load fires on load and after each swap).
       this.updateActiveLinks();
+      void this.updateAdminLinks();
       document.addEventListener('astro:page-load', this.onPageLoad);
 
       const closeMenu = () => {
@@ -287,6 +293,16 @@ const persistKey = `header-${Array.from(
     private closeOpenDropdown() {
       const active = document.activeElement as HTMLElement | null;
       if (active && this.contains(active) && active.closest('.dropdown')) active.blur();
+    }
+
+    private async updateAdminLinks() {
+      let admin = false;
+      try {
+        const response = await fetch('/api/admin/session', { cache: 'no-store', credentials: 'same-origin' });
+        if (response.ok) admin = (await response.json()).admin === true;
+      } catch { /* Public navigation remains available. */ }
+      this.querySelectorAll<HTMLAnchorElement>('[data-kore-write]').forEach((a) => { a.hidden = !admin; });
+      this.querySelectorAll<HTMLAnchorElement>('[data-kore-login]').forEach((a) => { a.textContent = admin ? '글 관리' : '로그인'; });
     }
 
     private updateActiveLinks() {
