@@ -17,7 +17,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       </nav>
       <div class="flex items-center gap-4 text-sm">
         <a href="/about" class="text-muted hover:text-default">About</a>
-        <a href="mailto:phileschoco@naver.com" class="font-medium text-teal-700 hover:underline dark:text-teal-300">문의하기</a>
+        <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined} class="font-medium text-teal-700 hover:underline dark:text-teal-300">문의하기</a>
       </div>
     </div>
   </header>
