@@ -17,3 +17,13 @@
 .compose-excerpt-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 .compose .compose-excerpt { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; font: 16px/1.65 system-ui, "Noto Sans KR", sans-serif; color: #646970; background: #fff; resize: vertical; min-height: 54px; word-break: keep-all; }
 .compose-excerpt-wrap + .title-rule { margin-top: 22px; }
+
+/* Typography controls stay compact and preserve the article selection. */
+.format-tools #font-family { min-width: 128px; max-width: 168px; }
+.format-tools .align-tool { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 5px; }
+.format-tools .align-tool svg { display: block; flex: none; }
+.visual-body, .preview-modal article { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+@media (max-width: 720px) {
+  .format-tools #font-family { min-width: 112px; max-width: 140px; }
+  .format-tools .align-tool { min-width: 30px; }
+}
