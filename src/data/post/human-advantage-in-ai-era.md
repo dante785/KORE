@@ -9,7 +9,7 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T06:55:56.603Z'
+updateDate: '2026-12-16T07:03:56.071Z'
 featuredSlot: 1
 ---
 
@@ -31,9 +31,7 @@ featuredSlot: 1
 
 그곳에서 보낸 시간은 단언컨대 내 인생을 바꾸어 놓았다.
 
-![아티언스(Artience) 기업 로고](/uploads/06be0430-775f-4cc5-b9b9-46c474814306.png)
-
-*아티언스(Artience), SEO 및 GEO 컨설팅을 제공하는 글로벌 디지털 마케팅 전문 에이전시. *
+![아티언스(Artience) 기업 로고](/uploads/06be0430-775f-4cc5-b9b9-46c474814306.png)*아티언스(Artience), SEO 및 GEO 컨설팅을 제공하는 글로벌 디지털 마케팅 전문 에이전시. *
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -83,7 +81,7 @@ featuredSlot: 1
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
-## **왜 그럴까?**
+## 왜 그럴까?
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -127,11 +125,15 @@ featuredSlot: 1
 
 요청의 표면에 존재하는 것은 보고서라는 산출물이다.
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 그러나 그 이면에는<br><br>
 
 누군가를 설득해야 하는 상황이,
 
-해결해야 할 문제가,<br>혹은 내려야 할 의사결정이 존재한다.
+해결해야 할 문제가,
+
+혹은 내려야 할 의사결정이 존재한다.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
@@ -143,7 +145,13 @@ featuredSlot: 1
 
 반면 그 보고서가 필요한 이유를 이해했다면<br><br>
 
-어떤 데이터를 선별하고,<br>무엇을 강조하며,<br>때로는 보고서라는 형식 자체를 다시 고민하게 된다.
+어떤 데이터를 선별하고,
+
+무엇을 강조하며,
+
+때로는 보고서라는 형식 자체를 다시 고민하게 된다.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 같은 요청을 받더라도 어디까지 사고하느냐에 따라
 
@@ -195,6 +203,8 @@ featuredSlot: 1
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 불과 얼마 전까지만 하더라도 우리는
 
 이러한 일을 능숙하게 해내는 사람을 유능한 사람이라 불렀다.
@@ -211,11 +221,15 @@ featuredSlot: 1
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 여기서 우리는 조금 불편한 질문과 마주하게 된다.
 
-그동안 내가 잘한다고 생각했던 일은 과연 사고의 영역에 속해 있었는가.
+<div class="kore-blank-line" aria-hidden="true"></div>
 
-아니면 숙련된 반복의 영역에 속해 있었는가.
+> 그동안 내가 잘한다고 생각했던 일은 과연 사고의 영역에 속해 있었는가.<br>아니면 숙련된 반복의 영역에 속해 있었는가.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울 것도 없다.
 
@@ -255,7 +269,11 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 수십 가지의 개선 방안을 얻는 것은 그리 어려운 일이 아니다.
 
-하지만 한정된 예산과 개발 리소스, 기업의 사업적 목표,
+하지만
+
+한정된 예산과 개발 리소스,
+
+기업의 사업적 목표,
 
 조직 내부의 이해관계까지 고려했을 때 지금 당장 무엇을 개선해야 하는가.
 
@@ -279,6 +297,8 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
+<div class="kore-blank-line" aria-hidden="true"></div>
+
 모든 것이 중요하다고 말하는 것은 쉽다.
 
 그 중 무엇이 더 중요한 지를 결정하는 것은 어렵다.
@@ -297,7 +317,9 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 오랫동안 우리는 정답을 가진 사람에게 높은 가치를 부여해 왔다.
 
-많은 것을 알고 있는 사람, 질문에 빠르게 대답할 수 있는 사람,
+많은 것을 알고 있는 사람,
+
+질문에 빠르게 대답할 수 있는 사람,
 
 복잡한 정보를 기억하고 필요할 때 꺼내 쓸 수 있는 사람이 경쟁에서 우위를 점했다.
 
@@ -354,6 +376,8 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 말의 이면에 존재하는 의도를 헤아리며,
 
 내가 이해한 것이 과연 옳은지를 끊임없이 되묻는 것.
+
+<div class="kore-blank-line" aria-hidden="true"></div>
 
 어느 하나도 첨단의 기술을 필요로 하지 않는다.
 
