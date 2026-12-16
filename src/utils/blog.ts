@@ -269,7 +269,8 @@ export async function getRelatedPosts(originalPost: Post, maxResults: number = 4
       });
     }
 
-    acc.push({ post: iteratedPost, score });
+    // Never fill empty recommendation slots with unrelated articles.
+    if (score > 0) acc.push({ post: iteratedPost, score });
     return acc;
   }, []);
 
