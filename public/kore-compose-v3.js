@@ -173,7 +173,7 @@
             message('발행 완료');return;
           }
         }
-      }catch{}
+      }catch{/* Optional operation failed; continue with the remaining workflow. */}
       if(i<rounds-1)await new Promise(resolve=>setTimeout(resolve,4000));
     }
     if(generation!==checkGeneration)return;
@@ -201,8 +201,8 @@
       if(data.sha&&/^[a-f0-9]{40}$/.test(data.sha)){
         let sha=form.elements.namedItem('sha');if(!sha){sha=node('input');sha.type='hidden';sha.name='sha';form.append(sha);}sha.value=data.sha;
         form.elements.slug.value=data.slug;form.elements.slug.readOnly=true;form.dataset.published=String(!data.draft);
-        try{history.replaceState(null,'',data.editUrl);}catch{}
-        try{localStorage.removeItem(draftKey);}catch{}draftKey='kore-compose-draft:'+data.slug;
+        try{history.replaceState(null,'',data.editUrl);}catch{/* Optional operation failed; continue with the remaining workflow. */}
+        try{localStorage.removeItem(draftKey);}catch{/* Optional operation failed; continue with the remaining workflow. */}draftKey='kore-compose-draft:'+data.slug;
       }else{
         result('pending','저장 완료','저장소가 성공 응답을 반환했습니다. 글 목록에서 최신 글을 다시 열어 수정하세요.');return;
       }
@@ -246,7 +246,7 @@
   form.addEventListener('click',e=>{const b=e.target.closest('button[data-cmd]');if(b)perform(b.dataset.cmd);});
   document.querySelector('#paragraph-style').addEventListener('change',e=>{focusBody();document.execCommand('formatBlock',false,e.target.value);capture();changed();});
   document.addEventListener('selectionchange',()=>{capture();states();});
-  body.addEventListener('focus',()=>{try{document.execCommand('defaultParagraphSeparator',false,'p');}catch{}});
+  body.addEventListener('focus',()=>{try{document.execCommand('defaultParagraphSeparator',false,'p');}catch{/* Optional operation failed; continue with the remaining workflow. */}});
   body.addEventListener('input',changed);
   title.addEventListener('input',resizeTitle);
   body.addEventListener('paste',e=>{e.preventDefault();const image=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(image){void upload(image,'body');return;}document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));changed();});
