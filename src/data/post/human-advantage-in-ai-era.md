@@ -7,10 +7,10 @@ category: Journal
 tags:
   - AI
   - 전략적 사고
-  - 커리어
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T05:41:37.595Z'
+updateDate: '2026-12-16T05:42:32.463Z'
+featuredSlot: 1
 ---
 
 좋은 회사의 기준은 사람마다 다르겠지만,
