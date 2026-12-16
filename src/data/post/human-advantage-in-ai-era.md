@@ -2,14 +2,14 @@
 title: AI 시대, 인간은 무엇으로 우위를 점할 것인가
 publishDate: 2026-12-16T05:35:54.653Z
 draft: false
-excerpt: 아티언스에서 배운 소통과 판단의 기준을 돌아보며, AI 시대에 인간의 경쟁력을 만드는 전략적 사고와 일하는 태도를 생각합니다.
+excerpt: AI 시대의 인간 경쟁력과 전략적 사고
 category: Journal
 tags:
   - AI
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T05:42:32.463Z'
+updateDate: '2026-12-16T05:44:06.741Z'
 featuredSlot: 1
 ---
 
