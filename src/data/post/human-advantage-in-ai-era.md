@@ -9,7 +9,7 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-16T05:52:29.832Z'
+updateDate: '2026-12-16T05:55:45.048Z'
 featuredSlot: 1
 ---
 
@@ -287,7 +287,7 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 인간은 그 어느 때보다도 인간답게 일해야 한다.
 
-그리고 인간답게 일한다는 것은, 결국 생각하면서 일한다는 것이 아닐까.
+그리고 인간답게 일한다는 것은, 결국 생각하면서 일하는 것이 아닐까.
 
 <div class="kore-blank-line" aria-hidden="true"></div>
 
