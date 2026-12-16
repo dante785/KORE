@@ -2,12 +2,13 @@
 import type { Post } from '~/types';
 import { getPermalink } from '~/utils/permalinks';
 import Image from '~/components/common/Image.astro';
-interface Props { posts: Post[]; empty?: string; }
-const { posts, empty = '아직 발행된 글이 없습니다.' } = Astro.props;
+interface Props { posts: Post[]; empty?: string; featuredSlots?: (Post | undefined)[]; }
+const { posts, empty = '아직 발행된 글이 없습니다.', featuredSlots } = Astro.props;
+const cards = featuredSlots ?? posts;
 ---
-{posts.length ? (
-  <div class="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-    {posts.map(post => (
+{cards.length ? (
+  <div class:list={["grid gap-x-7 gap-y-10", featuredSlots ? "md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3"]}>
+    {cards.map((post, index) => post ? (
       <article class="group border-b border-gray-200 dark:border-slate-700 pb-6">
         <a href={getPermalink(post.permalink, 'post')} class="block">
           {post.image ? <Image src={post.image} alt={post.imageAlt || ''} width={640} height={360} class="aspect-video w-full object-cover rounded-sm mb-5" /> : <div aria-hidden="true" class="aspect-video bg-slate-100 dark:bg-slate-800 rounded-sm mb-5 flex items-center justify-center"><span class="text-4xl font-bold tracking-tight text-slate-400 dark:text-slate-500">KORE.</span></div>}
@@ -17,6 +18,15 @@ const { posts, empty = '아직 발행된 글이 없습니다.' } = Astro.props;
           <time class="mt-4 block text-xs text-muted" datetime={post.publishDate.toISOString()}>{post.publishDate.toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})}</time>
         </a>
       </article>
+    ) : (
+      <div class="border-b border-gray-200 dark:border-slate-700 pb-6" aria-label={`Featured Post ${index + 1}: 등록 예정`}>
+        <div class="aspect-video w-full rounded-sm mb-5 bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center gap-2">
+          <span class="text-xs font-semibold tracking-[0.18em] text-muted">FEATURED 0{index + 1}</span>
+          <span class="text-sm text-muted">Coming soon</span>
+        </div>
+        <p class="text-xs uppercase tracking-widest font-semibold text-teal-700 dark:text-teal-300">Featured Post</p>
+        <p class="mt-3 text-lg font-medium text-muted">등록 예정</p>
+      </div>
     ))}
   </div>
 ) : <div class="border-y border-gray-200 dark:border-slate-800 py-12 text-sm text-muted">{empty}</div>}
