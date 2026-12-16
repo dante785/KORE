@@ -350,25 +350,9 @@ imageAlt: ''
 <div class="kore-blank-line" aria-hidden="true"></div>
 
 > 그동안 내가 잘한다고 생각했던 일은
-> 
-> 
-> 
-> <div class="kore-blank-line" aria-hidden="true"></div>
-> 
-> 
-> 
-> <div class="kore-blank-line" aria-hidden="true"></div>
-> 
-> 
-> 
-> <div class="kore-blank-line" aria-hidden="true"></div>
-> 
-> 
-> 
+>
 > 과연 사고의 영역에 속해 있었는가.
-> 
-> 
-> 
+>
 > 아니면 숙련된 반복의 영역에 속해 있었는가.
 
 <div class="kore-blank-line" aria-hidden="true"></div>

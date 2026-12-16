@@ -124,7 +124,18 @@
         const row=node('tr');cells.forEach(t=>{const cell=node(table.rows.length?'td':'th');appendInline(cell,t);row.append(cell);});table.append(row);continue;
       }
       table=null;
-      if(line.startsWith('>')){p=null;if(!quote){quote=node('blockquote');root.append(quote);}const q=node('p');appendInline(q,line.replace(/^>\s?/,''));quote.append(q);continue;}
+      if(line.startsWith('>')){
+        p=null;
+        if(!quote){quote=node('blockquote');root.append(quote);}
+        const content=line.replace(/^>[ \t]?/,'');
+        // A bare quote prefix separates paragraphs; never render it as an extra empty paragraph.
+        if(!content.trim())continue;
+        const q=node('p');
+        // Old drafts may contain internal spacing markup inside quotes.
+        if(isBlankMarker(content))q.append(node('br'));
+        else appendInline(q,content);
+        quote.append(q);continue;
+      }
       quote=null;
       if(!p){p=node('p');root.append(p);}
       else if(p.lastChild?.nodeName!=='BR')p.append(document.createTextNode(' '));
@@ -142,6 +153,20 @@
     const core=rest.slice(0,rest.length-trailing.length);
     return core?leading+marker+core+marker+trailing:value;
   }
+  function serializeQuote(value){
+    return value.trim().replace(/\n{3,}/g,'\n\n').split('\n')
+      .map(line=>isBlankMarker(line)?'> <br>':line.trim()?'> '+line:'>').join('\n');
+  }
+  function normalizeQuoteMarkers(raw){
+    let fence=null;
+    return raw.split('\n').map(line=>{
+      const fm=/^[ \t]*(\x60{3,}|~{3,})/.exec(line);
+      if(fm){if(!fence)fence=fm[1];else if(fm[1][0]===fence[0]&&fm[1].length>=fence.length)fence=null;return line;}
+      if(fence||!line.startsWith('>'))return line;
+      const content=line.replace(/^>[ \t]?/,'');
+      return isBlankMarker(content)?'> <br>':line;
+    }).join('\n');
+  }
   function md(n){
     if(n.nodeType===Node.TEXT_NODE)return escapeMd(n.textContent.replace(/\u200b/g,''));
     if(n.nodeType!==Node.ELEMENT_NODE)return '';
@@ -157,7 +182,7 @@
     if(tag==='code'){let fence='\x60';while(n.textContent.includes(fence))fence+='\x60';return fence+n.textContent+fence;}
     if(/^h[1-6]$/.test(tag))return '\n\n'+'#'.repeat(Math.max(2,Number(tag[1])))+' '+inner().trim()+'\n\n';
     if(tag==='hr')return '\n\n---\n\n';
-    if(tag==='blockquote')return '\n\n'+inner().trim().split('\n').map(l=>'> '+l).join('\n')+'\n\n';
+    if(tag==='blockquote')return '\n\n'+serializeQuote(inner())+'\n\n';
     if(tag==='ul'||tag==='ol')return '\n\n'+Array.from(n.children).filter(x=>x.tagName==='LI').map((li,i)=>(tag==='ol'?(i+1)+'. ':'- ')+Array.from(li.childNodes).map(md).join('').trim().replace(/\n/g,'\n  ')).join('\n')+'\n\n';
     if(tag==='table'){const rows=Array.from(n.rows).map(row=>Array.from(row.cells).map(cell=>Array.from(cell.childNodes).map(md).join('').trim().replace(/\n+/g,' ').replace(/(?<!\\)\|/g,'\\|')));if(!rows.length)return '';const width=Math.max(...rows.map(r=>r.length));const row=r=>'| '+Array.from({length:width},(_,i)=>r[i]||'').join(' | ')+' |';return '\n\n'+row(rows[0])+'\n'+row(Array(width).fill('---'))+'\n'+rows.slice(1).map(row).join('\n')+'\n\n';}
     if(tag==='p'||tag==='div'){
@@ -175,7 +200,7 @@
   function sync(){if(dirty){
     const chunks=Array.from(body.childNodes).map(md);
     source.value=chunks.map((chunk,i)=>chunk.startsWith('\n\n')&&chunks[i-1]?.endsWith('\n\n')?chunk.slice(2):chunk).join('').trim();
-  }document.querySelector('#compose-count').textContent=(body.innerText||'').length+'자';}
+  }source.value=normalizeQuoteMarkers(source.value);document.querySelector('#compose-count').textContent=(body.innerText||'').length+'자';}
   function resizeTitle(){title.style.height='auto';title.style.height=Math.max(50,title.scrollHeight)+'px';}
   function capture(){if(choosingTypography)return;const s=getSelection();if(s?.rangeCount&&body.contains(s.anchorNode)&&body.contains(s.focusNode))savedRange=s.getRangeAt(0).cloneRange();}
   function focusBody(){const previous=savedRange?.cloneRange();body.focus();const s=getSelection();if(previous&&body.contains(previous.commonAncestorContainer)){s.removeAllRanges();s.addRange(previous);}else{const r=document.createRange();r.selectNodeContents(body);r.collapse(false);s.removeAllRanges();s.addRange(r);}}
