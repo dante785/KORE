@@ -84,7 +84,26 @@ async function handle(req,env){
      })));
    }
    posts.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
-   return html("게시글 관리",'<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1 style="margin:0">게시글 관리</h1><a class="button" href="/admin/new" style="background:#087f75">글쓰기</a></div><div class="actions"><a class="button secondary" href="/">블로그 보기</a><form method="post" action="/admin/logout"><button class="secondary">로그아웃</button></form></div><p class="muted">전체 '+posts.length+'개 / 발행 '+posts.filter(p=>!p.draft&&!p.error).length+'개 / 초안 '+posts.filter(p=>p.draft).length+'개</p><h2>내 글</h2>'+posts.map(p=>'<div class="entry"><div><a href="/admin/edit?slug='+encodeURIComponent(p.slug)+'" style="font-weight:600">'+escape(p.title)+'</a><p style="font-size:13px;margin:4px 0" class="muted">'+escape([p.error?"읽기 실패":p.draft?"초안":"발행",p.category,p.date].filter(Boolean).join(" / "))+'</p></div><div style="display:flex;align-items:center;gap:14px">'+(!p.draft&&!p.error?'<a href="/articles/'+escape(p.slug)+'">보기</a>':'')+'<a href="/admin/edit?slug='+encodeURIComponent(p.slug)+'">수정</a></div></div>').join(""));
+   const filter=url.searchParams.get("view");
+   const visible=filter==="draft"?posts.filter(p=>p.draft&&!p.error):filter==="published"?posts.filter(p=>!p.draft&&!p.error):posts;
+   const tab=(value,label,count)=>'<a href="/admin'+(value?'?view='+value:'')+'" '+((filter||"")===(value||"")?'aria-current="page" style="font-weight:700;color:#087f75;border-bottom:2px solid #087f75"':'style="color:#64748b"')+'>'+label+' '+count+'</a>';
+   return html("게시글 관리",'<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1 style="margin:0">게시글 관리</h1><a class="button" href="/admin/new" style="background:#087f75">글쓰기</a></div><div class="actions"><a class="button secondary" href="/">블로그 보기</a><form method="post" action="/admin/logout"><button class="secondary">로그아웃</button></form></div><nav aria-label="게시글 상태" style="display:flex;gap:22px;margin:24px 0 18px;border-bottom:1px solid #e5e7eb;padding-bottom:10px">'+tab("","전체",posts.length)+tab("published","발행",posts.filter(p=>!p.draft&&!p.error).length)+tab("draft","임시저장",posts.filter(p=>p.draft&&!p.error).length)+'</nav><h2>내 글</h2>'+(!visible.length?'<p class="muted">해당 상태의 글이 없습니다.</p>':'')+visible.map(p=>'<div class="entry"><div><a href="/admin/edit?slug='+encodeURIComponent(p.slug)+'" style="font-weight:600">'+escape(p.title)+'</a><p style="font-size:13px;margin:4px 0" class="muted">'+escape([p.error?"읽기 실패":p.draft?"초안":"발행",p.category,p.date].filter(Boolean).join(" / "))+'</p></div><div style="display:flex;align-items:center;gap:14px">'+(!p.draft&&!p.error?'<a href="/articles/'+escape(p.slug)+'">보기</a>':'')+'<a href="/admin/edit?slug='+encodeURIComponent(p.slug)+'">수정</a><a href="/admin/delete?slug='+encodeURIComponent(p.slug)+'" style="color:#b42318" aria-label="'+escape(p.title)+' 삭제">삭제</a></div></div>').join(""));
+ }
+ if(path==="/admin/delete"&&req.method==="GET"){
+   const slug=url.searchParams.get("slug")||"";
+   if(!slugOk(slug))return html("잘못된 URL","<h1>잘못된 URL입니다.</h1>",400);
+   const f=await readFile(env,slug);
+   if(f.status!==200)return html("삭제 실패","<h1>게시글을 찾지 못했습니다.</h1><a href='/admin'>글 목록</a>",404);
+   return html("게시글 삭제",'<h1>게시글을 삭제할까요?</h1><p><strong>'+escape(f.parsed.meta.title||slug)+'</strong></p><p class="muted">삭제하면 저장소의 현재 게시글 파일이 제거되며, 다음 배포 후 공개 페이지와 목록에서 사라집니다. 첨부 이미지와 Git 기록은 유지됩니다.</p><form method="post" action="/admin/delete"><input type="hidden" name="slug" value="'+escape(slug)+'"><input type="hidden" name="sha" value="'+escape(f.sha)+'"><div class="actions"><button type="submit" style="background:#b42318">삭제 확정</button><a class="button secondary" href="/admin">취소</a></div></form>');
+ }
+ if(path==="/admin/delete"&&req.method==="POST"){
+   const f=await req.formData(),slug=String(f.get("slug")||""),sha=String(f.get("sha")||"");
+   if(!slugOk(slug)||!/^[a-f0-9]{40}$/.test(sha))return html("잘못된 요청","<h1>삭제 요청을 확인하세요.</h1>",400);
+   const current=await readFile(env,slug);
+   if(current.status!==200||current.sha!==sha)return html("삭제 중단","<h1>게시글이 변경되었거나 이미 삭제되었습니다.</h1><a href='/admin'>글 목록으로 돌아가기</a>",409);
+   const res=await gh(env,postPath(slug),{method:"DELETE",body:JSON.stringify({message:"Delete article: "+slug,sha,branch:"main"})});
+   if(!res.ok)return html("삭제 실패","<h1>삭제하지 못했습니다.</h1><p>저장소 권한 또는 변경 상태를 확인하세요.</p><a href='/admin'>글 목록으로 돌아가기</a>",502);
+   return html("삭제 완료","<h1>게시글 삭제 완료</h1><p>저장소에서 삭제했습니다. 공개 사이트에는 다음 배포 후 반영됩니다.</p><a class='button' href='/admin'>글 목록으로 돌아가기</a>");
  }
  if(path==="/admin/upload"&&req.method==="POST"){
    const size=Number(req.headers.get("Content-Length")||0);
@@ -121,6 +140,7 @@ async function handle(req,env){
    if(d.sha){
      if(!/^[a-f0-9]{40}$/.test(d.sha)||old.status!==200||old.sha!==d.sha)return editor("글이 다른 곳에서 수정되었습니다. 임시저장 후 글 목록에서 다시 열어 주세요.",d,409);
      original=old.parsed.meta;
+     if(d.draft&&original.draft!==true)return editor("이미 발행된 글은 브라우저 임시저장을 이용하세요.",{...d,draft:false},400);
    }else if(old.status!==404)return editor(old.status===200?"이미 사용 중인 URL입니다.":"GitHub 연결을 확인하세요.",d,409);
    const raw=serializePost(d,original);
    const res=await gh(env,postPath(d.slug),{method:"PUT",body:JSON.stringify({message:(d.draft?"Save draft: ":d.sha?"Update article: ":"Publish article: ")+d.slug,content:base64(enc.encode(raw)),branch:"main",...(d.sha?{sha:d.sha}:{})})});
