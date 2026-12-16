@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title">
+<title id="title">같은 보고서 작성 요청에서 산출물 완성과 의사결정 지원이라는 서로 다른 목적을 비교한 그림</title>
+<rect width="1120" height="560" rx="24" fill="#f5f4ef"/>
+<g font-family="'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" fill="#253b37">
+<text x="56" y="62" font-size="20" font-weight="600" letter-spacing="2" fill="#54736b">01 / 소통과 사고</text>
+<text x="56" y="108" font-size="30" font-weight="700">같은 요청, 서로 다른 일의 출발점</text>
+<rect x="56" y="144" width="1008" height="68" rx="14" fill="#fff" stroke="#d5dad2"/>
+<text x="560" y="187" text-anchor="middle" font-size="24" font-weight="600">“보고서를 작성해 주세요.”</text>
+<path d="M560 212 V239 H294 V260 M560 239 H826 V260" fill="none" stroke="#81948a" stroke-width="2.5"/>
+<path d="M286 250 L294 260 L302 250 M818 250 L826 260 L834 250" fill="none" stroke="#81948a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="271" width="476" height="236" rx="18" fill="#fff" stroke="#d5dad2"/>
+<rect x="588" y="271" width="476" height="236" rx="18" fill="#e3ede6" stroke="#a6bfb0"/>
+<g transform="translate(90 302)" stroke="#81948a" stroke-width="3" fill="none" stroke-linecap="round">
+<rect x="0" y="0" width="66" height="83" rx="6"/><path d="M14 23 H50 M14 39 H50 M14 55 H39"/><path d="M28 83 L28 99 H48"/>
+</g>
+<text x="181" y="326" font-size="22" font-weight="700">요청을 처리하는 일</text>
+<text x="181" y="360" font-size="18" fill="#596861">무엇을 만들 것인가</text>
+<path d="M90 409 H498" stroke="#e0e4dd"/>
+<text x="90" y="447" font-size="20">데이터 정리 → 양식 작성</text>
+<text x="90" y="477" font-size="17" fill="#596861">목표: 보고서 완성</text>
+<g transform="translate(619 305)" stroke="#437767" stroke-width="3" fill="none" stroke-linecap="round">
+<path d="M4 4 H72 Q80 4 80 12 V51 Q80 59 72 59 H34 L15 75 V59 H12 Q4 59 4 51 Z"/><path d="M33 23 Q42 13 51 23 Q57 32 45 39 V45"/><circle cx="45" cy="51" r="1.5" fill="#437767"/>
+</g>
+<text x="719" y="326" font-size="22" font-weight="700">의도를 이해하는 일</text>
+<text x="719" y="360" font-size="18" fill="#437767">누구에게, 왜 필요한가</text>
+<path d="M622 409 H1030" stroke="#b9cfc0"/>
+<text x="622" y="447" font-size="20">맥락 확인 → 문제 정의 → 설계</text>
+<text x="622" y="477" font-size="17" fill="#437767">목표: 의사결정 지원</text>
+</g></svg>
