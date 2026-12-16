@@ -11,3 +11,9 @@
   :is(.visual-body,#preview-content) h2 + :is(p,ul,ol,blockquote,pre,table) { margin-block-start: 1.5rem; }
   :is(.visual-body,#preview-content) :is(h3,h4,h5,h6) + :is(p,ul,ol,blockquote,pre,table) { margin-block-start: 1.125rem; }
 }
+
+/* The article excerpt is edited where it appears on the published article. */
+.compose-excerpt-wrap { margin-top: 22px; }
+.compose-excerpt-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.compose .compose-excerpt { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; font: 16px/1.65 system-ui, "Noto Sans KR", sans-serif; color: #646970; background: #fff; resize: vertical; min-height: 54px; word-break: keep-all; }
+.compose-excerpt-wrap + .title-rule { margin-top: 22px; }
