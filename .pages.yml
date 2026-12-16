@@ -1,0 +1,65 @@
+# Git-backed editorial interface for KORE.
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: articles
+    label: 게시글
+    type: collection
+    path: src/data/post
+    filename:
+      template: '{year}-{month}-{day}-{primary}.md'
+      field: create
+    view:
+      primary: title
+      fields: [title, publishDate, category, draft]
+    operations:
+      rename: false
+    fields:
+      - name: title
+        label: 제목 (H1)
+        type: string
+        required: true
+      - name: excerpt
+        label: 소개문 및 기본 메타 디스크립션
+        type: text
+        required: true
+      - name: publishDate
+        label: 발행일
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updateDate
+        label: 수정일 (선택)
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: author
+        label: 작성자
+        type: string
+        default: Choi Korea
+        required: true
+      - name: category
+        label: 카테고리
+        type: string
+        required: true
+      - name: tags
+        label: 태그
+        type: string
+        list: true
+      - name: draft
+        label: 초안 (공개하려면 끄기)
+        type: boolean
+        default: true
+      - name: image
+        label: 대표 이미지
+        type: image
+      - name: imageAlt
+        label: 대표 이미지 대체 텍스트
+        type: string
+      - name: body
+        label: 본문
+        type: rich-text
+        required: true
