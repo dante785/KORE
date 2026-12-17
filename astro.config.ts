@@ -53,7 +53,7 @@ export default defineConfig({
       filter: (page) => {
         const pathname = new URL(page).pathname.replace(/\/+$/, '') || '/';
         return pathname !== '/404' && pathname !== '/404.html' && pathname !== '/og.png' &&
-          pathname !== '/tag' && !pathname.startsWith('/tag/');
+          pathname !== '/search' && pathname !== '/search-index.json' && pathname !== '/admin' && !pathname.startsWith('/admin/');
       },
       serialize: (item) => {
         const url = new URL(item.url);
