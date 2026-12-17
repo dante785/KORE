@@ -32,7 +32,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <footer class="border-t border-gray-200 dark:border-slate-800">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 py-6 flex flex-wrap justify-between gap-6">
       <div><a href="/home" class="font-bold text-xl tracking-tight">{SITE.name}</a><p class="mt-2 text-sm text-muted">Search, work and life.</p></div>
-      <div class="flex gap-5 text-sm text-muted items-start"><a href="/about">About</a><a href="/contact">문의하기</a><a href="/rss.xml">RSS</a></div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted items-start"><a href="/" data-astro-reload aria-label="KORE. 인트로 페이지">Intro</a><a href="/about">About</a><a href="/contact">문의하기</a><a href="/rss.xml">RSS</a></div>
       <p class="w-full text-xs text-muted">© {new Date().getFullYear()} {SITE.name}</p>
     </div>
   </footer>

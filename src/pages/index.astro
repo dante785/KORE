@@ -11,14 +11,14 @@ const schema = {
   ],
 };
 ---
-<Layout minimal metadata={{ title: 'KORE. (코어) | SEO, GEO & AI Search', ignoreTitleTemplate: true, description: 'SEO 및 GEO 전문가 최 고려의 독립적인 연구 공간 KORE. (코어). 검색 기술, AI 검색, 실무 경험과 일과 삶에 관한 생각을 기록합니다.', canonical: new URL('/', SITE.site).toString() }}>
+<Layout minimal metadata={{ title: 'KORE. (코어) | 검색과 일, 삶에 관한 기록', ignoreTitleTemplate: true, description: 'KORE. (코어)는 SEO 및 GEO 전문가 최 고려의 독립적인 기록 공간입니다. 검색 기술, AI 검색, 실무 경험과 일과 삶에 관한 생각을 기록합니다.', canonical: new URL('/', SITE.site).toString() }}>
   <StructuredData slot="head" schema={schema} />
   <main id="kore-landing-main">
   <section aria-labelledby="welcome-heading" class="kore-welcome">
     <div class="kore-welcome-inner">
       <h1 id="welcome-heading" class="kore-welcome-title kore-welcome-reveal" style="--reveal-delay: 100ms">여기까지 흘러들어온 당신에게.</h1>
       <div class="kore-welcome-copy">
-        <p class="kore-welcome-reveal" style="--reveal-delay: 1150ms">웹이라는 우주에는 <span class="kore-star-anchor"><span class="kore-star-count" aria-hidden="true">1,546,204,128<span class="kore-star-count-label"> websites</span></span><span class="kore-star-words">별의 수</span></span>만큼이나 많은 웹사이트가 있습니다.</p>
+        <p class="kore-welcome-reveal" style="--reveal-delay: 1150ms">웹이라는 우주에는 <span class="kore-star-anchor"><span class="kore-star-count" aria-hidden="true"></span><span class="kore-star-words">별의 수</span></span>만큼이나 많은 웹사이트가 있습니다.</p>
         <p class="kore-welcome-reveal" style="--reveal-delay: 3200ms">그 수많은 별 가운데 우리는 같은 별에서 만났습니다.</p>
         <p class="kore-welcome-greeting kore-welcome-reveal" style="--reveal-delay: 4450ms">반갑습니다.</p>
       </div>
@@ -52,13 +52,16 @@ const schema = {
   .kore-star-anchor { position: relative; display: inline; }
   .kore-star-words { position: relative; z-index: 1; white-space: nowrap; }
   .kore-star-count { position: absolute; z-index: 0; bottom: 50%; left: 60%; font-size: clamp(1.15rem, 3.1vw, 2.65rem); line-height: 1; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; color: #101010; opacity: .085; pointer-events: none; user-select: none; }
-  .kore-star-count-label { font-size: .45em; font-weight: 500; letter-spacing: -.01em; }
+  /* Netcraft November 2026 Web Server Survey: 1,546,204,128 responding sites.
+     https://www.netcraft.com/blog/november-2026-web-server-survey */
+  .kore-star-count::before { content: "1,546,204,128"; }
+  .kore-star-count::after { content: "websites / Netcraft 2026.11"; display: block; margin-top: .25em; font-size: .26em; font-weight: 500; letter-spacing: 0; text-align: right; }
   .kore-welcome-action { position: relative; display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center; gap: .75rem; margin: 2.75rem auto 0; min-height: 48px; padding: .75rem 1.4rem; color: #fff; background: #172326; border: 1px solid #172326; border-radius: .3rem; font-size: .9rem; font-weight: 600; line-height: 1.4; text-decoration: none; transition: background-color .18s ease; }
   .kore-welcome-action:hover, .kore-welcome-action:focus-visible { background: #354447; color: #fff; }
   .kore-welcome-action:focus-visible { outline: 2px solid #0d9488; outline-offset: 4px; }
   @media (max-width: 639px) {
     .kore-star-count { font-size: clamp(.85rem, 4.6vw, 1.35rem); left: 25%; bottom: 70%; }
-    .kore-star-count-label { display: none; }
+    .kore-star-count::after { font-size: .42em; }
     .kore-welcome-action { margin-top: 2.25rem; }
   }
   @media (prefers-reduced-motion: no-preference) {
