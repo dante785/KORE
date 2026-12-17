@@ -1,8 +1,8 @@
 ---
 title: 서로 다른 세계에서 가치를 발견한다는 것
-publishDate: 2026-12-17
+publishDate: 2026-12-17T00:00:00.000Z
 draft: false
-excerpt: '15년간의 음악 활동과 SEO 실무를 통해 경험한 판단 기준의 변화, 그리고 세계관의 확장.'
+excerpt: 15년간의 음악 활동과 SEO 실무를 통해 경험한 판단 기준의 변화, 그리고 세계관의 확장.
 category: Journal
 tags:
   - 음악
@@ -10,10 +10,12 @@ tags:
   - 가치관
   - 일과 삶
 author: Choi Korea
-image: 'https://images.unsplash.com/photo-1708311000280-861d2c89305a?auto=format&fit=crop&crop=entropy&w=1200&h=675&q=80'
-imageAlt: '프리즘을 통과한 빛이 만들어 내는 다채로운 스펙트럼'
+image: https://images.unsplash.com/photo-1708311000280-861d2c89305a?auto=format&fit=crop&crop=entropy&w=1200&h=675&q=80
+imageAlt: 프리즘을 통과한 빛이 만들어 내는 다채로운 스펙트럼
 metadata:
-  description: '음악을 하던 시절과 SEO 실무에서 경험한 서로 다른 가치 판단의 기준. 해석의 다양성과 명확함을 통해 바라본 세계관의 변화.'
+  description: 음악을 하던 시절과 SEO 실무에서 경험한 서로 다른 가치 판단의 기준. 해석의 다양성과 명확함을 통해 바라본 세계관의 변화.
+featuredSlot: 2
+updateDate: '2026-12-17T05:07:57.404Z'
 ---
 
 어릴 적부터 그림을 그리는 일과 음악을 좋아했다.
@@ -143,4 +145,3 @@ metadata:
 어쩌면 세계관이 확장된다는 것은 더 많은 것을 알게 되는 일에 앞서,
 
 **자신이 오랫동안 추구해 온 가치와 정반대에 있는 것에서도 기꺼이 가치를 발견할 수 있게 되는 일인지도 모르겠다.**
-
