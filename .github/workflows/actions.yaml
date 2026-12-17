@@ -35,7 +35,6 @@ jobs:
 
   build:
     name: Build
-    needs: check
     runs-on: ubuntu-latest
 
     steps:
@@ -53,3 +52,6 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+      - name: Verify generated page styles
+        run: node scripts/verify-layout.mjs
