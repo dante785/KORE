@@ -21,6 +21,23 @@ export const cleanSlug = (text = '') =>
     .map((slug) => slugify(slug))
     .join('/');
 
+// Keep existing English tag URLs stable, with readable Korean slugs.
+const koreanTagSlugs: Readonly<Record<string, string>> = {
+  '음악': 'music',
+  '가치관': 'values',
+  '일과 삶': 'work-and-life',
+  '전략적 사고': 'strategic-thinking',
+};
+export const cleanTagSlug = (text: string): string => {
+  const normalized = text.normalize('NFKC').trim().replace(/\s+/g, ' ');
+  if (!normalized) return '';
+  if (Object.prototype.hasOwnProperty.call(koreanTagSlugs, normalized)) return koreanTagSlugs[normalized];
+  if (/[^\x00-\x7f]/.test(normalized)) {
+    return 'u-' + Array.from(normalized.toLowerCase(), char => char.codePointAt(0)!.toString(16)).join('-');
+  }
+  return slugify(normalized);
+};
+
 export const BLOG_BASE = cleanSlug(APP_BLOG?.list?.pathname);
 export const CATEGORY_BASE = cleanSlug(APP_BLOG?.category?.pathname);
 export const TAG_BASE = cleanSlug(APP_BLOG?.tag?.pathname) || 'tag';

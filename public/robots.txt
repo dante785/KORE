@@ -1,2 +1,3 @@
 User-agent: *
 Disallow:
+Sitemap: https://kore.phileschoco.workers.dev/sitemap-index.xml

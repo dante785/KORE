@@ -3,11 +3,11 @@ import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 import { blogTagRobots, getStaticPathsBlogTag } from '~/utils/blog';
 
 import Layout from '~/layouts/PageLayout.astro';
-import BlogList from '~/components/blog/List.astro';
+import ArticleCards from '~/components/kore/ArticleCards.astro';
 import Headline from '~/components/blog/Headline.astro';
 import Pagination from '~/components/blog/Pagination.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
-import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
+import { getPermalink } from '~/utils/permalinks';
 
 export const prerender = true;
 
@@ -23,7 +23,7 @@ const currentPage = page.currentPage ?? 1;
 
 const breadcrumbs = [
   { text: '홈', href: getPermalink('/') },
-  { text: 'Insights', href: getBlogPermalink() },
+  { text: '태그', href: '/tag' },
   ...(currentPage > 1
     ? [{ text: `Tag: ${tag.title}`, href: getPermalink(tag.slug, 'tag') }, { text: `Page ${currentPage}` }]
     : [{ text: `Tag: ${tag.title}` }]),
@@ -41,9 +41,9 @@ const metadata = {
 
 <Layout metadata={metadata}>
   <Breadcrumbs bar items={breadcrumbs} />
-  <section class="px-4 md:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
+  <section class="px-4 md:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-7xl">
     <Headline>Tag: {tag.title}</Headline>
-    <BlogList posts={page.data} />
+    <ArticleCards posts={page.data} />
     <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
   </section>
 </Layout>

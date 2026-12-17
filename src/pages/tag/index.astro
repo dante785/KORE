@@ -1,0 +1,21 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { fetchPosts } from '~/utils/blog';
+import { getPermalink } from '~/utils/permalinks';
+const tags = new Map<string, { title: string; count: number }>();
+for (const post of await fetchPosts()) {
+  for (const tag of new Map((post.tags || []).filter(tag => tag.slug).map(tag => [tag.slug, tag])).values()) {
+    const existing = tags.get(tag.slug);
+    tags.set(tag.slug, { title: tag.title, count: (existing?.count || 0) + 1 });
+  }
+}
+const items = [...tags.entries()].sort((a, b) => b[1].count - a[1].count || a[1].title.localeCompare(b[1].title, 'ko'));
+---
+<Layout metadata={{ title: '태그', description: 'KORE. (코어) 게시글을 주제별로 탐색합니다.', robots: { index: false, follow: true } }}>
+  <section class="mx-auto max-w-7xl px-5 sm:px-8 py-12">
+    <h1 class="text-3xl font-bold">태그</h1>
+    <ul class="mt-6 flex flex-wrap gap-3 list-none p-0">
+      {items.map(([slug, tag]) => <li><a class="inline-flex gap-2 bg-gray-100 px-3 py-2 rounded hover:underline" href={getPermalink(slug, 'tag')}>{tag.title}<span class="text-muted text-sm">{tag.count}</span></a></li>)}
+    </ul>
+  </section>
+</Layout>

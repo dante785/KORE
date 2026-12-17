@@ -1,4 +1,8 @@
 import path from 'path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { load as loadYaml } from 'js-yaml';
+import slugify from 'limax';
+import { sectionForCategory } from './src/utils/koreTopics';
 import { fileURLToPath } from 'url';
 
 import { defineConfig, fontProviders } from 'astro/config';
@@ -18,6 +22,23 @@ import astrowind from './vendor/integration';
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const sectionPaths = new Set(['/blog', '/tips', '/news', '/journal']);
+const populatedSections = new Set<string>();
+const excludedPosts = new Set<string>();
+const postDir = path.join(__dirname, 'src/data/post');
+const siteConfig = loadYaml(readFileSync(path.join(__dirname, 'src/config.yaml'), 'utf8')) as { site: { site: string } };
+for (const entry of readdirSync(postDir, { withFileTypes: true })) {
+  if (!entry.isFile() || !/\.mdx?$/.test(entry.name)) continue;
+  const match = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(readFileSync(path.join(postDir, entry.name), 'utf8'));
+  if (!match) continue;
+  const post = loadYaml(match[1]) as { draft?: boolean; category?: string; metadata?: { robots?: { index?: boolean }; canonical?: string } } | undefined;
+  if (!post || post.draft) continue;
+  const postPath = '/articles/' + slugify(entry.name.replace(/\.mdx?$/, ''));
+  const canonical = new URL(postPath, siteConfig.site).toString();
+  if (post.metadata?.robots?.index === false || (post.metadata?.canonical && post.metadata.canonical.replace(/\/$/, '') !== canonical)) excludedPosts.add(postPath);
+  populatedSections.add('/' + sectionForCategory(post.category));
+}
 
 const hasExternalScripts = false;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
@@ -53,7 +74,9 @@ export default defineConfig({
       filter: (page) => {
         const pathname = new URL(page).pathname.replace(/\/+$/, '') || '/';
         return pathname !== '/404' && pathname !== '/404.html' && pathname !== '/og.png' &&
-          pathname !== '/search' && pathname !== '/search-index.json' && pathname !== '/admin' && !pathname.startsWith('/admin/');
+          pathname !== '/search' && pathname !== '/search-index.json' && pathname !== '/admin' && !pathname.startsWith('/admin/') &&
+          pathname !== '/tag' && !pathname.startsWith('/tag/') && !excludedPosts.has(pathname) &&
+          (!sectionPaths.has(pathname) || populatedSections.has(pathname));
       },
       serialize: (item) => {
         const url = new URL(item.url);

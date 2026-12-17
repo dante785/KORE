@@ -4,7 +4,8 @@ import type { CollectionEntry } from 'astro:content';
 import type { Post, Taxonomy } from '~/types';
 import { APP_BLOG } from 'astrowind:config';
 import { authorName } from './author';
-import { cleanSlug, trimSlash, BLOG_BASE, POST_PERMALINK_PATTERN, CATEGORY_BASE, TAG_BASE } from './permalinks';
+import { sectionForCategory } from './koreTopics';
+import { cleanSlug, cleanTagSlug, trimSlash, BLOG_BASE, POST_PERMALINK_PATTERN, CATEGORY_BASE, TAG_BASE } from './permalinks';
 
 const generatePermalink = async ({
   id,
@@ -72,9 +73,9 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     : undefined;
 
   const tags = rawTags.map((tag: string) => ({
-    slug: cleanSlug(tag),
+    slug: cleanTagSlug(tag),
     title: tag,
-  }));
+  })).filter(tag => Boolean(tag.slug));
 
   return {
     id: id,
@@ -231,7 +232,7 @@ export const getStaticPathsBlogTag = async ({ paginate }: { paginate: PaginateFu
   posts.map((post) => {
     if (Array.isArray(post.tags)) {
       post.tags.map((tag) => {
-        tags[tag.slug] = tag;
+        if (tag.slug) tags[tag.slug] = tag;
       });
     }
   });
@@ -251,37 +252,22 @@ export const getStaticPathsBlogTag = async ({ paginate }: { paginate: PaginateFu
 /** */
 export async function getRelatedPosts(originalPost: Post, maxResults: number = 4): Promise<Post[]> {
   const allPosts = await fetchPosts();
-  const originalTagsSet = new Set(originalPost.tags ? originalPost.tags.map((tag) => tag.slug) : []);
-
-  const postsWithScores = allPosts.reduce((acc: { post: Post; score: number }[], iteratedPost: Post) => {
-    if (iteratedPost.slug === originalPost.slug) return acc;
-
-    let score = 0;
-    if (iteratedPost.category && originalPost.category && iteratedPost.category.slug === originalPost.category.slug) {
-      score += 5;
-    }
-
-    if (iteratedPost.tags) {
-      iteratedPost.tags.forEach((tag) => {
-        if (originalTagsSet.has(tag.slug)) {
-          score += 1;
-        }
-      });
-    }
-
-    // Never fill empty recommendation slots with unrelated articles.
-    if (score > 0) acc.push({ post: iteratedPost, score });
-    return acc;
-  }, []);
-
-  postsWithScores.sort((a, b) => b.score - a.score);
-
-  const selectedPosts: Post[] = [];
-  let i = 0;
-  while (selectedPosts.length < maxResults && i < postsWithScores.length) {
-    selectedPosts.push(postsWithScores[i].post);
-    i++;
-  }
-
-  return selectedPosts;
+  const section = sectionForCategory(originalPost.category?.title);
+  const originalTags = new Set((originalPost.tags || []).map(tag => tag.slug).filter(Boolean));
+  const broadTags = new Set(['seo', 'geo', 'ai', 'ai-search', 'marketing', 'digital-marketing']);
+  return allPosts
+    .filter(post => post.slug !== originalPost.slug)
+    .map(post => {
+      const candidateSection = sectionForCategory(post.category?.title);
+      if ((section === 'journal') !== (candidateSection === 'journal')) return { post, score: 0 };
+      const overlap = [...new Set((post.tags || []).map(tag => tag.slug).filter(Boolean))].filter(tag => originalTags.has(tag));
+      const specific = overlap.filter(tag => !broadTags.has(tag)).length;
+      const sameSection = section === candidateSection;
+      const relevant = specific > 0 || (sameSection && overlap.length >= 2);
+      return { post, score: relevant ? specific * 4 + overlap.length + (sameSection ? 2 : 0) : 0 };
+    })
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || b.post.publishDate.getTime() - a.post.publishDate.getTime())
+    .slice(0, maxResults)
+    .map(({ post }) => post);
 }
