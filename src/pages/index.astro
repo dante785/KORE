@@ -2,9 +2,10 @@
 import Layout from '~/layouts/PageLayout.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import ArticleCards from '~/components/kore/ArticleCards.astro';
+import AuthorBio from '~/components/kore/AuthorBio.astro';
 import { fetchPosts } from '~/utils/blog';
 import { SITE, METADATA } from 'astrowind:config';
-import { authorEntity, authorId, authorKoreanName, authorName, authorRole, authorProjects } from '~/utils/author';
+import { authorEntity, authorId, authorKoreanName, authorName, authorRole, authorCareer } from '~/utils/author';
 const all = await fetchPosts();
 const featuredSlots = [1, 2, 3, 4, 5].map(slot => {
   const candidates = all.filter(post => post.featuredSlot === slot).sort((a,b) =>
@@ -14,12 +15,6 @@ const featuredSlots = [1, 2, 3, 4, 5].map(slot => {
 });
 const featured = featuredSlots.filter((post): post is NonNullable<typeof post> => Boolean(post));
 const posts = all.slice(0, 5);
-const expertise = [
-  { title: 'Technical SEO', description: '크롤링, 색인, 렌더링 및 사이트 구조 진단', href: '/contact#technical-seo' },
-  { title: 'Content SEO', description: '검색 의도 분석, 콘텐츠 전략 및 운영', href: '/contact#content-seo' },
-  { title: 'GEO / AI Search', description: '생성형 AI 검색의 가시성과 성과 측정', href: '/contact#geo' },
-  { title: 'Search Analytics', description: '검색 데이터 분석 및 개선 과제 설계', href: '/contact#search-analytics' },
-];
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -53,33 +48,31 @@ const schema = {
         <p class="text-xs font-semibold text-muted">저자</p>
         <p class="!mt-2 text-xl font-bold">{authorKoreanName} <span class="text-sm font-medium text-muted">{authorName}</span></p>
         <p class="!mt-1 text-sm text-muted">{authorRole}</p>
+        <dl class="mt-3 space-y-1.5 text-xs leading-relaxed">
+          {authorCareer.map(({ company, role, status }) => (
+            <div class="grid grid-cols-[1.1rem_minmax(0,1fr)] gap-x-2 items-baseline">
+              <dt class="text-muted">{status}</dt>
+              <dd class="break-keep"><span class="font-medium">{company}</span><span class="ml-1 text-muted">{role}</span></dd>
+            </div>
+          ))}
+        </dl>
         <a href="/about" class="kore-text-link mt-3 inline-flex text-sm">경력 및 프로젝트 <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
   </section>
-  {featured.length > 0 && <section aria-labelledby="featured-heading" class="mx-auto max-w-7xl px-5 sm:px-8 py-6">
-    <div class="kore-section-head"><h2 id="featured-heading">Featured Post</h2></div>
-    <ArticleCards posts={featured} priority />
+  {featured.length > 0 && <section aria-labelledby="featured-heading" class="kore-featured-section">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-6">
+      <div class="kore-section-head"><h2 id="featured-heading">Featured Post</h2></div>
+      <ArticleCards posts={featured} priority />
+    </div>
   </section>}
-  <section aria-labelledby="latest-heading" class="kore-neutral-section">
+  <section aria-labelledby="latest-heading" class="bg-page">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 py-7 sm:py-9">
       <div class="kore-section-head"><h2 id="latest-heading">Latest Articles</h2><a href="/search" class="kore-text-link text-sm">전체 게시글 보기 <span aria-hidden="true">↗</span></a></div>
       <ArticleCards posts={posts} empty="새로운 글을 준비하고 있습니다." priority={!featured.length} />
     </div>
   </section>
-  <section aria-labelledby="expertise-heading" class="mx-auto max-w-7xl px-5 sm:px-8 py-8">
-    <div class="kore-section-head"><h2 id="expertise-heading">전문 분야</h2><a href="/contact#services-heading" class="kore-text-link text-sm">업무 범위 <span aria-hidden="true">↗</span></a></div>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      {expertise.map(item => <a href={item.href} class="kore-expertise-card"><h3 class="text-base font-semibold">{item.title}</h3><p class="!mt-2 text-sm leading-relaxed text-muted break-keep">{item.description}</p><span class="kore-card-arrow" aria-hidden="true">↗</span></a>)}
-    </div>
-  </section>
-  <section aria-labelledby="projects-heading" class="mx-auto max-w-7xl px-5 sm:px-8 pb-8">
-    <div class="kore-section-head"><h2 id="projects-heading">주요 프로젝트 경험</h2><a href="/about" class="kore-text-link text-sm">상세 경력 <span aria-hidden="true">↗</span></a></div>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      {authorProjects.map(project => <div class="kore-project-card"><h3 class="font-semibold break-keep">{project.name}</h3><p class="!mt-2 text-xs sm:text-sm text-muted break-keep">{project.description}</p></div>)}
-    </div>
-    <p class="mt-3 text-xs text-muted">재직 및 이전 업무를 통해 참여한 프로젝트입니다.</p>
-  </section>
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 pb-4"><AuthorBio compact /></div>
   <section class="mx-auto max-w-7xl px-5 sm:px-8 pb-8">
     <div class="kore-contact-band flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div><h2 class="text-xl font-bold">SEO / GEO 프로젝트 및 협업</h2><p class="!mt-2 text-sm text-muted break-keep">검색 관련 문제나 필요한 업무에 대해 편하게 문의해 주세요.</p></div>

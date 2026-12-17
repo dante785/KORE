@@ -283,7 +283,7 @@
 
 /* Quiet editorial system: neutral surfaces, clear actions and stable card geometry. */
 .kore-intro { border-bottom: 1px solid #e5e7eb; padding-bottom: 1.75rem; }
-.kore-neutral-section { background: #f6f7f8; border-block: 1px solid #eceef0; }
+.kore-featured-section { background: #fafbfc; border-block: 1px solid #f0f1f2; }
 .kore-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding-bottom: .75rem; margin-bottom: 1rem; border-bottom: 1px solid #dfe3e6; }
 .kore-section-head h2 { font-weight: 700; font-size: 1.5rem; letter-spacing: -.035em; }
 .kore-cta { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; background: #172326; color: #fff; border: 1px solid #172326; padding: .65rem 1rem; min-height: 2.5rem; border-radius: .3rem; font-size: .875rem; font-weight: 600; text-decoration: none; transition: background-color 180ms ease, color 180ms ease; }
