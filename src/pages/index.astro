@@ -4,7 +4,7 @@ import StructuredData from '~/components/common/StructuredData.astro';
 import ArticleCards from '~/components/kore/ArticleCards.astro';
 import AuthorBio from '~/components/kore/AuthorBio.astro';
 import { fetchPosts } from '~/utils/blog';
-import { SITE } from 'astrowind:config';
+import { SITE, METADATA } from 'astrowind:config';
 import { authorEntity, authorId } from '~/utils/author';
 const all = await fetchPosts();
 const featuredSlots = [1, 2, 3].map(slot => {
@@ -37,12 +37,12 @@ const schema = {
   ],
 };
 ---
-<Layout metadata={{ title: 'KORE | SEO, GEO & Journal', ignoreTitleTemplate: true }}>
+<Layout metadata={{ title: METADATA.title?.default, ignoreTitleTemplate: true }}>
   <StructuredData slot="head" schema={schema} />
   <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24 pb-10 sm:pb-12">
-    <p class="text-xs font-semibold tracking-[0.22em] text-teal-700 dark:text-teal-300">SEARCH, WORK AND LIFE.</p>
-    <h1 class="mt-7 text-[clamp(2.65rem,6vw,5.2rem)] leading-[1.17] tracking-[-0.065em] font-bold break-keep">검색을 연구하고,<br/>경험을 기록합니다.</h1>
-    <p class="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-muted break-keep">검색 기술과 실무에 대한 탐구, 그리고 일과 삶에 관한 개인적인 기록.</p>
+    <p class="text-xs font-semibold tracking-[0.22em] text-teal-700 dark:text-teal-300">{SITE.homeEyebrow ?? 'SEARCH, WORK AND LIFE.'}</p>
+    <h1 class="mt-7 text-[clamp(2.65rem,6vw,5.2rem)] leading-[1.17] tracking-[-0.065em] font-bold break-keep">{SITE.homeHeadlineFirst ?? '검색을 연구하고,'}{SITE.homeHeadlineSecond && <><br />{SITE.homeHeadlineSecond}</>}</h1>
+    <p class="mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-muted break-keep">{SITE.homeIntro ?? '검색 기술과 실무에 대한 탐구, 그리고 일과 삶에 관한 개인적인 기록.'}</p>
     <a href="/blog" class="inline-flex items-center gap-3 mt-9 font-semibold border-b border-current pb-1">Insights 살펴보기 <span aria-hidden="true">↗</span></a>
   </section>
   <section aria-label="콘텐츠 영역" class="mx-auto max-w-6xl px-5 sm:px-8 pb-14 sm:pb-16">
