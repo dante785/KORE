@@ -245,3 +245,22 @@
   margin: 0;
   box-shadow: none;
 }
+
+/* KORE interaction: restrained image zoom without layout shift. */
+.kore-compact-card > a > div:first-child img {
+  transition: transform 260ms ease;
+}
+.kore-compact-card .card-title {
+  transition: color 180ms ease;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kore-compact-card > a:hover > div:first-child img {
+    transform: scale(1.055);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kore-compact-card > a > div:first-child img,
+  .kore-compact-card .card-title {
+    transition: none;
+  }
+}
