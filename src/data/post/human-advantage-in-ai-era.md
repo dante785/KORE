@@ -9,8 +9,8 @@ tags:
   - 전략적 사고
   - 일과 삶
 author: Choi Korea
-updateDate: '2026-12-17T05:11:00.127Z'
-featuredSlot: 2
+updateDate: '2026-12-17T05:38:39.050Z'
+featuredSlot: 3
 image: /uploads/db1f9fd7-645c-4c6a-b633-7cf99a35544a.png
 imageAlt: ''
 ---
