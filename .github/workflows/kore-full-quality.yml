@@ -1,0 +1,104 @@
+name: KORE full production quality audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'astro.config.ts'
+      - 'wrangler.jsonc'
+      - 'worker/**'
+      - 'scripts/audit-production.py'
+      - '.github/workflows/kore-full-quality.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kore-production-quality
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.audit.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Audit exact deployed revision and all public routes
+        id: audit
+        run: python3 scripts/audit-production.py crawl --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kore-full-crawl
+          path: audit-evidence/
+          if-no-files-found: warn
+  pages:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.inventory.outputs.matrix) }}
+    env:
+      URL: ${{ matrix.url }}
+      PAGE_ID: ${{ matrix.id }}
+      INDEXABLE: ${{ matrix.indexable }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser auditing tools
+        run: |
+          python3 -m pip install playwright==1.56.0
+          npm install --prefix "$RUNNER_TEMP/kore-audit" --ignore-scripts axe-core@4.10.3 lighthouse@12
+      - name: Compare JS and no-JS and run WCAG automated checks
+        run: python3 scripts/audit-production.py browser --url "$URL" --id "$PAGE_ID" --indexable "$INDEXABLE" --axe "$RUNNER_TEMP/kore-audit/node_modules/axe-core/axe.min.js"
+      - name: Mobile and desktop Lighthouse
+        shell: bash
+        run: |
+          mkdir -p audit-evidence
+          LH="$RUNNER_TEMP/kore-audit/node_modules/.bin/lighthouse"
+          for mode in mobile desktop; do
+            preset=()
+            if [ "$mode" = desktop ]; then preset=(--preset=desktop); fi
+            "$LH" "$URL" "${preset[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="audit-evidence/lh-$PAGE_ID-$mode-1.json" --chrome-flags="--headless --no-sandbox" --quiet
+            if ! node -e 'const r=require("./audit-evidence/lh-"+process.argv[1]+"-"+process.argv[2]+"-1.json");process.exit(r.audits["total-blocking-time"].numericValue<=200 && r.audits["largest-contentful-paint"].numericValue<=2500 && r.categories.performance.score>=.9 ? 0:1)' "$PAGE_ID" "$mode"; then
+              for i in 2 3; do
+                "$LH" "$URL" "${preset[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="audit-evidence/lh-$PAGE_ID-$mode-$i.json" --chrome-flags="--headless --no-sandbox" --quiet
+              done
+            fi
+          done
+      - name: Summarize page performance
+        if: always()
+        run: python3 scripts/audit-production.py performance --url "$URL" --id "$PAGE_ID" --indexable "$INDEXABLE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kore-page-${{ matrix.id }}
+          path: audit-evidence/
+          if-no-files-found: warn
+  summary:
+    if: always()
+    needs: [inventory, pages]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kore-*
+          path: reports
+      - run: python3 scripts/audit-production.py summary

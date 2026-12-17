@@ -49,7 +49,7 @@ const metadata = merge(
       article: {
         publishedTime: post.publishDate.toISOString(),
         modifiedTime: (post.updateDate ?? post.publishDate).toISOString(),
-        ...(post.author ? { authors: isSiteAuthor(post.author) ? [authorUrl] : [] } : {}),
+        ...(isSiteAuthor(post.author) ? { authors: [authorUrl] } : {}),
         ...(post.category ? { section: post.category.title } : {}),
         ...(post.tags?.length ? { tags: post.tags.map((tag) => tag.title) } : {}),
       },

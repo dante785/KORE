@@ -44,7 +44,7 @@ const schema = {
     ...(!posts.length ? { robots: { index: false, follow: true } } : {}),
   }}
 >
-  {posts.length > 0 && <StructuredData slot="head" schema={schema} />}
+  <StructuredData slot="head" schema={schema} />
   <section class="mx-auto max-w-7xl px-5 sm:px-8 py-8 sm:py-12">
     <p class="text-xs font-semibold tracking-[0.2em] uppercase text-teal-700 dark:text-teal-300">
       <a href="/home">KORE. (코어)</a> / {section}
