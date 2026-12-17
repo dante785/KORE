@@ -1,0 +1,35 @@
+name: Live SEO GEO audit
+on:
+  push:
+    branches:
+      - audit/live-seo-20261217
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live HTTP, sitemap, metadata, structured data and crawler checks
+        run: python3 scripts/audit-live-seo.py
+  performance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Lighthouse and Chrome
+        run: |
+          npm install --global lighthouse
+          google-chrome --version
+      - name: Mobile Lighthouse live page measurements
+        run: |
+          for route in / /home /articles/human-advantage-in-ai-era; do
+            echo "AUDIT_ROUTE=$route"
+            file="/tmp/lighthouse-$(echo "$route" | tr '/' '_').json"
+            if lighthouse "https://kore.phileschoco.workers.dev$route" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,seo,accessibility --output=json --output-path="$file" --quiet; then
+              node -e 'const x=require(process.argv[1]);console.log("LIGHTHOUSE",JSON.stringify({url:x.finalDisplayedUrl,fetchTime:x.fetchTime,performance:x.categories.performance.score,seo:x.categories.seo.score,accessibility:x.categories.accessibility.score,LCP:x.audits["largest-contentful-paint"].numericValue,CLS:x.audits["cumulative-layout-shift"].numericValue,TBT:x.audits["total-blocking-time"].numericValue,FCP:x.audits["first-contentful-paint"].numericValue,failed:Object.entries(x.audits).filter(([k,v])=>v.score!==null&&v.score<1&&v.scoreDisplayMode==="binary").map(([k])=>k)}))' "$file"
+            else
+              echo "LIGHTHOUSE_ERROR $route"
+            fi
+          done
