@@ -11,7 +11,7 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
 ---
 
 <aw-social-share class={className}>
-  <span class="align-super font-bold text-slate-500 dark:text-slate-400">Share:</span>
+  <span class="align-super font-bold text-slate-500 dark:text-slate-400">공유:</span>
   <button
     type="button"
     class="ml-2 rtl:ml-0 rtl:mr-2"
@@ -50,18 +50,11 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
       class="w-6 h-6 text-gray-400 dark:text-slate-500 hover:text-black dark:hover:text-slate-300"
     />
   </button>
-  <button
-    type="button"
-    class="ml-2 rtl:ml-0 rtl:mr-2"
-    title="Whatsapp Share"
-    aria-label="Whatsapp Share"
-    data-aw-social-share="whatsapp"
-    data-aw-url={url}
-    data-aw-text={text}
-    ><Icon
-      name="tabler:brand-whatsapp"
-      class="w-6 h-6 text-gray-400 dark:text-slate-500 hover:text-black dark:hover:text-slate-300"
-    />
+  <button type="button" class="ml-2" title="링크 복사" aria-label="링크 복사" data-aw-social-share="copy" data-aw-url={url}>
+    <Icon name="tabler:link" class="w-6 h-6 text-gray-400 hover:text-black" />
+  </button>
+  <button type="button" class="ml-2" title="기기 공유" aria-label="기기 공유" data-aw-social-share="native" data-aw-url={url} data-aw-text={text} hidden>
+    <Icon name="tabler:share" class="w-6 h-6 text-gray-400 hover:text-black" />
   </button>
   <button
     type="button"
@@ -76,6 +69,7 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
       class="w-6 h-6 text-gray-400 dark:text-slate-500 hover:text-black dark:hover:text-slate-300"
     />
   </button>
+  <span class="sr-only" role="status" aria-live="polite" data-share-status></span>
 </aw-social-share>
 
 <script>
@@ -83,17 +77,39 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
     facebook: (url) => `https://www.facebook.com/sharer.php?u=${url}`,
     twitter: (url, text) => `https://twitter.com/intent/tweet?url=${url}&text=${text}`,
     linkedin: (url, text) => `https://www.linkedin.com/shareArticle?mini=true&url=${url}&title=${text}`,
-    whatsapp: (_url, text) => `https://wa.me/?text=${text}%20${_url}`,
     mail: (url, text) => `mailto:?subject=%22${text}%22&body=${text}%20${url}`,
   };
 
   class AwSocialShare extends HTMLElement {
     connectedCallback() {
+      if (this.dataset.shareReady) return;
+      this.dataset.shareReady = 'true';
       this.querySelectorAll<HTMLElement>('[data-aw-social-share]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        if (btn.getAttribute('data-aw-social-share') === 'native') btn.hidden = !navigator.share;
+        btn.addEventListener('click', async () => {
           const network = btn.getAttribute('data-aw-social-share') ?? '';
-          const url = encodeURIComponent(btn.getAttribute('data-aw-url') ?? '');
-          const text = encodeURIComponent(btn.getAttribute('data-aw-text') ?? '');
+          const rawUrl = btn.getAttribute('data-aw-url') ?? '';
+          const rawText = btn.getAttribute('data-aw-text') ?? '';
+          const status = this.querySelector('[data-share-status]');
+          if (network === 'copy') {
+            try {
+              await navigator.clipboard.writeText(rawUrl);
+              btn.setAttribute('title', '복사 완료');
+              if (status) status.textContent = '링크를 복사했습니다.';
+              const original = btn.innerHTML;
+              btn.textContent = '복사 완료';
+              setTimeout(() => { btn.innerHTML = original; btn.setAttribute('title', '링크 복사'); }, 1500);
+            } catch {
+              window.prompt('이 링크를 복사하세요.', rawUrl);
+            }
+            return;
+          }
+          if (network === 'native') {
+            try { await navigator.share({ title: rawText, url: rawUrl }); } catch { /* cancellation */ }
+            return;
+          }
+          const url = encodeURIComponent(rawUrl);
+          const text = encodeURIComponent(rawText);
           const build = SHARE_URLS[network];
           if (!build) return;
 
