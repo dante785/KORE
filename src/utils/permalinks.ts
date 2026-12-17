@@ -32,7 +32,7 @@ export const cleanTagSlug = (text: string): string => {
   const normalized = text.normalize('NFKC').trim().replace(/\s+/g, ' ');
   if (!normalized) return '';
   if (Object.prototype.hasOwnProperty.call(koreanTagSlugs, normalized)) return koreanTagSlugs[normalized];
-  if (/[^\x00-\x7f]/.test(normalized)) {
+  if (Array.from(normalized).some(char => char.codePointAt(0)! > 127)) {
     return 'u-' + Array.from(normalized.toLowerCase(), char => char.codePointAt(0)!.toString(16)).join('-');
   }
   return slugify(normalized);

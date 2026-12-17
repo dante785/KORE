@@ -2,73 +2,71 @@
 import Layout from '~/layouts/Layout.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'astrowind:config';
-import { authorEntity, authorId } from '~/utils/author';
+import { authorId } from '~/utils/author';
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': SITE.site + '/#website', name: SITE.name, alternateName: ['KORE.', '코어', 'KORE'], url: SITE.site + '/', inLanguage: 'ko-KR', publisher: { '@id': authorId } },
-    authorEntity,
+    { '@type': 'WebPage', '@id': SITE.site + '/#webpage', url: SITE.site + '/', name: '여기까지 흘러들어온 당신에게.', isPartOf: { '@id': SITE.site + '/#website' }, inLanguage: 'ko-KR' },
   ],
 };
 ---
-<Layout metadata={{ title: 'KORE. (코어) | 여기까지 흘러들어온 당신에게.', ignoreTitleTemplate: true, description: '검색을 연구하고, 경험을 기록하는 KORE. (코어). 웹이라는 우주에서 만난 당신에게 전하는 인사.', canonical: new URL('/', SITE.site).toString() }}>
+<Layout minimal metadata={{ title: 'KORE. (코어) | SEO, GEO & AI Search', ignoreTitleTemplate: true, description: 'SEO 및 GEO 전문가 최 고려의 독립적인 연구 공간 KORE. (코어). 검색 기술, AI 검색, 실무 경험과 일과 삶에 관한 생각을 기록합니다.', canonical: new URL('/', SITE.site).toString() }}>
   <StructuredData slot="head" schema={schema} />
-  <main id="main-content">
+  <main id="kore-landing-main">
   <section aria-labelledby="welcome-heading" class="kore-welcome">
     <div class="kore-welcome-inner">
-      <h1 id="welcome-heading" class="kore-welcome-title kore-welcome-reveal" style="--reveal-delay: 200ms">여기까지 흘러들어온 당신에게.</h1>
+      <h1 id="welcome-heading" class="kore-welcome-title kore-welcome-reveal" style="--reveal-delay: 100ms">여기까지 흘러들어온 당신에게.</h1>
       <div class="kore-welcome-copy">
-        <p class="kore-welcome-reveal" style="--reveal-delay: 2200ms">웹이라는 우주에는 <span class="kore-star-anchor"><span class="kore-star-count" aria-hidden="true">1,546,204,128<span class="kore-star-count-label"> websites</span></span><span class="kore-star-words">별의 수</span></span>만큼이나 많은 웹사이트가 있습니다.</p>
-        <p class="kore-welcome-reveal" style="--reveal-delay: 5600ms">그 수많은 별 가운데 우리는 같은 별에서 만났습니다.</p>
-        <p class="kore-welcome-greeting kore-welcome-reveal" style="--reveal-delay: 8100ms">반갑습니다.</p>
+        <p class="kore-welcome-reveal" style="--reveal-delay: 1150ms">웹이라는 우주에는 <span class="kore-star-anchor"><span class="kore-star-count" aria-hidden="true">1,546,204,128<span class="kore-star-count-label"> websites</span></span><span class="kore-star-words">별의 수</span></span>만큼이나 많은 웹사이트가 있습니다.</p>
+        <p class="kore-welcome-reveal" style="--reveal-delay: 3200ms">그 수많은 별 가운데 우리는 같은 별에서 만났습니다.</p>
+        <p class="kore-welcome-greeting kore-welcome-reveal" style="--reveal-delay: 4450ms">반갑습니다.</p>
       </div>
-      <a href="/home" class="kore-cta kore-welcome-action kore-welcome-reveal" style="--reveal-delay: 9500ms" data-astro-reload>KORE. 둘러보기 <span aria-hidden="true">→</span></a>
+      <a href="/home" class="kore-welcome-action" data-astro-reload>KORE. 둘러보기 <span aria-hidden="true">→</span></a>
     </div>
   </section>
   </main>
 </Layout>
 <style>
+  #kore-landing-main { flex: 1 0 auto; width: 100%; }
   .kore-welcome {
+    box-sizing: border-box;
     min-height: 100vh;
     min-height: 100svh;
-    display: grid;
-    place-items: center;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 4rem 1.5rem 5rem;
+    padding: clamp(2rem, 7vh, 5rem) clamp(1.25rem, 5vw, 3rem);
+    overflow: hidden;
+    background: #fff;
+    color: #101010;
   }
-  .kore-welcome-inner { width: 100%; max-width: 58rem; }
-  .kore-welcome { overflow-x: clip; }
-  .kore-welcome-action { position: relative; z-index: 2; }
-  .kore-welcome-title { font-size: clamp(1.8rem, 4.2vw, 3.25rem); font-weight: 700; line-height: 1.35; letter-spacing: -.055em; word-break: keep-all; }
-  .kore-welcome-copy { margin-top: clamp(1.75rem, 4vw, 3rem); font-size: clamp(.95rem, 1.6vw, 1.15rem); line-height: 1.85; color: var(--aw-color-text-muted); word-break: keep-all; }
-  .kore-welcome-copy p { margin: 0 !important; }
-  .kore-welcome-copy p + p { margin-top: .8rem !important; }
-  .kore-welcome-copy p.kore-welcome-greeting { margin-top: 1.6rem !important; color: var(--aw-color-text-default); font-weight: 600; }
-  /* Netcraft November 2026 Web Server Survey: 1,546,204,128 responding sites.
-     https://www.netcraft.com/blog/november-2026-web-server-survey */
-  .kore-star-anchor { position: relative; display: inline-block; isolation: isolate; }
-  .kore-star-words { position: relative; z-index: 1; }
-  .kore-star-count { position: absolute; z-index: 0; bottom: 45%; left: 60%; font-size: clamp(1.15rem, 3.1vw, 2.65rem); line-height: 1; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--aw-color-text-default); opacity: .085; pointer-events: none; user-select: none; }
+  .kore-welcome-inner { width: 100%; min-width: 0; max-width: 58rem; }
+  .kore-welcome-title { margin: 0; font-size: clamp(1.65rem, 4.2vw, 3.25rem); font-weight: 700; line-height: 1.35; letter-spacing: -.055em; word-break: keep-all; overflow-wrap: anywhere; }
+  .kore-welcome-copy { margin: clamp(1.75rem, 4vw, 3rem) auto 0; max-width: 44rem; font-size: clamp(.95rem, 1.6vw, 1.15rem); line-height: 1.85; color: #595959; word-break: keep-all; overflow-wrap: anywhere; }
+  .kore-welcome-copy p { margin: 0; }
+  .kore-welcome-copy p + p { margin-top: .8rem; }
+  .kore-welcome-copy p.kore-welcome-greeting { margin-top: 1.6rem; color: #101010; font-weight: 600; }
+  .kore-star-anchor { position: relative; display: inline; }
+  .kore-star-words { position: relative; z-index: 1; white-space: nowrap; }
+  .kore-star-count { position: absolute; z-index: 0; bottom: 50%; left: 60%; font-size: clamp(1.15rem, 3.1vw, 2.65rem); line-height: 1; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; color: #101010; opacity: .085; pointer-events: none; user-select: none; }
   .kore-star-count-label { font-size: .45em; font-weight: 500; letter-spacing: -.01em; }
+  .kore-welcome-action { position: relative; display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center; gap: .75rem; margin: 2.75rem auto 0; min-height: 48px; padding: .75rem 1.4rem; color: #fff; background: #172326; border: 1px solid #172326; border-radius: .3rem; font-size: .9rem; font-weight: 600; line-height: 1.4; text-decoration: none; transition: background-color .18s ease; }
+  .kore-welcome-action:hover, .kore-welcome-action:focus-visible { background: #354447; color: #fff; }
+  .kore-welcome-action:focus-visible { outline: 2px solid #0d9488; outline-offset: 4px; }
   @media (max-width: 639px) {
-    .kore-star-count { font-size: clamp(.85rem, 4.6vw, 1.35rem); left: 35%; bottom: 65%; }
+    .kore-star-count { font-size: clamp(.85rem, 4.6vw, 1.35rem); left: 25%; bottom: 70%; }
     .kore-star-count-label { display: none; }
+    .kore-welcome-action { margin-top: 2.25rem; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .kore-star-count { animation: kore-star-fade 1.3s ease-out 3.9s both; }
+    .kore-welcome-reveal { animation: kore-welcome-fade .75s ease-out var(--reveal-delay, 0ms) both; }
+    .kore-star-count { animation: kore-star-fade .8s ease-out 2.25s both; }
+    .kore-welcome-action { animation: kore-action-fade .45s ease-out; }
   }
-  @keyframes kore-star-fade {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: .085; transform: translateY(0); }
-  }
-  .kore-welcome-action { margin-top: 2.75rem; }
-  @media (prefers-reduced-motion: no-preference) {
-    .kore-welcome-reveal { animation: kore-welcome-fade 1.25s ease-out var(--reveal-delay, 0ms) both; }
-    .kore-welcome-action:focus-visible { animation: none; opacity: 1; transform: none; }
-  }
-  @keyframes kore-welcome-fade {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
+  @keyframes kore-welcome-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes kore-star-fade { from { opacity: 0; transform: translateY(5px); } to { opacity: .085; transform: translateY(0); } }
+  @keyframes kore-action-fade { from { opacity: .75; } to { opacity: 1; } }
 </style>

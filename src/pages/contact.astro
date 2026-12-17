@@ -1,6 +1,8 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import { authorKoreanName, authorName, authorRole, authorProjects } from '~/utils/author';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { getCanonical } from '~/utils/permalinks';
+import { authorKoreanName, authorName, authorRole, authorProjects, authorId, authorEntity } from '~/utils/author';
 
 const services = [
   {
@@ -28,9 +30,19 @@ const services = [
     items: ['Google Search Console 및 GA4 데이터 분석', '검색 유입, 노출, 클릭 및 전환 지표 설계', '성과 리포트 및 개선 로드맵 수립'],
   },
 ];
+const contactUrl = getCanonical('/contact');
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'ContactPage', '@id': contactUrl + '#webpage', url: contactUrl, isPartOf: { '@id': getCanonical('/') + '#website' }, about: { '@id': authorId }, inLanguage: 'ko-KR', mainEntity: services.map(service => ({ '@id': contactUrl + '#' + service.id })) },
+    authorEntity,
+    ...services.map(service => ({ '@type': 'Service', '@id': contactUrl + '#' + service.id, name: service.title, description: service.description, serviceType: service.title, url: contactUrl + '#' + service.id, provider: { '@id': authorId } })),
+  ],
+};
 ---
 
 <Layout metadata={{ title: '문의하기 | SEO & GEO 컨설팅', description: '최 고려 (Choi Korea)의 SEO 및 GEO 프로젝트 경험과 의뢰 가능한 업무를 소개합니다. 단순 문의에는 비용이 발생하지 않습니다.' }}>
+  <StructuredData slot="head" schema={schema} />
   <section class="kore-contact mx-auto max-w-5xl px-5 sm:px-8 pt-8 sm:pt-12 pb-12">
     <p class="text-xs font-semibold tracking-[0.2em] text-teal-700 dark:text-teal-300">CONTACT KORE. (코어)</p>
     <h1 class="mt-5 text-4xl sm:text-5xl font-bold tracking-tight">문의하기</h1>

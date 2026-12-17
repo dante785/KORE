@@ -75,6 +75,7 @@ const imageUrl = typeof image === 'string' ? image : image?.src;
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
+  '@id': (metadata.canonical || url) + '#article',
   headline: post.title,
   description: post.excerpt,
   datePublished: post.publishDate.toISOString(),
@@ -88,7 +89,8 @@ const articleSchema = {
   ...(imageUrl ? { image: imageUrl.startsWith('http') ? imageUrl : new URL(imageUrl, Astro.site).toString() } : {}),
   ...(post.category ? { articleSection: post.category.title } : {}),
   ...(post.tags?.length ? { keywords: post.tags.map((tag) => tag.title).join(', ') } : {}),
-  mainEntityOfPage: String(url),
+  url: metadata.canonical || url,
+  mainEntityOfPage: metadata.canonical || url,
 };
 
 const breadcrumbs = [

@@ -21,9 +21,10 @@ import type { MetaData as MetaDataType } from '~/types';
 
 export interface Props {
   metadata?: MetaDataType;
+  minimal?: boolean;
 }
 
-const { metadata = {} } = Astro.props;
+const { metadata = {}, minimal = false } = Astro.props;
 const { language, textDirection } = I18N;
 ---
 
@@ -39,10 +40,10 @@ const { language, textDirection } = I18N;
     <SiteVerification />
     <Analytics />
 
-    <link rel="preconnect" href="https://images.unsplash.com" />
+    {!minimal && <link rel="preconnect" href="https://images.unsplash.com" />}
 
     <!-- Comment the line below to disable View Transitions -->
-    <ClientRouter fallback="swap" />
+    {!minimal && <ClientRouter fallback="swap" />}
 
     <!-- Extra head content from pages: structured data, rel=prev/next, … -->
     <slot name="head" />
@@ -51,6 +52,6 @@ const { language, textDirection } = I18N;
   <body class="antialiased text-default bg-page tracking-tight min-h-screen flex flex-col">
     <slot />
 
-    <Intersect />
+    {!minimal && <Intersect />}
   </body>
 </html>

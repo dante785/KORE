@@ -84,6 +84,7 @@ export async function siteSettings(req,env,{gh,html,escape,base64,enc,githubWrit
   if(!['true','false'].includes(form.get('metadata.robots.index')))return render(current,file.sha,'색인 설정을 확인하세요.',400);
   for(const [key,label,max,required] of fields){
     const v=values[key];
+  // eslint-disable-next-line no-control-regex -- Reject unsafe control characters in user input.
     if(max&&((required&&!v)||v.length>max||/[\u0000-\u001f\u007f]/.test(v)))return render(values,file.sha,label+' 입력값을 확인하세요. 줄바꿈은 지원하지 않습니다.',400);
   }
   if(!values['metadata.title.template'].includes('%s'))return render(values,file.sha,'타이틀 템플릿에는 %s가 필요합니다.',400);

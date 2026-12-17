@@ -107,6 +107,7 @@ export async function publicComments(req, env, sameOrigin) {
     if (!data || typeof data !== 'object' || data.website) return reply({ error: '잘못된 요청입니다.' }, 400);
     const d = { slug, name: normal(data.name), body: normal(data.body) };
     if (!validComment(d)) return reply({ error: '이름은 1~40자, 댓글은 1~1,000자로 입력해 주세요.' }, 400);
+  // eslint-disable-next-line no-control-regex -- Reject unsafe control characters in user input.
     if (/[\r\n\u0000-\u001f\u007f]/.test(d.name) || /\u0000/.test(d.body)) return reply({ error: '입력 형식을 확인하세요.' }, 400);
     return storeRequest(env, '/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
   } catch { return reply({ error: '댓글을 처리하지 못했습니다. 다시 시도해 주세요.' }, 503); }

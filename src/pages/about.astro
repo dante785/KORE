@@ -10,6 +10,7 @@ const schema = {
   '@id': authorUrl + '#profile',
   url: authorUrl,
   inLanguage: 'ko-KR',
+  isPartOf: { '@id': new URL('/', authorUrl).toString() + '#website' },
   mainEntity: authorEntity,
 };
 ---

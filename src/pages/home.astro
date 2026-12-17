@@ -3,7 +3,8 @@ import Layout from '~/layouts/PageLayout.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import ArticleCards from '~/components/kore/ArticleCards.astro';
 import { fetchPosts } from '~/utils/blog';
-import { SITE, METADATA } from 'astrowind:config';
+import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { SITE } from 'astrowind:config';
 import { authorEntity, authorId, authorKoreanName, authorName, authorRole, authorEmail, authorCareer } from '~/utils/author';
 const all = await fetchPosts();
 const featuredSlots = [1, 2, 3, 4, 5].map(slot => {
@@ -32,11 +33,12 @@ const schema = {
       inLanguage: 'ko-KR',
       publisher: { '@id': authorId },
     },
+    { '@type': 'CollectionPage', '@id': getCanonical('/home') + '#webpage', url: getCanonical('/home'), name: 'KORE. SEO, GEO & AI Search 콘텐츠', isPartOf: { '@id': SITE.site + '/#website' }, about: { '@id': authorId }, inLanguage: 'ko-KR', mainEntity: { '@type': 'ItemList', itemListElement: posts.map((post, index) => ({ '@type': 'ListItem', position: index + 1, url: getCanonical(getPermalink(post.permalink, 'post')), name: post.title })) } },
     authorEntity,
   ],
 };
 ---
-<Layout metadata={{ title: METADATA.title?.default, ignoreTitleTemplate: true, canonical: new URL('/home', SITE.site).toString() }}>
+<Layout metadata={{ title: 'SEO, GEO & AI Search 인사이트 | KORE. (코어)', ignoreTitleTemplate: true, description: '최 고려의 SEO, GEO, AI Search 실무 사례와 기술 연구, 업계 동향 및 검색 데이터 분석을 확인하세요.', canonical: getCanonical('/home') }}>
   <StructuredData slot="head" schema={schema} />
   <div class="kore-home">
   <section id="home-content" tabindex="-1" aria-labelledby="home-heading" class="kore-home-content mx-auto max-w-7xl pt-10 sm:pt-14 pb-10 sm:pb-14">
