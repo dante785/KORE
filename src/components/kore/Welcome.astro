@@ -6,7 +6,8 @@
     <div class="kore-welcome-copy">
       <p class="kore-welcome-reveal" style="--reveal-delay: 1150ms">
         웹이라는 우주에는 <span class="kore-star-anchor"
-          ><span class="kore-star-count" aria-hidden="true">1,546,204,128</span><span class="kore-star-words">수많은</span
+          ><span class="kore-star-count" aria-hidden="true">1,546,204,128</span><span class="kore-star-words"
+            >수많은</span
           ></span
         > 웹사이트가 있습니다.
       </p>
@@ -15,10 +16,8 @@
       </p>
       <p class="kore-welcome-greeting kore-welcome-reveal" style="--reveal-delay: 4450ms">반갑습니다.</p>
     </div>
-    <a
-      href="#home-content"
-      class="kore-welcome-action"
-      data-kore-event="landing_enter">KORE. 둘러보기 <span aria-hidden="true">→</span></a
+    <a href="#home-content" class="kore-welcome-action" data-kore-event="landing_enter"
+      >KORE. 둘러보기 <span aria-hidden="true">→</span></a
     >
   </div>
 </section>
@@ -244,12 +243,28 @@
       }
     }
     enter.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
       event.preventDefault();
       showHome(true);
     });
     document.querySelector<HTMLAnchorElement>('a[data-kore-show-intro]')?.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
       event.preventDefault();
       showIntro();
       enter.focus({ preventScroll: true });

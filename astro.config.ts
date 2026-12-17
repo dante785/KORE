@@ -26,9 +26,7 @@ const sectionPaths = new Set(['/blog', '/tips', '/news', '/journal']);
 const populatedSections = new Set<string>();
 const excludedPosts = new Set<string>();
 // These public pages were materially revised on this date. Change only when their content changes.
-const lastmodByPath = new Map<string, string>(
-  ['/', '/about', '/contact'].map((pathname) => [pathname, '2026-12-17'])
-);
+const lastmodByPath = new Map<string, string>(['/', '/about', '/contact'].map((pathname) => [pathname, '2026-12-17']));
 const recordLastmod = (pathname: string, value: string) => {
   const previous = lastmodByPath.get(pathname);
   if (!previous || value > previous) lastmodByPath.set(pathname, value);
