@@ -15,6 +15,10 @@ export type Config = {
 
 export interface SiteConfig {
   name: string;
+  homeEyebrow?: string;
+  homeHeadlineFirst?: string;
+  homeHeadlineSecond?: string;
+  homeIntro?: string;
   site?: string;
   base?: string;
   trailingSlash?: boolean;
