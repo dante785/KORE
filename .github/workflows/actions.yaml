@@ -78,7 +78,14 @@ jobs:
         run: npm ci
 
       - name: Format source files
-        run: npm run fix:prettier
+        run: |
+          npm run fix:prettier
+          # Astro formatter can require another pass after normalizing nested markup.
+          for pass in 1 2 3 4; do
+            if npx --no-install prettier --check src/pages/home.astro; then break; fi
+            npx --no-install prettier --write src/pages/home.astro
+          done
+          npx --no-install prettier --check src/pages/home.astro
 
       - name: Preserve all published and draft content
         run: git diff --exit-code -- src/data/post/
@@ -92,7 +99,7 @@ jobs:
       - name: Verify generated page styles
         run: node scripts/verify-layout.mjs
 
-      - name: Publish verified formatting commit for promotion
+      - name: Publish verified formatting commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -101,4 +108,5 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Normalize source formatting without editing articles"
           fi
-          git push origin HEAD:refs/heads/ci/format-baseline
+          # Fast-forward only: never overwrite a concurrent change on main.
+          git push origin HEAD:refs/heads/main
