@@ -2,3 +2,6 @@ dist
 node_modules
 .github
 .changeset
+
+# Editorial content is intentionally formatted by the author and CMS.
+src/data/post/

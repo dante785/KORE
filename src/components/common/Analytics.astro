@@ -3,23 +3,21 @@ import { ANALYTICS } from 'astrowind:config';
 
 const id = String(ANALYTICS?.vendors?.googleAnalytics?.id || '').trim();
 const enabled = /^G-[A-Z0-9]+$/.test(id);
+
+// The measurement ID is validated above. Keep this inline so GA4 initializes once
+// and Enhanced Measurement handles subsequent ClientRouter history changes.
+const initScript = `
+  if (!window.__koreAnalyticsInitialized) {
+    window.__koreAnalyticsInitialized = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', ${JSON.stringify(id)});
+  }
+`;
 ---
 
 {enabled && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />}
-{
-  enabled && (
-    <script is:inline define:vars={{ id }}>
-      if (!window.__koreAnalyticsInitialized) {
-        window.__koreAnalyticsInitialized = true;
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () {
-          window.dataLayer.push(arguments);
-        };
-        window.gtag('js', new Date());
-        // GA4 Enhanced Measurement handles browser history changes from Astro ClientRouter.
-        // Keep history-based page views enabled; do not add a second manual page_view.
-        window.gtag('config', id);
-      }
-    </script>
-  )
-}
+{enabled && <script is:inline set:html={initScript} />}
