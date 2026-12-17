@@ -1,0 +1,73 @@
+name: KORE production Lighthouse
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kore-production-lighthouse.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: https://kore.phileschoco.workers.dev/
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify optimized landing is live
+        shell: bash
+        run: |
+          for attempt in {1..10}; do
+            if curl --fail --silent --show-error --max-time 20 "$SITE_URL" -o landing.html && node -e 'const h=require("fs").readFileSync("landing.html","utf8");const css=[...h.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(x=>x[1]).join("");const n=Buffer.byteLength(css);console.log("Live inline CSS bytes:",n);if(!n||n>20000||!h.includes("kore-welcome-action")||!h.includes("/home"))process.exit(1)'; then
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
+      - name: Measure mobile Lighthouse three times
+        shell: bash
+        run: |
+          mkdir -p lighthouse
+          for i in 1 2 3; do
+            npx --yes --package=lighthouse@12 lighthouse "$SITE_URL" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="./lighthouse/run-$i.json" --chrome-flags="--headless --no-sandbox" --quiet
+          done
+      - name: Report median TBT and performance metrics
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const runs = [1, 2, 3].map(i => JSON.parse(readFileSync('lighthouse/run-' + i + '.json', 'utf8')));
+          const metrics = ['total-blocking-time', 'largest-contentful-paint', 'first-contentful-paint', 'cumulative-layout-shift', 'speed-index'];
+          const median = values => [...values].sort((a, b) => a - b)[1];
+          for (const r of runs) {
+            if (r.runtimeError || metrics.some(k => !Number.isFinite(r.audits[k]?.numericValue))) throw new Error('Invalid Lighthouse run');
+          }
+          const lines = ['## Mobile Lighthouse: three production runs', ''];
+          for (const k of metrics) {
+            const values = runs.map(r => r.audits[k].numericValue);
+            lines.push('- ' + k + ': ' + values.map(v => v.toFixed(2)).join(', ') + '; median ' + median(values).toFixed(2) + (k === 'cumulative-layout-shift' ? '' : ' ms'));
+          }
+          for (const k of ['performance', 'accessibility', 'best-practices', 'seo']) {
+            lines.push('- ' + k + ' score: ' + median(runs.map(r => r.categories[k].score * 100)).toFixed(0));
+          }
+          const tbt = median(runs.map(r => r.audits['total-blocking-time'].numericValue));
+          lines.push('', 'TBT target (<= 200 ms): ' + (tbt <= 200 ? 'PASS' : 'NOT MET'));
+          const report = lines.join('\n') + '\n';
+          console.log(report);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
+          if (tbt > 200) process.exitCode = 1;
+          NODE
+      - name: Upload Lighthouse evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kore-mobile-lighthouse
+          path: |
+            lighthouse/
+            landing.html
+          if-no-files-found: warn
