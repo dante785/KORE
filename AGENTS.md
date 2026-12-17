@@ -121,3 +121,7 @@ After changes, always verify:
 2. `npm run check` passes (astro check + ESLint + Prettier)
 3. Visual check in browser: homepage, blog, dark mode, mobile menu
 4. Structured data describes the site it is on: the `WebSite` / `Organization` block in `src/pages/index.astro` is built only from `config.yaml`; anything you add there must be true for your site
+
+## KORE Editorial Rules
+
+For every post creation or edit, follow the mandatory KORE editorial and readability rules in `docs/PUBLISHING.md`, including semantic clause-level line breaks, paragraph separation, landscape photographs, and explicit publishing approval.
