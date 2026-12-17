@@ -1,8 +1,39 @@
 ---
-import Layout from '~/layouts/LandingLayout.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import Welcome from '~/components/kore/Welcome.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
+import ArticleCards from '~/components/kore/ArticleCards.astro';
+import { fetchPosts } from '~/utils/blog';
+import { getCanonical, getPermalink } from '~/utils/permalinks';
 import { SITE } from 'astrowind:config';
-import { authorEntity, authorId } from '~/utils/author';
+import {
+  authorEntity,
+  authorId,
+  authorKoreanName,
+  authorName,
+  authorRole,
+  authorEmail,
+  authorCareer,
+} from '~/utils/author';
+const all = await fetchPosts();
+const featuredSlots = [1, 2, 3, 4, 5].map((slot) => {
+  const candidates = all
+    .filter((post) => post.featuredSlot === slot)
+    .sort(
+      (a, b) =>
+        (b.updateDate ?? b.publishDate).getTime() - (a.updateDate ?? a.publishDate).getTime() ||
+        a.slug.localeCompare(b.slug)
+    );
+  return candidates[0];
+});
+const featured = featuredSlots.filter((post): post is NonNullable<typeof post> => Boolean(post));
+const posts = all.slice(0, 5);
+const expertise = [
+  { title: 'Technical SEO', description: '크롤링, 색인, 렌더링 및 사이트 구조 진단', href: '/contact#technical-seo' },
+  { title: 'Content SEO', description: '검색 의도 분석, 콘텐츠 전략 및 운영', href: '/contact#content-seo' },
+  { title: 'GEO / AI Search', description: '생성형 AI 검색의 가시성과 성과 측정', href: '/contact#geo' },
+  { title: 'Search Analytics', description: '검색 데이터 분석 및 개선 과제 설계', href: '/contact#search-analytics' },
+];
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -16,12 +47,22 @@ const schema = {
       publisher: { '@id': authorId },
     },
     {
-      '@type': 'WebPage',
-      '@id': SITE.site + '/#webpage',
-      url: SITE.site + '/',
-      name: '여기까지 흘러들어온 당신에게.',
+      '@type': ['WebPage', 'CollectionPage'],
+      '@id': getCanonical('/') + '#webpage',
+      url: getCanonical('/'),
+      name: 'KORE. SEO, GEO & AI Search 콘텐츠',
       isPartOf: { '@id': SITE.site + '/#website' },
+      about: { '@id': authorId },
       inLanguage: 'ko-KR',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: posts.map((post, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          url: getCanonical(getPermalink(post.permalink, 'post')),
+          name: post.title,
+        })),
+      },
     },
     authorEntity,
   ],
@@ -30,214 +71,188 @@ const schema = {
 
 <Layout
   metadata={{
-    title: 'KORE. (코어) | 검색과 일, 삶에 관한 기록',
+    title: 'SEO, GEO & AI Search 인사이트 | KORE. (코어)',
     ignoreTitleTemplate: true,
-    description:
-      'KORE. (코어)는 SEO 및 GEO 전문가 최 고려의 독립적인 기록 공간입니다. 검색 기술, AI 검색, 실무 경험과 일과 삶에 관한 생각을 기록합니다.',
-    canonical: new URL('/', SITE.site).toString(),
+    description: '최 고려의 SEO, GEO, AI Search 실무 사례와 기술 연구, 업계 동향 및 검색 데이터 분석을 확인하세요.',
+    canonical: getCanonical('/'),
   }}
 >
   <StructuredData slot="head" schema={schema} />
-  <main id="kore-landing-main">
-    <section aria-labelledby="welcome-heading" class="kore-welcome">
-      <div class="kore-welcome-inner">
-        <h1 id="welcome-heading" class="kore-welcome-title kore-welcome-reveal" style="--reveal-delay: 100ms">
-          여기까지 흘러들어온 당신에게.
-        </h1>
-        <div class="kore-welcome-copy">
-          <p class="kore-welcome-reveal" style="--reveal-delay: 1150ms">
-            웹이라는 우주에는 <span class="kore-star-anchor"
-              ><span class="kore-star-count" aria-hidden="true"></span><span class="kore-star-words">별의 수</span
-              ></span
-            >만큼이나 많은 웹사이트가 있습니다.
+  <Welcome slot="intro" />
+  <div class="kore-home">
+    <section
+      id="home-content"
+      tabindex="-1"
+      aria-labelledby="home-heading"
+      class="kore-home-content mx-auto max-w-7xl pt-10 sm:pt-14 pb-10 sm:pb-14"
+    >
+      <div class="kore-intro grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12 lg:items-center">
+        <div class="min-w-0">
+          <p class="text-xs font-semibold tracking-wider text-muted">SEO / GEO / AI SEARCH</p>
+          <h1
+            id="home-heading"
+            class="mt-3 text-[clamp(1.75rem,3.2vw,2.65rem)] leading-[1.3] tracking-tight font-bold break-keep"
+          >
+            {[SITE.homeHeadlineFirst ?? '검색을 연구하고,', SITE.homeHeadlineSecond].filter(Boolean).join(' ')}
+          </h1>
+          <p class="!mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-muted break-keep">
+            {SITE.homeIntro ?? '검색 기술과 실무에 대한 탐구, 그리고 일과 삶에 관한 개인적인 기록.'}
           </p>
-          <p class="kore-welcome-reveal" style="--reveal-delay: 3200ms">
-            그 수많은 별 가운데 우리는 같은 별에서 만났습니다.
-          </p>
-          <p class="kore-welcome-greeting kore-welcome-reveal" style="--reveal-delay: 4450ms">반갑습니다.</p>
+          <div class="kore-home-actions flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <a href="#latest-heading" class="kore-cta">게시글 둘러보기 <span aria-hidden="true">↓</span></a>
+            <a href="/about" class="kore-text-link">저자 소개 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <a
-          href="/home"
-          class="kore-welcome-action"
-          data-astro-reload
-          data-astro-prefetch="false"
-          data-kore-event="landing_enter">KORE. 둘러보기 <span aria-hidden="true">→</span></a
-        >
+        <aside aria-label="저자" class="kore-intro-profile pt-3 lg:pt-0 lg:pl-7">
+          <p class="text-xs font-semibold text-muted">저자</p>
+          <p class="!mt-2 text-xl font-bold">
+            {authorKoreanName}
+            <span class="text-sm font-medium text-muted">({authorName})</span>
+          </p>
+          <p class="!mt-1 text-sm text-muted">{authorRole}</p>
+          <p class="!mt-2.5 !mb-0 text-xs text-muted">
+            <a href={'mailto:' + authorEmail} class="hover:underline">{authorEmail}</a>
+          </p>
+          <dl class="mt-4 space-y-2 text-xs leading-relaxed">
+            {
+              authorCareer.map(({ company, role, status }) => (
+                <div class="grid grid-cols-[1.1rem_minmax(0,1fr)] gap-x-2 items-baseline">
+                  <dt class="text-muted">{status}</dt>
+                  <dd class="break-keep">
+                    <>
+                      <span class="font-medium">{company}</span>
+                      <span class="ml-1 text-muted">{role}</span>
+                    </>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <a href="/about" class="kore-text-link mt-4 inline-flex text-sm"
+            >경력 및 프로젝트 <span aria-hidden="true">↗</span></a
+          >
+        </aside>
       </div>
     </section>
-  </main>
+    {
+      featured.length > 0 && (
+        <section aria-labelledby="featured-heading" class="kore-featured-section">
+          <div class="kore-home-content mx-auto max-w-7xl py-10 sm:py-12">
+            <div class="kore-section-head">
+              <h2 id="featured-heading">Featured Post</h2>
+            </div>
+            <ArticleCards posts={featured} />
+          </div>
+        </section>
+      )
+    }
+    <section aria-labelledby="latest-heading" class="bg-page">
+      <div class="kore-home-content mx-auto max-w-7xl py-10 sm:py-14">
+        <div class="kore-section-head">
+          <h2 id="latest-heading">Latest Articles</h2><a href="/search" class="kore-text-link text-sm"
+            >전체 게시글 보기 <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <ArticleCards posts={posts} empty="새로운 글을 준비하고 있습니다." />
+      </div>
+    </section>
+    <section aria-labelledby="expertise-heading" class="kore-home-outer mx-auto max-w-7xl pt-3 sm:pt-5 pb-12 sm:pb-16">
+      <div class="kore-home-services">
+        <div class="kore-section-head">
+          <h2 id="expertise-heading" class="!text-xl">전문 분야</h2>
+          <a href="/contact#services-heading" class="kore-text-link text-sm"
+            >업무 범위 <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <ul class="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-5 m-0 p-0 list-none">
+          {
+            expertise.map((item) => (
+              <li class="min-w-0">
+                <a
+                  href={item.href}
+                  class="group block rounded-sm focus-visible:outline-2 focus-visible:outline-teal-600 focus-visible:outline-offset-4"
+                >
+                  <span class="inline-flex items-baseline gap-1.5 text-sm sm:text-base font-semibold group-hover:underline underline-offset-4">
+                    {item.title}
+                    <span aria-hidden="true" class="kore-card-arrow">
+                      ↗
+                    </span>
+                  </span>
+                  <span class="block mt-1.5 text-xs leading-relaxed text-muted break-keep">{item.description}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p class="!m-0 text-sm leading-relaxed text-muted break-keep">
+            SEO / GEO 프로젝트 및 협업에 대해 편하게 문의해 주세요.
+          </p>
+          <a href="/contact" class="kore-cta self-start sm:self-center shrink-0"
+            >문의하기 <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </div>
+    </section>
+  </div>
 </Layout>
 <style>
-  #kore-landing-main {
-    flex: 1 0 auto;
-    width: 100%;
+  #home-content {
+    scroll-margin-top: 6rem;
   }
-  .kore-welcome {
-    box-sizing: border-box;
-    min-height: 100vh;
-    min-height: 100svh;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: clamp(2rem, 7vh, 5rem) clamp(1.25rem, 5vw, 3rem);
-    overflow: hidden;
-    background: #fff;
-    color: #101010;
+  .kore-home {
+    --kore-home-gutter: 1.25rem;
+    --kore-service-inset: clamp(1.25rem, 3vw, 2rem);
   }
-  .kore-welcome-inner {
-    width: 100%;
-    min-width: 0;
-    max-width: 58rem;
-  }
-  .kore-welcome-title {
-    margin: 0;
-    font-size: clamp(1.65rem, 4.2vw, 3.25rem);
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.055em;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
-  .kore-welcome-copy {
-    margin: clamp(1.75rem, 4vw, 3rem) auto 0;
-    max-width: 44rem;
-    font-size: clamp(0.95rem, 1.6vw, 1.15rem);
-    line-height: 1.85;
-    color: #595959;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
-  .kore-welcome-copy p {
-    margin: 0;
-  }
-  .kore-welcome-copy p + p {
-    margin-top: 0.8rem;
-  }
-  .kore-welcome-copy p.kore-welcome-greeting {
-    margin-top: 1.6rem;
-    color: #101010;
-    font-weight: 600;
-  }
-  .kore-star-anchor {
-    position: relative;
-    display: inline;
-  }
-  .kore-star-words {
-    position: relative;
-    z-index: 1;
-    white-space: nowrap;
-  }
-  .kore-star-count {
-    position: absolute;
-    z-index: 0;
-    bottom: 50%;
-    left: 60%;
-    font-size: clamp(1.15rem, 3.1vw, 2.65rem);
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    color: #101010;
-    opacity: 0.085;
-    pointer-events: none;
-    user-select: none;
-  }
-  /* Netcraft November 2026 Web Server Survey: 1,546,204,128 responding sites.
-     https://www.netcraft.com/blog/november-2026-web-server-survey */
-  .kore-star-count::before {
-    content: '1,546,204,128';
-  }
-  .kore-star-count::after {
-    content: 'websites / Netcraft 2026.11';
-    display: block;
-    margin-top: 0.25em;
-    font-size: 0.26em;
-    font-weight: 500;
-    letter-spacing: 0;
-    text-align: right;
-  }
-  .kore-welcome-action {
-    position: relative;
-    display: inline-flex;
-    box-sizing: border-box;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    margin: 2.75rem auto 0;
-    min-height: 48px;
-    padding: 0.75rem 1.4rem;
-    color: #fff;
-    background: #172326;
-    border: 1px solid #172326;
-    border-radius: 0.3rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.4;
-    text-decoration: none;
-    transition: background-color 0.18s ease;
-  }
-  .kore-welcome-action:hover,
-  .kore-welcome-action:focus-visible {
-    background: #354447;
-    color: #fff;
-  }
-  .kore-welcome-action:focus-visible {
-    outline: 2px solid #0d9488;
-    outline-offset: 4px;
-  }
-  @media (max-width: 639px) {
-    .kore-star-count {
-      font-size: clamp(0.85rem, 4.6vw, 1.35rem);
-      left: 25%;
-      bottom: 70%;
+  @media (min-width: 640px) {
+    .kore-home {
+      --kore-home-gutter: 2rem;
     }
-    .kore-star-count::after {
-      font-size: 0.42em;
-    }
-    .kore-welcome-action {
-      margin-top: 2.25rem;
+  }
+  .kore-home-content {
+    padding-inline: calc(var(--kore-home-gutter) + var(--kore-service-inset));
+  }
+  .kore-home-outer {
+    padding-inline: var(--kore-home-gutter);
+  }
+  .kore-home :global(.kore-intro) {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .kore-home :global(.kore-featured-section) {
+    border-block: 0;
+  }
+  .kore-home :global(.kore-section-head) {
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: 1.5rem;
+  }
+  .kore-home :global(.kore-compact-card) {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .kore-home-services {
+    background: #fafbfc;
+    border-radius: 0.375rem;
+    padding: var(--kore-service-inset);
+  }
+  .kore-home-actions {
+    margin-top: 2.75rem !important;
+  }
+  #home-content {
+    scroll-margin-top: 10rem;
+  }
+  #home-content:focus:not(:focus-visible) {
+    outline: none;
+  }
+  @media (min-width: 1024px) {
+    #home-content {
+      scroll-margin-top: 5rem;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .kore-welcome-reveal {
-      animation: kore-welcome-fade 0.75s ease-out var(--reveal-delay, 0ms) both;
-    }
-    .kore-star-count {
-      animation: kore-star-fade 0.8s ease-out 2.25s both;
-    }
-    .kore-welcome-action {
-      animation: kore-action-fade 0.45s ease-out;
-    }
-  }
-  @keyframes kore-welcome-fade {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes kore-star-fade {
-    from {
-      opacity: 0;
-      transform: translateY(5px);
-    }
-    to {
-      opacity: 0.085;
-      transform: translateY(0);
-    }
-  }
-  @keyframes kore-action-fade {
-    from {
-      opacity: 0.75;
-    }
-    to {
-      opacity: 1;
+    :global(html:has(.kore-home)) {
+      scroll-behavior: smooth;
     }
   }
 </style>

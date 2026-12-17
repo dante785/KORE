@@ -14,7 +14,7 @@ function page(route) {
   if (!file) throw new Error('Missing page: ' + route);
   return file;
 }
-const required = ['/', 'home', 'about', 'contact'].map(page);
+const required = ['/', 'about', 'contact'].map(page);
 const articles = walk(root).filter((file) => file.startsWith(join(root, 'articles') + '/') && file.endsWith('.html'));
 const pages = [
   ...new Set([
@@ -39,27 +39,20 @@ for (const file of pages) {
       }
     }
   }
+  if (
+    !css.includes('.kore-cta') ||
+    (!css.includes('.kore-site-header') && !css.includes('.sticky')) ||
+    !css.includes('grid-template-columns')
+  ) {
+    throw new Error('Missing inline shared layout CSS: ' + file);
+  }
   if (file === required[0]) {
-    const cssBytes = Buffer.byteLength(css, 'utf8');
-    if (cssBytes > 20000) throw new Error('Landing CSS exceeds 20 KB: ' + cssBytes);
-    if (css.includes('.kore-cta') || css.includes('grid-template-columns')) {
-      throw new Error('Shared application CSS leaked into landing page');
-    }
-    console.log('Landing inline CSS bytes: ' + cssBytes);
     if (
       !css.includes('.kore-welcome-action') ||
-      !html.includes('href="/home"') ||
-      (html.includes('kore-site-header') && /<header\b[^>]*\bkore-site-header\b/.test(html))
+      !html.includes('href="#home-content"') ||
+      !html.includes('id="home-content"')
     ) {
-      throw new Error('Landing validation failed: ' + file);
-    }
-  } else {
-    if (
-      !css.includes('.kore-cta') ||
-      (!css.includes('.kore-site-header') && !css.includes('.sticky')) ||
-      !css.includes('grid-template-columns')
-    ) {
-      throw new Error('Missing inline shared layout CSS: ' + file);
+      throw new Error('Unified homepage validation failed: ' + file);
     }
   }
 }
@@ -70,9 +63,10 @@ for (const entry of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const loc = entry[1].match(/<loc>(.*?)<\/loc>/)?.[1];
   if (!loc) throw new Error('Missing sitemap URL');
   const pathname = new URL(loc).pathname;
+  if (pathname === '/home') throw new Error('Legacy homepage in sitemap');
   if (
     (pathname.startsWith('/articles/') ||
-      ['/', '/home', '/about', '/contact', '/blog', '/tips', '/news', '/journal'].includes(pathname)) &&
+      ['/', '/about', '/contact', '/blog', '/tips', '/news', '/journal'].includes(pathname)) &&
     !/<lastmod>\d{4}-\d{2}-\d{2}/.test(entry[1])
   ) {
     throw new Error('Missing verified lastmod: ' + loc);

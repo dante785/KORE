@@ -27,7 +27,7 @@ const populatedSections = new Set<string>();
 const excludedPosts = new Set<string>();
 // These public pages were materially revised on this date. Change only when their content changes.
 const lastmodByPath = new Map<string, string>(
-  ['/', '/home', '/about', '/contact', ...sectionPaths].map((pathname) => [pathname, '2026-12-17'])
+  ['/', '/about', '/contact'].map((pathname) => [pathname, '2026-12-17'])
 );
 const recordLastmod = (pathname: string, value: string) => {
   const previous = lastmodByPath.get(pathname);
@@ -67,7 +67,7 @@ for (const entry of readdirSync(postDir, { withFileTypes: true })) {
   if (Number.isFinite(date.getTime())) {
     const lastmod = date.toISOString();
     recordLastmod(postPath, lastmod);
-    recordLastmod('/home', lastmod);
+    recordLastmod('/', lastmod);
     recordLastmod(sectionPath, lastmod);
   }
 }
@@ -108,6 +108,7 @@ export default defineConfig({
       filter: (page) => {
         const pathname = new URL(page).pathname.replace(/\/+$/, '') || '/';
         return (
+          pathname !== '/home' &&
           pathname !== '/404' &&
           pathname !== '/404.html' &&
           pathname !== '/og.png' &&
