@@ -12,15 +12,15 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 <Layout metadata={metadata}>
   <slot name="head" slot="head" />
   <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 bg-page" href="#main-content">본문으로 이동</a>
-  <header class="sticky top-0 z-40 bg-page border-b border-gray-200 dark:border-slate-800">
+  <header class="kore-site-header sticky top-0 z-40 bg-page border-b border-gray-200 dark:border-slate-800">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
       <a href="/" aria-label={`${SITE.name} 홈`} class="order-1 shrink-0 leading-none"><Logo /></a>
       <nav aria-label="주 메뉴" class="order-3 w-full min-w-0 flex items-center gap-4 overflow-x-auto whitespace-nowrap text-sm font-medium lg:order-2 lg:w-auto lg:overflow-visible">
-        {links.map(({text,href}) => <a href={href} aria-current={path === href ? 'page' : undefined} class:list={['shrink-0 py-2 hover:text-teal-700 dark:hover:text-teal-300', path === href && 'text-teal-700 dark:text-teal-300']}>{text}</a>)}
+        {links.map(({text,href}) => <a href={href} aria-current={path === href ? 'page' : undefined} class:list={['kore-nav-link shrink-0 py-2 hover:text-teal-700 dark:hover:text-teal-300', path === href && 'text-teal-700 dark:text-teal-300']}>{text}</a>)}
       </nav>
       <div class="order-2 flex items-center gap-3 text-sm lg:order-3">
         <a href="/about" class="text-muted hover:text-default">About</a>
-        <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined} class="font-medium text-teal-700 hover:underline dark:text-teal-300">문의하기</a>
+        <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined} class="kore-header-contact">문의하기</a>
       </div>
       <div class="order-4 w-full min-w-0 lg:w-auto"><HeaderSearch /></div>
     </div>
@@ -29,7 +29,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <footer class="border-t border-gray-200 dark:border-slate-800">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 py-6 flex flex-wrap justify-between gap-6">
       <div><a href="/" class="font-bold text-xl tracking-tight">{SITE.name}</a><p class="mt-2 text-sm text-muted">Search, work and life.</p></div>
-      <div class="flex gap-5 text-sm text-muted items-start"><a href="/about">About</a><a href="/rss.xml">RSS</a></div>
+      <div class="flex gap-5 text-sm text-muted items-start"><a href="/about">About</a><a href="/contact">문의하기</a><a href="/rss.xml">RSS</a></div>
       <p class="w-full text-xs text-muted">© {new Date().getFullYear()} {SITE.name}</p>
     </div>
   </footer>

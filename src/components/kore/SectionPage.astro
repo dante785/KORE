@@ -16,12 +16,13 @@ const canonical = new URL(base, Astro.site).toString();
     <p class="text-xs font-semibold tracking-[0.2em] uppercase text-teal-700 dark:text-teal-300"><a href="/">KORE. (코어)</a> / {section}</p>
     <h1 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">{section}</h1>
     <p class="!mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-muted break-keep">{description}</p>
-    <div class="mt-6">
+    <div class="mt-6 border-t border-gray-200 pt-5">
       <div class="mb-5 flex items-baseline justify-between gap-4">
         <h2 class="text-lg font-semibold">전체 게시글</h2>
         <span class="text-sm text-muted">{posts.length}개 게시글</span>
       </div>
       <ArticleCards posts={posts} empty="아직 발행된 게시글이 없습니다." />
+      {!posts.length && <a href="/search" class="kore-text-link mt-4 inline-flex text-sm">다른 게시글 둘러보기 ↗</a>}
     </div>
   </section>
 </Layout>

@@ -12,13 +12,13 @@ const sizes = '(max-width: 639px) calc((100vw - 52px) / 2), (max-width: 1023px) 
     {cards.map((post, i) => (
       <article class="kore-compact-card group min-w-0 border-b border-gray-200 dark:border-slate-800 pb-3">
         <a href={getPermalink(post.permalink, 'post')} class="flex h-full min-w-0 flex-col rounded-sm focus-visible:outline-2 focus-visible:outline-teal-600 focus-visible:outline-offset-4">
-          <div class="relative aspect-video w-full overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800">
+          <div class="kore-card-media relative aspect-video w-full overflow-hidden rounded-md bg-slate-100 dark:bg-slate-800">
             {post.image ? <CoverImage src={post.image} alt={post.imageAlt || ''} class="!absolute inset-0 !h-full !w-full object-cover" sizes={sizes} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority && i === 0 ? 'high' : 'auto'} /> : <div aria-hidden="true" class="absolute inset-0 flex items-center justify-center"><span class="text-xl font-bold tracking-tight text-slate-400 dark:text-slate-500">KORE.<span class="ml-1 text-xs font-medium">(코어)</span></span></div>}
           </div>
           <p class="card-category mt-3 text-[10px] sm:text-[11px] uppercase tracking-wide font-semibold text-teal-700 dark:text-teal-300">{post.category?.title || 'Insights'}</p>
           <h3 class="card-title text-[15px] sm:text-base font-bold leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-300" title={post.title}>{post.title}</h3>
           <p class="card-excerpt text-xs sm:text-[13px] text-muted leading-relaxed">{post.excerpt || ''}</p>
-          <time class="mt-auto pt-2 block text-xs text-muted" datetime={post.publishDate.toISOString()}>{post.publishDate.toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})}</time>
+          <div class="mt-auto pt-2 flex items-center justify-between gap-2"><time class="block text-xs text-muted" datetime={post.publishDate.toISOString()}>{post.publishDate.toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})}</time><span class="kore-card-arrow" aria-hidden="true">↗</span></div>
         </a>
       </article>
     ))}

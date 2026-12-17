@@ -4,21 +4,25 @@ import { authorKoreanName, authorName, authorRole, authorProjects } from '~/util
 
 const services = [
   {
+    id: 'technical-seo',
     title: 'Technical SEO',
     description: '웹사이트의 검색엔진 접근성과 색인 상태를 진단하고, 개발 및 운영 과정에서 개선할 항목을 구체화합니다.',
     items: ['크롤링 및 색인 진단, robots.txt와 XML 사이트맵 검토', 'Canonical, 리디렉션, 내부 링크 및 URL 구조 개선', 'JavaScript 렌더링, 메타 태그, 구조화 데이터 진단'],
   },
   {
+    id: 'content-seo',
     title: 'Content SEO / Naver SEO',
     description: '검색 의도와 경쟁 환경을 분석하고, 콘텐츠 기획부터 검색 노출 개선까지 실행 방향을 설계합니다.',
     items: ['키워드 리서치 및 검색 결과 분석', '콘텐츠 구조, 제목, 본문 및 내부 링크 최적화', 'Google 및 Naver 검색 전략 수립과 운영 가이드'],
   },
   {
+    id: 'geo',
     title: 'GEO / AI Search',
     description: '생성형 AI 검색에서 브랜드와 콘텐츠가 어떻게 언급되고 인용되는지 분석하고 개선 방향을 제안합니다.',
     items: ['주요 AI 검색 서비스의 브랜드 언급 및 인용 현황 진단', '핵심 질의 설계와 AI 답변 내 경쟁사 비교', '콘텐츠 개선 및 지속적인 가시성 측정 체계 설계'],
   },
   {
+    id: 'search-analytics',
     title: 'Search Analytics',
     description: '검색 성과를 측정하고, 데이터에 근거해 개선 과제의 우선순위를 정할 수 있도록 지원합니다.',
     items: ['Google Search Console 및 GA4 데이터 분석', '검색 유입, 노출, 클릭 및 전환 지표 설계', '성과 리포트 및 개선 로드맵 수립'],
@@ -27,10 +31,10 @@ const services = [
 ---
 
 <Layout metadata={{ title: '문의하기 | SEO & GEO 컨설팅', description: '최 고려(Choi Korea)의 SEO 및 GEO 프로젝트 경험과 의뢰 가능한 업무를 소개합니다. 단순 문의에는 비용이 발생하지 않습니다.' }}>
-  <section class="kore-contact mx-auto max-w-3xl px-5 sm:px-8 pt-8 sm:pt-12 pb-12">
+  <section class="kore-contact mx-auto max-w-5xl px-5 sm:px-8 pt-8 sm:pt-12 pb-12">
     <p class="text-xs font-semibold tracking-[0.2em] text-teal-700 dark:text-teal-300">CONTACT KORE. (코어)</p>
     <h1 class="mt-5 text-4xl sm:text-5xl font-bold tracking-tight">문의하기</h1>
-    <div class="mt-8 border-l-2 border-teal-600 pl-5">
+    <div class="kore-contact-band mt-6">
       <h2 class="text-xl sm:text-2xl font-bold tracking-tight break-keep">단순 문의에는 비용이 발생하지 않습니다.</h2>
       <p class="mt-3 leading-relaxed text-muted break-keep">현재 겪고 있는 검색 관련 문제나 필요한 업무에 대해 편하게 문의해 주세요.</p>
       <p class="mt-2 leading-relaxed text-muted break-keep">실제 프로젝트 진행 여부와 비용은 업무 범위를 확인한 후 협의합니다.</p>
@@ -39,7 +43,7 @@ const services = [
     <section aria-labelledby="email-heading" class="mt-6 border-t border-gray-200 pt-5 dark:border-slate-800">
       <h2 id="email-heading" class="text-2xl font-bold tracking-tight">이메일</h2>
       <p class="mt-3 leading-relaxed text-muted break-keep">프로젝트 의뢰, 협업 및 기타 문의는 아래 이메일로 연락해 주세요.</p>
-      <p class="mt-3 text-xl font-semibold tracking-tight text-teal-700 dark:text-teal-300 break-all"><a href="mailto:phileschoco@naver.com" class="hover:underline">phileschoco@naver.com</a></p>
+      <p class="mt-3 text-xl font-semibold tracking-tight text-teal-700 dark:text-teal-300 break-all"><a href="mailto:phileschoco@naver.com" class="kore-text-link">phileschoco@naver.com</a></p>
     </section>
 
     <section aria-labelledby="experience-heading" class="mt-8 border-t border-gray-200 pt-6 dark:border-slate-800">
@@ -62,9 +66,9 @@ const services = [
 
     <section aria-labelledby="services-heading" class="mt-12 border-t border-gray-200 pt-10 dark:border-slate-800">
       <h2 id="services-heading" class="text-2xl font-bold tracking-tight">이런 일을 의뢰하실 수 있습니다.</h2>
-      <div class="mt-2 divide-y divide-gray-200 dark:divide-slate-800">
-        {services.map(({ title, description, items }) => (
-          <div class="py-7">
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {services.map(({ id, title, description, items }) => (
+          <div id={id} class="kore-project-card scroll-mt-36">
             <h3 class="text-lg font-semibold">{title}</h3>
             <p class="mt-3 leading-relaxed text-muted break-keep">{description}</p>
             <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
