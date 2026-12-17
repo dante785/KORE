@@ -39,7 +39,7 @@ const schema = {
 <Layout metadata={{ title: METADATA.title?.default, ignoreTitleTemplate: true }}>
   <StructuredData slot="head" schema={schema} />
   <div class="kore-home">
-  <section class="mx-auto max-w-7xl px-5 sm:px-8 pt-10 sm:pt-14 pb-10 sm:pb-14">
+  <section class="kore-home-content mx-auto max-w-7xl pt-10 sm:pt-14 pb-10 sm:pb-14">
     <div class="kore-intro grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12 lg:items-center">
       <div class="min-w-0">
         <p class="text-xs font-semibold tracking-wider text-muted">SEO / GEO / AI SEARCH</p>
@@ -68,18 +68,18 @@ const schema = {
     </div>
   </section>
   {featured.length > 0 && <section aria-labelledby="featured-heading" class="kore-featured-section">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-10 sm:py-12">
+    <div class="kore-home-content mx-auto max-w-7xl py-10 sm:py-12">
       <div class="kore-section-head"><h2 id="featured-heading">Featured Post</h2></div>
       <ArticleCards posts={featured} priority />
     </div>
   </section>}
   <section aria-labelledby="latest-heading" class="bg-page">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-10 sm:py-14">
+    <div class="kore-home-content mx-auto max-w-7xl py-10 sm:py-14">
       <div class="kore-section-head"><h2 id="latest-heading">Latest Articles</h2><a href="/search" class="kore-text-link text-sm">전체 게시글 보기 <span aria-hidden="true">↗</span></a></div>
       <ArticleCards posts={posts} empty="새로운 글을 준비하고 있습니다." priority={!featured.length} />
     </div>
   </section>
-  <section aria-labelledby="expertise-heading" class="mx-auto max-w-7xl px-5 sm:px-8 pt-3 sm:pt-5 pb-12 sm:pb-16">
+  <section aria-labelledby="expertise-heading" class="kore-home-outer mx-auto max-w-7xl pt-3 sm:pt-5 pb-12 sm:pb-16">
     <div class="kore-home-services">
       <div class="kore-section-head">
         <h2 id="expertise-heading" class="!text-xl">전문 분야</h2>
@@ -104,9 +104,13 @@ const schema = {
   </div>
 </Layout>
 <style>
+  .kore-home { --kore-home-gutter: 1.25rem; --kore-service-inset: clamp(1.25rem, 3vw, 2rem); }
+  @media (min-width: 640px) { .kore-home { --kore-home-gutter: 2rem; } }
+  .kore-home-content { padding-inline: calc(var(--kore-home-gutter) + var(--kore-service-inset)); }
+  .kore-home-outer { padding-inline: var(--kore-home-gutter); }
   .kore-home :global(.kore-intro) { border-bottom: 0; padding-bottom: 0; }
   .kore-home :global(.kore-featured-section) { border-block: 0; }
   .kore-home :global(.kore-section-head) { border-bottom: 0; padding-bottom: 0; margin-bottom: 1.5rem; }
   .kore-home :global(.kore-compact-card) { border-bottom: 0; padding-bottom: 0; }
-  .kore-home-services { background: #fafbfc; border-radius: .375rem; padding: clamp(1.25rem, 3vw, 2rem); }
+  .kore-home-services { background: #fafbfc; border-radius: .375rem; padding: var(--kore-service-inset); }
 </style>
