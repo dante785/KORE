@@ -106,7 +106,7 @@ export const getPermalink = (slug = '', type = 'page'): string => {
 };
 
 /** */
-export const getHomePermalink = (): string => getPermalink('/');
+export const getHomePermalink = (): string => getPermalink('/home');
 
 /** */
 export const getBlogPermalink = (): string => getPermalink(BLOG_BASE);

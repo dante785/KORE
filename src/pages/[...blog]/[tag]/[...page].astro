@@ -22,7 +22,7 @@ const { page, tag } = Astro.props as Props;
 const currentPage = page.currentPage ?? 1;
 
 const breadcrumbs = [
-  { text: '홈', href: getPermalink('/') },
+  { text: '홈', href: getPermalink('/home') },
   { text: '태그', href: '/tag' },
   ...(currentPage > 1
     ? [{ text: `Tag: ${tag.title}`, href: getPermalink(tag.slug, 'tag') }, { text: `Page ${currentPage}` }]
