@@ -42,7 +42,9 @@ updateDate: '2026-12-17T05:10:49.346Z'
 
 두 장의 앨범을 발매했으며, 지금까지 무대에 오른 횟수를 헤아려 보니 100회 남짓 되는 것 같다.
 
-![마이크와 믹싱 콘솔이 놓인 녹음 공간](https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&crop=entropy&w=1200&h=675&q=80)
+<figure class="kore-landscape-photo">
+  <img src="https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&amp;fit=crop&amp;crop=entropy&amp;w=1200&amp;h=675&amp;q=80" alt="마이크와 믹싱 콘솔이 놓인 녹음 공간" width="1200" height="675" loading="lazy" decoding="async" />
+</figure>
 
 결론적으로 나는 음악을 잘하지 못했다.
 
@@ -72,7 +74,9 @@ updateDate: '2026-12-17T05:10:49.346Z'
 
 동일한 수치라도 어떤 전제를 두고 해석하느냐에 따라 그 의미가 달라지기 때문이다.
 
-![여러 데이터와 차트가 표시된 노트북](https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&crop=entropy&w=1200&h=675&q=80)
+<figure class="kore-landscape-photo">
+  <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&amp;fit=crop&amp;crop=entropy&amp;w=1200&amp;h=675&amp;q=80" alt="여러 데이터와 차트가 표시된 노트북" width="1200" height="675" loading="lazy" decoding="async" />
+</figure>
 
 데이터 자체가 정확하더라도 이를 전달하는 과정에 모호함이 있다면 잘못된 의사결정으로 이어질 수 있다.
 
