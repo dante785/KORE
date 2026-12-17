@@ -82,10 +82,10 @@ jobs:
           npm run fix:prettier
           # Astro formatter can require another pass after normalizing nested markup.
           for pass in 1 2 3 4; do
-            if npx --no-install prettier --check src/pages/home.astro; then break; fi
-            npx --no-install prettier --write src/pages/home.astro
+            if npx --no-install prettier --check src/pages/index.astro; then break; fi
+            npx --no-install prettier --write src/pages/index.astro
           done
-          npx --no-install prettier --check src/pages/home.astro
+          npx --no-install prettier --check src/pages/index.astro
 
       - name: Preserve all published and draft content
         run: git diff --exit-code -- src/data/post/

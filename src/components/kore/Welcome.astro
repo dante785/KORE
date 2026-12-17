@@ -38,6 +38,9 @@
     background: #fff;
     color: #101010;
   }
+  .kore-welcome[hidden] {
+    display: none;
+  }
   .kore-welcome-inner {
     width: 100%;
     min-width: 0;
@@ -190,3 +193,69 @@
     }
   }
 </style>
+
+<script>
+  const storageKey = 'kore-intro-entered';
+
+  function initIntro() {
+    const intro = document.querySelector<HTMLElement>('#intro');
+    const enter = intro?.querySelector<HTMLAnchorElement>('a[data-kore-event="landing_enter"]');
+    const content = document.querySelector<HTMLElement>('#home-content');
+    if (!intro || !enter || !content) return;
+    if (intro.dataset.introReady === 'true') return;
+    intro.dataset.introReady = 'true';
+
+    const remember = (entered: boolean) => {
+      try {
+        sessionStorage.setItem(storageKey, entered ? '1' : '0');
+      } catch {
+        // The transition still works when browser storage is disabled.
+      }
+    };
+    const clearIntroHash = () => {
+      if (location.hash === '#home-content' || location.hash === '#intro') {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+    };
+    const showHome = (focus: boolean) => {
+      intro.hidden = true;
+      remember(true);
+      clearIntroHash();
+      if (focus) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        content.focus({ preventScroll: true });
+      }
+    };
+    const showIntro = () => {
+      intro.hidden = false;
+      remember(false);
+      clearIntroHash();
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    };
+    if (location.hash === '#intro') {
+      showIntro();
+    } else if (location.hash === '#home-content') {
+      showHome(true);
+    } else if (!location.hash) {
+      try {
+        if (sessionStorage.getItem(storageKey) === '1') showHome(false);
+      } catch {
+        // Keep the ordinary scrollable intro.
+      }
+    }
+    enter.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showHome(true);
+    });
+    document.querySelector<HTMLAnchorElement>('a[data-kore-show-intro]')?.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showIntro();
+      enter.focus({ preventScroll: true });
+    });
+  }
+
+  initIntro();
+  document.addEventListener('astro:page-load', initIntro);
+</script>

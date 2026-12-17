@@ -502,6 +502,14 @@ def browser(url, indexable, identifier, axe_path):
                     axe = page.evaluate("""async () => { const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)})); }""")
                     for v in axe:
                         issues.append(mode + ": axe " + v["id"] + " " + str(v["nodes"])[:500])
+                    if url.rstrip("/") == ORIGIN:
+                        enter = page.locator(\'#intro a[data-kore-event="landing_enter"]\')
+                        if enter.is_visible():
+                            enter.click()
+                            if page.locator("#intro").is_visible() or urllib.parse.urlsplit(page.url).fragment:
+                                issues.append(mode + ": intro transition or clean URL failed")
+                            if not page.locator("#home-content").is_visible():
+                                issues.append(mode + ": home content unavailable after entry")
                     for err in failed:
                         issues.append(mode + ": JS error " + err)
                     reports.append({"mode": mode, "metrics": metrics, "axe": axe, "js_errors": failed})
