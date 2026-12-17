@@ -10,8 +10,8 @@ tags:
   - 가치관
   - 일과 삶
 author: Choi Korea
-image: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Prisms.jpg/1280px-Prisms.jpg
-imageAlt: '두 개의 프리즘을 통과하며 여러 색으로 분산되는 빛'
+image: 'https://images.unsplash.com/photo-1708311000280-861d2c89305a?auto=format&fit=crop&w=1200&q=80'
+imageAlt: '프리즘을 통과한 빛이 만들어 내는 다채로운 스펙트럼'
 metadata:
   description: '음악을 하던 시절과 SEO 실무에서 경험한 서로 다른 가치 판단의 기준. 해석의 다양성과 명확함을 통해 바라본 세계관의 변화.'
 ---
@@ -40,9 +40,9 @@ metadata:
 
 두 장의 앨범을 발매했으며, 지금까지 무대에 오른 횟수를 헤아려 보니 100회 남짓 되는 것 같다.
 
-![마이크와 믹싱 콘솔이 놓인 음악 녹음실](https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Small_Bedroom_Recording_Studio_%2846873514981%29.jpg/1280px-Small_Bedroom_Recording_Studio_%2846873514981%29.jpg)
+![마이크와 믹싱 콘솔이 놓인 녹음 공간](https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&w=1000&q=80)
 
-*음악 작업을 위한 녹음 공간. [Dejan Krsmanovic, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Small_Bedroom_Recording_Studio_(46873514981).jpg) / [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)*
+*음악 작업을 위한 녹음 공간.*
 
 결론적으로 나는 음악을 잘하지 못했다.
 
@@ -72,9 +72,9 @@ metadata:
 
 동일한 수치라도 어떤 전제를 두고 해석하느냐에 따라 그 의미가 달라지기 때문이다.
 
-![여러 데이터와 차트가 표시된 노트북](https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Laptop_with_many_charts_on_screen_on_cluttered_desk.jpg/960px-Laptop_with_many_charts_on_screen_on_cluttered_desk.jpg)
+![여러 데이터와 차트가 표시된 노트북](https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=1000&q=80)
 
-*데이터 분석과 시각화. [rawpixel, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laptop_with_many_charts_on_screen_on_cluttered_desk.jpg) / [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)*
+*데이터 분석과 시각화.*
 
 데이터 자체가 정확하더라도 이를 전달하는 과정에 모호함이 있다면 잘못된 의사결정으로 이어질 수 있다.
 
@@ -148,6 +148,3 @@ metadata:
 
 **자신이 오랫동안 추구해 온 가치와 정반대에 있는 것에서도 기꺼이 가치를 발견할 수 있게 되는 일인지도 모르겠다.**
 
----
-
-*대표 이미지: [Prisms, Sobolishko, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Prisms.jpg) / [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 목록 썸네일 표시 시 화면 비율에 맞게 잘릴 수 있음.*
