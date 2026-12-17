@@ -17,7 +17,7 @@ imageAlt: Google Search Console의 생성형 AI 검색 클릭수, 노출수, CTR
 metadata:
   description: Google의 생성형 AI 검색 클릭수, CTR, 검색어 그룹별 노출 점유율 및 Search Console API 업데이트와 GEO 성과 측정의 변화.
 featuredSlot: 2
-updateDate: '2026-12-17T05:08:13.518Z'
+updateDate: '2026-12-17T05:36:24.631Z'
 ---
 
 2026년 12월, Google이 생성형 AI 검색 성과 측정 기능을 대폭 확대했습니다.
