@@ -30,7 +30,7 @@ tags:
 
 ## 자동 생성
 
-게시물 URL: `/articles/<filename>`. 제목, 메타 설명, canonical, Open Graph, BlogPosting, BreadcrumbList, 저자 정보, 카테고리, RSS와 사이트맵은 빌드에서 생성됩니다.
+게시물 URL: `/articles/<filename>`. 제목, 메타 설명, canonical, Open Graph, BlogPosting, BreadcrumbList, 저자 정보, 카테고리, RSS와 사이트맵은 빌드에서 생성됩니다. 사이트맵의 게시물 lastmod는 실제 `updateDate` 또는 `publishDate`를 사용합니다. 메인 및 카테고리의 lastmod는 해당 콘텐츠의 가장 최근 갱신일과 구조 변경일을 기준으로 계산합니다. 루트, About, 문의 페이지의 실제 콘텐츠를 수정할 때만 `astro.config.ts`의 해당 기준일을 갱신합니다.
 
 초안은 공개 경로와 RSS에서 제외됩니다. 저장소가 공개 상태이므로 초안 파일도 GitHub에서 볼 수 있습니다. 비공개 내용은 저장소에 넣지 않습니다.
 
@@ -42,7 +42,7 @@ tags:
 - `site.googleSiteVerificationId`: Search Console HTML 메타 태그의 content
 - `site.bingSiteVerificationId`: Bing Webmaster Tools HTML 메타 태그의 content
 
-GA4는 Astro ClientRouter의 History API 이동을 향상된 측정으로 수집하도록 구성합니다. GA4에서 페이지 조회의 브라우저 방문 기록 변경을 활성화하고 DebugView에서 최초 및 내부 페이지 이동을 검증합니다. 수집 시작 전 관련 개인정보 안내와 동의 요건을 확인합니다.
+GA4는 Astro ClientRouter의 History API 이동을 향상된 측정으로 수집하도록 구성합니다. 랜딩의 입장 버튼은 `landing_enter`, 문의 페이지의 이메일 링크는 `contact_click` 이벤트를 전송합니다. 이메일 클릭은 실제 문의 접수와 구분합니다. 유효한 측정 ID가 등록되기 전에는 GA4 스크립트를 로드하지 않습니다. 관리자 사이트 설정에서 GA4 측정 ID와 Bing 인증값을 입력할 수 있습니다. GA4에서 페이지 조회의 브라우저 방문 기록 변경을 활성화하고 DebugView에서 최초 및 내부 페이지 이동을 검증합니다. 수집 시작 전 관련 개인정보 안내와 동의 요건을 확인합니다.
 
 Search Console은 현재 URL 접두어 속성으로 등록합니다. Bing은 소유권 인증 또는 Search Console 가져오기를 이용합니다. 정식 오픈 후 `/sitemap-index.xml`을 제출합니다.
 

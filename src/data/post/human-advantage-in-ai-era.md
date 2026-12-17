@@ -12,7 +12,7 @@ author: Choi Korea
 updateDate: '2026-12-17T05:38:39.050Z'
 featuredSlot: 3
 image: /uploads/db1f9fd7-645c-4c6a-b633-7cf99a35544a.png
-imageAlt: ''
+imageAlt: 로봇의 그림자 앞에 놓인 나무 체스 킹
 ---
 
 좋은 회사의 기준은 사람마다 다르겠지만,
@@ -27,7 +27,7 @@ imageAlt: ''
 
 그곳에서 보낸 시간은 단언컨대 내 인생을 바꾸어 놓았다.
 
-![아티언스(Artience) 기업 로고](/uploads/06be0430-775f-4cc5-b9b9-46c474814306.png)
+<p><img src="/uploads/06be0430-775f-4cc5-b9b9-46c474814306.png" alt="아티언스(Artience) 기업 로고" width="1778" height="1118" decoding="async" /></p>
 
 <p style="text-align: right;"><em><em><span style="font-size: 9px;"><span style="font-size: 13px;">아티언스(Artience), SEO 및 GEO 컨설팅을 제공하는 글로벌 디지털 마케팅 전문 에이전시.&nbsp;</span></span></em></em></p>
 
@@ -63,7 +63,7 @@ imageAlt: ''
 
 그리고 그 해석을 너무나도 쉽게 상대의 의도라고 확신해 버린다.
 
-![코끼리의 서로 다른 부분을 만지며 각자의 경험으로 전체를 판단하는 사람들](https://upload.wikimedia.org/wikipedia/commons/3/3f/Blind_men_and_elephant.png)
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Blind_men_and_elephant.png" alt="코끼리의 서로 다른 부분을 만지며 각자의 경험으로 전체를 판단하는 사람들" width="876" height="808" loading="lazy" decoding="async" /></p>
 
 <p style="text-align: right;"><em><span style="font-size: 13px;">코끼리의 일부를 전체라고 여기는 사람들. [Holton-Curry Readers (1914)&nbsp;</span></em></p>
 
@@ -105,7 +105,7 @@ imageAlt: ''
 
 정보를 수집하고, 정해진 양식에 맞추어 정리하고, 이미 존재하는 지식을 재구성하는 일.
 
-![기계식 타자기의 활자가 움직이며 문자를 인쇄하는 동작](https://upload.wikimedia.org/wikipedia/commons/1/15/Erika_Typenbewegung_Animation.gif)
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Erika_Typenbewegung_Animation.gif" alt="기계식 타자기의 활자가 움직이며 문자를 인쇄하는 동작" width="400" height="374" loading="lazy" decoding="async" /></p>
 
 <p style="text-align: right;"><em><span style="font-size: 13px;">기계식 타자기의 활자 운동.&nbsp;</span></em></p>
 
@@ -157,7 +157,7 @@ AI가 인간의 일자리를 위협한다는 이야기는 이제 새삼스러울
 
 좋은 전략은 바로 이러한 질문들 사이에서 탄생한다.
 
-![아폴로 13호 달 착륙 계획 취소 후 승무원의 귀환을 논의하는 NASA 관제실 관계자들](https://upload.wikimedia.org/wikipedia/commons/d/d7/View_of_Mission_Control_Center_during_the_Apollo_13_emergency_return_%28s70-35368%29.jpg)
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/View_of_Mission_Control_Center_during_the_Apollo_13_emergency_return_%28s70-35368%29.jpg" alt="아폴로 13호 달 착륙 계획 취소 후 승무원의 귀환을 논의하는 NASA 관제실 관계자들" width="5728" height="3687" loading="lazy" decoding="async" /></p>
 
 <p style="text-align: right;"><em><span style="font-size: 13px;">1970년 4월 16일, 승무원의 안전한 귀환을 위해 대응하던 아폴로 13호 관제실.&nbsp;</span></em></p>
 

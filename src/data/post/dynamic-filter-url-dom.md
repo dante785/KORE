@@ -12,7 +12,7 @@ tags:
 author: Choi Korea
 updateDate: '2026-12-16T07:05:48.685Z'
 image: /uploads/04429762-5f7a-4344-9bef-0726fa29f70d.png
-imageAlt: ''
+imageAlt: 상품 필터 적용 전후의 URL, HTML, DOM 및 상품 목록을 비교한 도식
 ---
 
 동적 필터가 적용된 페이지의 Technical SEO를 진단할 때에는 URL 수집과 콘텐츠 검증을 분리할 필요가 있습니다.

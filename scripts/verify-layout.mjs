@@ -28,6 +28,17 @@ const pages = [
 for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const css = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((match) => match[1]).join('\n');
+  const images = html.match(/<img\b[^>]*>/gi) || [];
+  for (const image of images) {
+    if (!/\s+alt(?:\s|=|\/?>)/i.test(image)) throw new Error('Image missing alt attribute: ' + file);
+  }
+  if (file.includes('human-advantage-in-ai-era')) {
+    for (const image of images) {
+      if (!/\swidth=/.test(image) || !/\sheight=/.test(image)) {
+        throw new Error('Article image missing intrinsic dimensions: ' + file);
+      }
+    }
+  }
   if (file === required[0]) {
     const cssBytes = Buffer.byteLength(css, 'utf8');
     if (cssBytes > 20000) throw new Error('Landing CSS exceeds 20 KB: ' + cssBytes);
@@ -52,4 +63,18 @@ for (const file of pages) {
     }
   }
 }
-console.log('Verified inline layout CSS for ' + pages.length + ' HTML pages.');
+const sitemapFile = join(root, 'sitemap-0.xml');
+if (!existsSync(sitemapFile)) throw new Error('Missing sitemap XML');
+const sitemap = readFileSync(sitemapFile, 'utf8');
+for (const entry of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const loc = entry[1].match(/<loc>(.*?)<\/loc>/)?.[1];
+  if (!loc) throw new Error('Missing sitemap URL');
+  const pathname = new URL(loc).pathname;
+  if (
+    (pathname.startsWith('/articles/') || ['/', '/home', '/about', '/contact', '/blog', '/tips', '/news', '/journal'].includes(pathname)) &&
+    !/<lastmod>\d{4}-\d{2}-\d{2}/.test(entry[1])
+  ) {
+    throw new Error('Missing verified lastmod: ' + loc);
+  }
+}
+console.log('Verified inline layout CSS, image attributes and sitemap dates for ' + pages.length + ' HTML pages.');

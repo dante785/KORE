@@ -25,6 +25,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const sectionPaths = new Set(['/blog', '/tips', '/news', '/journal']);
 const populatedSections = new Set<string>();
 const excludedPosts = new Set<string>();
+// These public pages were materially revised on this date. Change only when their content changes.
+const lastmodByPath = new Map<string, string>(
+  ['/', '/home', '/about', '/contact', ...sectionPaths].map((pathname) => [pathname, '2026-12-17'])
+);
+const recordLastmod = (pathname: string, value: string) => {
+  const previous = lastmodByPath.get(pathname);
+  if (!previous || value > previous) lastmodByPath.set(pathname, value);
+};
 const postDir = path.join(__dirname, 'src/data/post');
 const siteConfig = loadYaml(readFileSync(path.join(__dirname, 'src/config.yaml'), 'utf8')) as {
   site: { site: string };
@@ -36,7 +44,14 @@ for (const entry of readdirSync(postDir, { withFileTypes: true })) {
   );
   if (!match) continue;
   const post = loadYaml(match[1]) as
-    { draft?: boolean; category?: string; metadata?: { robots?: { index?: boolean }; canonical?: string } } | undefined;
+    {
+        draft?: boolean;
+        category?: string;
+        publishDate?: string | Date;
+        updateDate?: string | Date;
+        metadata?: { robots?: { index?: boolean }; canonical?: string };
+      }
+    | undefined;
   if (!post || post.draft) continue;
   const postPath = '/articles/' + slugify(entry.name.replace(/\.mdx?$/, ''));
   const canonical = new URL(postPath, siteConfig.site.site).toString();
@@ -45,7 +60,16 @@ for (const entry of readdirSync(postDir, { withFileTypes: true })) {
     (post.metadata?.canonical && post.metadata.canonical.replace(/\/$/, '') !== canonical)
   )
     excludedPosts.add(postPath);
-  populatedSections.add('/' + sectionForCategory(post.category));
+  const sectionPath = '/' + sectionForCategory(post.category);
+  populatedSections.add(sectionPath);
+  const rawDate = post.updateDate || post.publishDate;
+  const date = rawDate instanceof Date ? rawDate : new Date(rawDate || '');
+  if (Number.isFinite(date.getTime())) {
+    const lastmod = date.toISOString();
+    recordLastmod(postPath, lastmod);
+    recordLastmod('/home', lastmod);
+    recordLastmod(sectionPath, lastmod);
+  }
 }
 
 const hasExternalScripts = false;
@@ -57,11 +81,11 @@ export default defineConfig({
   // Deliver each page with its own complete CSS, independent of asset routing and cached bundles.
   build: { inlineStylesheets: 'always' },
 
-  // Prefetch links as they enter the viewport for snappier navigations
-  // (works together with <ClientRouter />, which enables prefetch by default).
+  // Never eagerly fetch the full content hub while the visitor is viewing the intro.
+  // Interior links can explicitly opt into hover prefetch.
   prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'viewport',
+    prefetchAll: false,
+    defaultStrategy: 'hover',
   },
 
   // Native Fonts API: self-hosts + subsets + preloads Inter and generates
@@ -100,7 +124,8 @@ export default defineConfig({
       serialize: (item) => {
         const url = new URL(item.url);
         if (url.pathname !== '/') url.pathname = url.pathname.replace(/\/+$/, '');
-        return { ...item, url: url.toString() };
+        const lastmod = lastmodByPath.get(url.pathname);
+        return { ...item, url: url.toString(), ...(lastmod ? { lastmod } : {}) };
       },
     }),
     mdx(),
