@@ -7,7 +7,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import SinglePost from '~/components/blog/SinglePost.astro';
 import AuthorBio from '~/components/kore/AuthorBio.astro';
 import Comments from '~/components/kore/Comments.astro';
-import { authorDisplayName, authorId, authorEntity, isSiteAuthor } from '~/utils/author';
+import { authorUrl, authorId, authorEntity, isSiteAuthor } from '~/utils/author';
 
 import { getCanonical, getPermalink } from '~/utils/permalinks';
 import { sections, sectionForCategory } from '~/utils/koreTopics';
@@ -49,7 +49,7 @@ const metadata = merge(
       article: {
         publishedTime: post.publishDate.toISOString(),
         modifiedTime: (post.updateDate ?? post.publishDate).toISOString(),
-        ...(post.author ? { authors: [isSiteAuthor(post.author) ? authorDisplayName : post.author] } : {}),
+        ...(post.author ? { authors: isSiteAuthor(post.author) ? [authorUrl] : [] } : {}),
         ...(post.category ? { section: post.category.title } : {}),
         ...(post.tags?.length ? { tags: post.tags.map((tag) => tag.title) } : {}),
       },
@@ -74,13 +74,15 @@ const sectionKey = sectionForCategory(post.category?.title);
 const section = sections[sectionKey].section;
 const sectionUrl = '/' + sectionKey;
 
-const imageUrl = typeof image === 'string' ? image : image?.src;
+const imageUrl = coverName ? coverVariant(coverName, 1200) : typeof image === 'string' ? image : image?.src;
+const pageUrl = metadata.canonical || url;
+const pageId = pageUrl + '#webpage';
 
 // Article structured data. The breadcrumb trail below carries its own BreadcrumbList.
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  '@id': (metadata.canonical || url) + '#article',
+  '@id': pageUrl + '#article',
   headline: post.title,
   description: post.excerpt,
   datePublished: post.publishDate.toISOString(),
@@ -98,8 +100,24 @@ const articleSchema = {
   ...(imageUrl ? { image: imageUrl.startsWith('http') ? imageUrl : new URL(imageUrl, Astro.site).toString() } : {}),
   ...(post.category ? { articleSection: post.category.title } : {}),
   ...(post.tags?.length ? { keywords: post.tags.map((tag) => tag.title).join(', ') } : {}),
-  url: metadata.canonical || url,
-  mainEntityOfPage: metadata.canonical || url,
+  url: pageUrl,
+  mainEntityOfPage: { '@id': pageId },
+};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': pageId,
+      url: pageUrl,
+      name: post.title,
+      inLanguage: 'ko-KR',
+      isPartOf: { '@id': SITE.site + '/#website' },
+      mainEntity: { '@id': pageUrl + '#article' },
+    },
+    articleSchema,
+  ],
 };
 
 const breadcrumbs = [
@@ -110,7 +128,7 @@ const breadcrumbs = [
 ---
 
 <Layout metadata={metadata}>
-  <StructuredData slot="head" schema={articleSchema} />
+  <StructuredData slot="head" schema={schema} />
   <span hidden data-kore-revision={(post.updateDate ?? post.publishDate).toISOString()} aria-hidden="true"></span>
   <Breadcrumbs bar hideCurrent items={breadcrumbs} />
   <SinglePost post={{ ...post, image: image }} url={url}>

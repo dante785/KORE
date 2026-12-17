@@ -2,7 +2,7 @@
 import Layout from '~/layouts/LandingLayout.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'astrowind:config';
-import { authorId } from '~/utils/author';
+import { authorEntity, authorId } from '~/utils/author';
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -23,6 +23,7 @@ const schema = {
       isPartOf: { '@id': SITE.site + '/#website' },
       inLanguage: 'ko-KR',
     },
+    authorEntity,
   ],
 };
 ---

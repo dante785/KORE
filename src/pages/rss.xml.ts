@@ -23,13 +23,21 @@ export const GET = async () => {
     description: METADATA?.description || '',
     site: import.meta.env.SITE,
 
-    items: posts.map((post) => ({
-      link: getPermalink(post.permalink, 'post'),
-      title: post.title,
-      description: post.excerpt,
-      pubDate: post.publishDate,
-      categories: [...(post.category ? [post.category.title] : []), ...(post.tags ?? []).map((tag) => tag.title)],
-    })),
+    items: posts
+      .filter((post) => post.metadata?.robots?.index !== false)
+      .filter(
+        (post) =>
+          !post.metadata?.canonical ||
+          new URL(post.metadata.canonical, SITE.site).toString().replace(/\/$/, '') ===
+            new URL(getPermalink(post.permalink, 'post'), SITE.site).toString().replace(/\/$/, '')
+      )
+      .map((post) => ({
+        link: getPermalink(post.permalink, 'post'),
+        title: post.title,
+        description: post.excerpt,
+        pubDate: post.publishDate,
+        categories: [...(post.category ? [post.category.title] : []), ...(post.tags ?? []).map((tag) => tag.title)],
+      })),
 
     trailingSlash: SITE.trailingSlash,
     xmlns: { atom: 'http://www.w3.org/2005/Atom' },
