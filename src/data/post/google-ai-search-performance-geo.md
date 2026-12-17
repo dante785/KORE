@@ -1,8 +1,8 @@
 ---
-title: 'Google이 공개한 AI 검색 데이터, GEO 성과 측정의 전환점'
+title: Google이 공개한 AI 검색 데이터, GEO 성과 측정의 전환점
 publishDate: 2026-12-17T04:28:00.000Z
 draft: false
-excerpt: 'Google Search Console의 생성형 AI 실적 보고서와 노출 점유율, API 개방이 GEO 성과 측정에 가져올 변화를 살펴봅니다.'
+excerpt: Google Search Console의 생성형 AI 실적 보고서와 노출 점유율, API 개방이 GEO 성과 측정에 가져올 변화
 category: Industry News
 tags:
   - Google
@@ -13,9 +13,11 @@ tags:
   - AI Search
 author: Choi Korea
 image: https://developers.google.com/static/search/blog/images/san-genai-web-fullnav.png
-imageAlt: 'Google Search Console의 생성형 AI 검색 클릭수, 노출수, CTR 보고서'
+imageAlt: Google Search Console의 생성형 AI 검색 클릭수, 노출수, CTR 보고서
 metadata:
-  description: 'Google의 생성형 AI 검색 클릭수, CTR, 검색어 그룹별 노출 점유율 및 Search Console API 업데이트와 GEO 성과 측정의 변화.'
+  description: Google의 생성형 AI 검색 클릭수, CTR, 검색어 그룹별 노출 점유율 및 Search Console API 업데이트와 GEO 성과 측정의 변화.
+featuredSlot: 2
+updateDate: '2026-12-17T05:08:13.518Z'
 ---
 
 2026년 12월, Google이 생성형 AI 검색 성과 측정 기능을 대폭 확대했습니다.
