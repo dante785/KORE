@@ -7,7 +7,7 @@ const posts = await fetchPosts();
 const entries = await getCollection('post', ({ data }) => !data.draft);
 const bodies = new Map(entries.map(entry => [entry.id, (entry.body || '').replace(/<[^>]*>/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\]\([^)]*\)/g, ']')]));
 ---
-<Layout metadata={{ title: '글 검색', description: 'KORE의 게시글을 검색합니다.', robots: { index: false, follow: true } }}>
+<Layout metadata={{ title: '글 검색', description: 'KORE. (코어)의 게시글을 검색합니다.', robots: { index: false, follow: true } }}>
   <section class="mx-auto max-w-3xl px-5 sm:px-8 pt-14 sm:pt-20 pb-20" aria-labelledby="search-heading">
     <h1 id="search-heading" class="text-4xl font-bold tracking-tight">글 검색</h1>
     <form id="kore-search-form" action="/search" method="get" role="search" class="mt-8 flex items-center gap-3 rounded-md border border-gray-300 dark:border-slate-700 px-4 py-2 focus-within:border-teal-600">

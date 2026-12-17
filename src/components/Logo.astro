@@ -1,4 +1,5 @@
 ---
 import { SITE } from 'astrowind:config';
+const name = SITE.name || 'KORE. (코어)';
 ---
-<span class="text-3xl font-bold tracking-[-0.07em]">{SITE?.name}<span class="text-teal-600">.</span></span>
+<span class="inline-flex items-baseline gap-1.5 whitespace-nowrap leading-none">{name === 'KORE. (코어)' ? <><span class="text-3xl font-bold tracking-[-0.07em]">KORE<span class="text-teal-600">.</span></span><span class="text-sm font-medium tracking-tight text-muted">(코어)</span></> : <span class="text-3xl font-bold tracking-tight">{name}</span>}</span>

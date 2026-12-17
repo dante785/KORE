@@ -11,7 +11,7 @@ const cards = (featuredSlots ?? posts).filter((post): post is Post => Boolean(po
     {cards.map((post) => (
       <article class="group border-b border-gray-200 dark:border-slate-700 pb-6">
         <a href={getPermalink(post.permalink, 'post')} class="block">
-          {post.image ? <CoverImage src={post.image} alt={post.imageAlt || ''} class="aspect-video w-full object-cover rounded-sm mb-5" sizes={featuredSlots ? '(max-width: 767px) calc(100vw - 40px), 360px' : undefined} /> : <div aria-hidden="true" class="aspect-video bg-slate-100 dark:bg-slate-800 rounded-sm mb-5 flex items-center justify-center"><span class="text-4xl font-bold tracking-tight text-slate-400 dark:text-slate-500">KORE.</span></div>}
+          {post.image ? <CoverImage src={post.image} alt={post.imageAlt || ''} class="aspect-video w-full object-cover rounded-sm mb-5" sizes={featuredSlots ? '(max-width: 767px) calc(100vw - 40px), 360px' : undefined} /> : <div aria-hidden="true" class="aspect-video bg-slate-100 dark:bg-slate-800 rounded-sm mb-5 flex items-center justify-center"><span class="text-4xl font-bold tracking-tight text-slate-400 dark:text-slate-500">KORE.<span class="ml-2 text-base font-medium">(코어)</span></span></div>}
           <p class="text-xs uppercase tracking-widest font-semibold text-teal-700 dark:text-teal-300">{post.category?.title || 'Insights'}</p>
           <h2 class="mt-3 text-xl font-bold leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-300">{post.title}</h2>
           {post.excerpt && <p class="mt-3 text-sm text-muted leading-relaxed line-clamp-3">{post.excerpt}</p>}

@@ -9,8 +9,8 @@ export const headerData = {
   actions: [],
 };
 export const footerData = {
-  links: [{ title: 'KORE', links: headerData.links }],
+  links: [{ title: 'KORE. (코어)', links: headerData.links }],
   secondaryLinks: [],
   socialLinks: [{ ariaLabel: 'RSS', icon: 'tabler:rss', href: '/rss.xml' }],
-  footNote: '© KORE',
+  footNote: '© KORE. (코어)',
 };

@@ -1,5 +1,5 @@
 site:
-  name: KORE
+  name: 'KORE. (코어)'
   homeEyebrow: 'SEARCH, WORK AND LIFE.'
   homeHeadlineFirst: '검색을 연구하고,'
   homeHeadlineSecond: '경험을 기록합니다.'
@@ -13,14 +13,14 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: 'KORE | SEO, GEO & Journal'
-    template: '%s | KORE'
+    default: 'KORE. (코어) | SEO, GEO & Journal'
+    template: '%s | KORE. (코어)'
   description: 'Technical SEO, GEO, AI Search의 실무 사례와 검색 데이터 분석, 독립적인 연구를 기록합니다.'
   robots:
     index: true
     follow: true
   openGraph:
-    siteName: KORE
+    siteName: 'KORE. (코어)'
     locale: ko_KR
     images:
       - url: '/og.png'
