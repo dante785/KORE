@@ -104,7 +104,7 @@ const breadcrumbs = [
   <SinglePost post={{ ...post, image: image }} url={url}>
     {post.Content && <post.Content />}
   </SinglePost>
-  {isKoreAuthor && <div class="mx-auto max-w-3xl px-6"><AuthorBio /></div>}
+  {isKoreAuthor && <div class="mx-auto max-w-3xl px-6"><AuthorBio compact /></div>}
   <div class="mx-auto max-w-3xl px-6 pb-12"><a href={sectionUrl} class="underline underline-offset-4">{section} 목록으로 돌아가기</a></div>
   <RelatedPosts post={post} />
 </Layout>

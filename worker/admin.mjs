@@ -94,7 +94,7 @@ async function handle(req,env){
    for(let i=0;i<files.length;i+=10){
      posts.push(...await Promise.all(files.slice(i,i+10).map(async f=>{
        const slug=f.name.slice(0,-3);
-       try{const result=await readFile(env,slug);if(result.status!==200)return {slug,title:slug,error:true};const m=result.parsed.meta;return {slug,title:m.title||slug,draft:m.draft===true,category:m.category||"",tags:Array.isArray(m.tags)?m.tags.join(" "):"",excerpt:m.excerpt||"",featuredSlot:[1,2,3].includes(m.featuredSlot)?m.featuredSlot:null,date:m.publishDate?new Date(m.publishDate).toISOString().slice(0,10):""};}
+       try{const result=await readFile(env,slug);if(result.status!==200)return {slug,title:slug,error:true};const m=result.parsed.meta;return {slug,title:m.title||slug,draft:m.draft===true,category:m.category||"",tags:Array.isArray(m.tags)?m.tags.join(" "):"",excerpt:m.excerpt||"",featuredSlot:[1,2,3,4,5].includes(m.featuredSlot)?m.featuredSlot:null,date:m.publishDate?new Date(m.publishDate).toISOString().slice(0,10):""};}
        catch{return {slug,title:slug,error:true};}
      })));
    }

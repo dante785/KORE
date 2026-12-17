@@ -2,22 +2,31 @@
 import type { Post } from '~/types';
 import { getPermalink } from '~/utils/permalinks';
 import CoverImage from '~/components/kore/CoverImage.astro';
-interface Props { posts: Post[]; empty?: string; featuredSlots?: (Post | undefined)[]; }
-const { posts, empty = '아직 발행된 글이 없습니다.', featuredSlots } = Astro.props;
+interface Props { posts: Post[]; empty?: string; featuredSlots?: (Post | undefined)[]; priority?: boolean; }
+const { posts, empty = '아직 발행된 글이 없습니다.', featuredSlots, priority = false } = Astro.props;
 const cards = (featuredSlots ?? posts).filter((post): post is Post => Boolean(post));
+const sizes = '(max-width: 639px) calc((100vw - 52px) / 2), (max-width: 1023px) calc((100vw - 96px) / 3), (max-width: 1279px) calc((100vw - 128px) / 5), 230px';
 ---
 {cards.length ? (
-  <div class:list={["grid gap-x-7 gap-y-10", featuredSlots ? "md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3"]}>
-    {cards.map((post) => (
-      <article class="group border-b border-gray-200 dark:border-slate-700 pb-6">
-        <a href={getPermalink(post.permalink, 'post')} class="block">
-          {post.image ? <CoverImage src={post.image} alt={post.imageAlt || ''} class="aspect-video w-full object-cover rounded-sm mb-5" sizes={featuredSlots ? '(max-width: 767px) calc(100vw - 40px), 360px' : undefined} /> : <div aria-hidden="true" class="aspect-video bg-slate-100 dark:bg-slate-800 rounded-sm mb-5 flex items-center justify-center"><span class="text-4xl font-bold tracking-tight text-slate-400 dark:text-slate-500">KORE.<span class="ml-2 text-base font-medium">(코어)</span></span></div>}
-          <p class="text-xs uppercase tracking-widest font-semibold text-teal-700 dark:text-teal-300">{post.category?.title || 'Insights'}</p>
-          <h2 class="mt-3 text-xl font-bold leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-300">{post.title}</h2>
-          {post.excerpt && <p class="mt-3 text-sm text-muted leading-relaxed line-clamp-3">{post.excerpt}</p>}
-          <time class="mt-4 block text-xs text-muted" datetime={post.publishDate.toISOString()}>{post.publishDate.toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})}</time>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-3 gap-y-6 sm:gap-x-4">
+    {cards.map((post, i) => (
+      <article class="kore-compact-card group min-w-0 border-b border-gray-200 dark:border-slate-800 pb-3">
+        <a href={getPermalink(post.permalink, 'post')} class="flex h-full min-w-0 flex-col rounded-sm focus-visible:outline-2 focus-visible:outline-teal-600 focus-visible:outline-offset-4">
+          <div class="relative aspect-video w-full overflow-hidden rounded-sm bg-slate-100 dark:bg-slate-800">
+            {post.image ? <CoverImage src={post.image} alt={post.imageAlt || ''} class="!absolute inset-0 !h-full !w-full object-cover" sizes={sizes} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority && i === 0 ? 'high' : 'auto'} /> : <div aria-hidden="true" class="absolute inset-0 flex items-center justify-center"><span class="text-xl font-bold tracking-tight text-slate-400 dark:text-slate-500">KORE.<span class="ml-1 text-xs font-medium">(코어)</span></span></div>}
+          </div>
+          <p class="card-category mt-3 text-[10px] sm:text-[11px] uppercase tracking-wide font-semibold text-teal-700 dark:text-teal-300">{post.category?.title || 'Insights'}</p>
+          <h3 class="card-title text-[15px] sm:text-base font-bold leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-300" title={post.title}>{post.title}</h3>
+          <p class="card-excerpt text-xs sm:text-[13px] text-muted leading-relaxed">{post.excerpt || ''}</p>
+          <time class="mt-auto pt-2 block text-xs text-muted" datetime={post.publishDate.toISOString()}>{post.publishDate.toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})}</time>
         </a>
       </article>
     ))}
   </div>
-) : <div class="border-y border-gray-200 dark:border-slate-800 py-12 text-sm text-muted">{empty}</div>}
+) : <div class="border-y border-gray-200 dark:border-slate-800 py-6 text-sm text-muted">{empty}</div>}
+<style>
+  .card-category { min-height: 1.5em; line-height: 1.5; }
+  .card-title, .card-excerpt { word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-title { margin-top: .35rem; line-height: 1.4; height: 4.2em; -webkit-line-clamp: 3; }
+  .kore-compact-card .card-excerpt { margin-top: .4rem !important; line-height: 1.5; height: 3em; -webkit-line-clamp: 2; }
+</style>

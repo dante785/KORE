@@ -53,7 +53,7 @@ const postCollection = defineCollection({
     publishDate: z.preprocess((value) => value === '' || value === null ? undefined : value, z.coerce.date().optional()),
     updateDate: z.preprocess((value) => value === '' || value === null ? undefined : value, z.coerce.date().optional()),
     draft: z.boolean().optional(),
-    featuredSlot: z.number().int().min(1).max(3).optional(),
+    featuredSlot: z.number().int().min(1).max(5).optional(),
 
     title: z.string(),
     excerpt: z.string().optional(),
