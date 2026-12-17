@@ -503,7 +503,7 @@ def browser(url, indexable, identifier, axe_path):
                     for v in axe:
                         issues.append(mode + ": axe " + v["id"] + " " + str(v["nodes"])[:500])
                     if url.rstrip("/") == ORIGIN:
-                        enter = page.locator(\'#intro a[data-kore-event="landing_enter"]\')
+                        enter = page.locator('#intro a[data-kore-event="landing_enter"]')
                         if enter.is_visible():
                             enter.click()
                             if page.locator("#intro").is_visible() or urllib.parse.urlsplit(page.url).fragment:
