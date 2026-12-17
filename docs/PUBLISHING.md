@@ -31,6 +31,8 @@ tags:
 
 ## 자동 생성
 
+공개 홈페이지는 `/`입니다. 기존 `/home` 주소는 301 리디렉션으로 유지하며, 신규 내부 링크와 사이트맵에는 `/`를 사용합니다. 인트로 버튼은 같은 페이지의 `#home-content`로 이동합니다.
+
 게시물 URL: `/articles/<filename>`. 제목, 메타 설명, canonical, Open Graph, BlogPosting, BreadcrumbList, 저자 정보, 카테고리, RSS와 사이트맵은 빌드에서 생성됩니다. 사이트맵의 게시물 lastmod는 실제 `updateDate` 또는 `publishDate`를 사용합니다. 메인의 lastmod는 콘텐츠의 가장 최근 갱신일과 실제 구조 변경일을 비교하며, 카테고리는 소속 게시물의 최근 갱신일을 사용합니다. 루트, About, 문의 페이지의 실제 콘텐츠를 수정할 때만 `astro.config.ts`의 해당 기준일을 갱신합니다.
 
 초안은 공개 경로와 RSS에서 제외됩니다. 저장소가 공개 상태이므로 초안 파일도 GitHub에서 볼 수 있습니다. 비공개 내용은 저장소에 넣지 않습니다.
