@@ -84,7 +84,7 @@ const articleSchema = {
   '@type': 'BlogPosting',
   '@id': pageUrl + '#article',
   headline: post.title,
-  description: post.excerpt,
+  description: metadata.description || post.excerpt,
   datePublished: post.publishDate.toISOString(),
   dateModified: (post.updateDate ?? post.publishDate).toISOString(),
   author: isKoreAuthor ? authorEntity : { '@type': 'Person', name: post.author },

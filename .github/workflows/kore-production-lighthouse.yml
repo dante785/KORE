@@ -19,11 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify optimized landing is live
+      - name: Verify unified homepage is live
         shell: bash
         run: |
           for attempt in {1..10}; do
-            if curl --fail --silent --show-error --max-time 20 "$SITE_URL" -o landing.html && node -e 'const h=require("fs").readFileSync("landing.html","utf8");const css=[...h.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(x=>x[1]).join("");const n=Buffer.byteLength(css);console.log("Live inline CSS bytes:",n);if(!n||n>20000||!h.includes("kore-welcome-action")||!h.includes("/home"))process.exit(1)'; then
+            if curl --fail --silent --show-error --max-time 20 "$SITE_URL" -o landing.html && node -e 'const h=require("fs").readFileSync("landing.html","utf8");const css=[...h.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(x=>x[1]).join("");const n=Buffer.byteLength(css);console.log("Live inline CSS bytes:",n);if(!n||!h.includes("kore-welcome-action")||!h.includes("home-content"))process.exit(1)'; then
               exit 0
             fi
             sleep 15

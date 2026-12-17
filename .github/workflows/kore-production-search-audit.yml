@@ -92,7 +92,7 @@ jobs:
           urls = [url for url, _ in entries]
           if not urls or len(urls) != len(set(urls)):
               errors.append('Empty or duplicate sitemap URLs')
-          for required in ['/', '/home', '/about', '/contact']:
+          for required in ['/', '/about', '/contact']:
               if normalized(origin + required) not in [normalized(url) for url in urls]:
                   errors.append('Missing expected public page: ' + required)
           def audit(entry):
@@ -125,7 +125,7 @@ jobs:
                       problems.append('Missing article schema')
                   if path == '/' and not {'WebSite', 'WebPage'}.issubset(schema_types):
                       problems.append('Missing landing schema')
-                  if path == '/' and not any(normalized(urllib.parse.urljoin(url, a)) == normalized(origin+'/home') for a in page.links):
+                  if path == '/' and not any(a == '#home-content' for a in page.links):
                       problems.append('Missing crawlable home link')
                   return {'url':url,'http':status,'lastmod':lastmod,'canonical':page.canonicals,'schema_types':schema_types,'h1':page.h1,'issues':problems}
               except Exception as e:
@@ -133,7 +133,7 @@ jobs:
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
               rows = list(pool.map(audit, entries))
           articles = [u for u in urls if '/articles/' in u]
-          targets = [origin+'/', origin+'/home', origin+'/about'] + articles[:1]
+          targets = [origin+'/', origin+'/about', origin+'/contact'] + articles[:1]
           def bot_audit(pair):
               agent, url = pair
               try:

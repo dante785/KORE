@@ -158,7 +158,7 @@ def load_sitemap():
         if status != 200:
             raise RuntimeError("Sitemap HTTP " + str(status))
         for entry in ET.fromstring(raw).findall("{*}url"):
-            url = entry.findtext("{*}loc")
+            url = normalize(entry.findtext("{*}loc") or "")
             if not url or not internal(url) or url in entries:
                 raise RuntimeError("Duplicate or invalid sitemap URL")
             entries[url] = entry.findtext("{*}lastmod")
@@ -317,17 +317,25 @@ def crawl(expected):
             directives = " ".join(page.meta.get("robots", []) + page.meta.get("googlebot", []) + page.meta.get("bingbot", []) + [headers.get("x-robots-tag", "")])
             noindex = bool(re.search(r"\b(noindex|none)\b", directives, re.I))
             issues = list(page.errors)
-            if status != 200 or final != url or redirects:
+            if status != 200 or normalize(final) != url or redirects:
                 issues.append("Unexpected HTTP/redirect: " + str(status))
             if expected and page.meta.get("kore-build-revision") != [expected]:
-                issues.append("Build revision mismatch")
+                for _ in range(5):
+                    _, _, _, fresh, _ = request(url + "?kore-audit=" + expected[:12])
+                    fresh_page = Page(fresh.decode("utf-8", errors="replace"))
+                    if fresh_page.meta.get("kore-build-revision") == [expected]:
+                        warnings.append(url + ": unversioned response revision differs from fresh response")
+                        break
+                    time.sleep(3)
+                else:
+                    issues.append("Build revision mismatch")
             if not page.lang.startswith("ko") or not textnorm(page.title) or not page.meta.get("description"):
                 issues.append("Missing language/title/description")
             if len(page.h1) != 1 or not textnorm(" ".join(page.main)):
                 issues.append("Missing or ambiguous H1/main content")
             if indexed == noindex:
                 issues.append("Sitemap/index policy mismatch")
-            if indexed and (page.canonicals != [url] or not sitemap[url]):
+            if indexed and ([normalize(c) for c in page.canonicals] != [url] or not sitemap[url]):
                 issues.append("Canonical/lastmod mismatch")
             if indexed and not robot.can_fetch("Googlebot", url):
                 issues.append("Googlebot blocked")
@@ -404,7 +412,7 @@ def crawl(expected):
         for variant in [url + "?utm_source=kore_audit"] + ([url + "/"] if url != ORIGIN + "/" else []):
             status, final, _, raw, redirects = request(variant)
             page = Page(raw.decode("utf-8", errors="replace"))
-            ok = status == 200 and page.canonicals == [url] and len(redirects) <= 1
+            ok = status == 200 and [normalize(c) for c in page.canonicals] == [url] and len(redirects) <= 1
             variants.append({"url": variant, "status": status, "redirects": redirects, "canonical": page.canonicals, "pass": ok})
             if not ok:
                 errors.append("Canonical variant failed: " + variant)
@@ -412,6 +420,13 @@ def crawl(expected):
     status, _, headers, raw, _ = request(missing)
     if status != 404:
         errors.append("Missing route is not a true HTTP 404")
+    for legacy in ("/home", "/home/"):
+        code, final, _, _, redirects = request(ORIGIN + legacy)
+        if code != 200 or normalize(final) != ORIGIN + "/" or not redirects or redirects[0]["status"] != 301:
+            errors.append("Legacy homepage redirect failed: " + legacy)
+    code, _, headers, _, _ = request(ORIGIN + "/favicon.svg", "Googlebot-Image")
+    if code != 200 or not headers.get("content-type", "").startswith("image/") or not robot.can_fetch("Googlebot-Image", ORIGIN + "/favicon.svg"):
+        errors.append("Public favicon access failed")
     # RSS feed must agree with indexable article URLs.
     code, _, _, raw, _ = request(ORIGIN + "/rss.xml")
     rss_links = set()
@@ -427,7 +442,7 @@ def crawl(expected):
         expected_page = pages[url]
         main = textnorm(" ".join(page.article or page.main))
         expected_text = textnorm(" ".join(expected_page.article or expected_page.main))
-        ok = status == 200 and final == url and robot.can_fetch(agent, url) and main == expected_text and bool(main)
+        ok = status == 200 and normalize(final) == url and robot.can_fetch(agent, url) and main == expected_text and bool(main)
         return {"agent": agent, "url": url, "status": status, "content_matches": main == expected_text, "content_sha256": hashlib.sha256(main.encode()).hexdigest(), "pass": ok}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         bots = list(pool.map(bot_check, [(agent, url) for agent in BOTS for url in sorted(sitemap)]))

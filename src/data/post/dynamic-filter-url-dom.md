@@ -3,6 +3,8 @@ title: '동적 필터 페이지의 Technical SEO 진단: URL과 DOM은 왜 따�
 publishDate: 2026-12-16T03:00:00.000Z
 draft: false
 excerpt: 동적 필터 페이지의 URL 수집 및 DOM 검증
+metadata:
+  description: '동적 필터 페이지의 SEO 진단에서는 초기 HTML, 렌더링 DOM, URL 발견 여부와 직접 접근 시 HTTP 응답을 각각 검증해야 합니다. 누락된 URL을 링크 오류와 구분하는 방법을 설명합니다.'
 category: Tips
 tags:
   - Technical SEO

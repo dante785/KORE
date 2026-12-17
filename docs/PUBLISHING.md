@@ -25,12 +25,13 @@ tags:
 - 수정 시 URL은 유지하고 `updateDate`를 추가합니다.
 - 저자 기본값은 사이트 저자입니다. 공개할 권한이 있는 사례와 자료만 사용합니다.
 - 이미지 사용 시 `image`와 필요한 `imageAlt`를 함께 입력합니다.
+- 게시글 카드 부제인 `excerpt`와 검색용 `metadata.description`을 구분합니다. 검색용 설명에는 본문의 핵심 질문 및 답변을 명시합니다.
 - 제목은 본문에서 H1으로 다시 작성하지 않습니다. 본문은 H2부터 시작합니다.
 - 실제 고객사 데이터, 미공개 운영 정보, 내부 자료는 공개 승인을 받거나 익명화합니다.
 
 ## 자동 생성
 
-게시물 URL: `/articles/<filename>`. 제목, 메타 설명, canonical, Open Graph, BlogPosting, BreadcrumbList, 저자 정보, 카테고리, RSS와 사이트맵은 빌드에서 생성됩니다. 사이트맵의 게시물 lastmod는 실제 `updateDate` 또는 `publishDate`를 사용합니다. 메인 및 카테고리의 lastmod는 해당 콘텐츠의 가장 최근 갱신일과 구조 변경일을 기준으로 계산합니다. 루트, About, 문의 페이지의 실제 콘텐츠를 수정할 때만 `astro.config.ts`의 해당 기준일을 갱신합니다.
+게시물 URL: `/articles/<filename>`. 제목, 메타 설명, canonical, Open Graph, BlogPosting, BreadcrumbList, 저자 정보, 카테고리, RSS와 사이트맵은 빌드에서 생성됩니다. 사이트맵의 게시물 lastmod는 실제 `updateDate` 또는 `publishDate`를 사용합니다. 메인의 lastmod는 콘텐츠의 가장 최근 갱신일과 실제 구조 변경일을 비교하며, 카테고리는 소속 게시물의 최근 갱신일을 사용합니다. 루트, About, 문의 페이지의 실제 콘텐츠를 수정할 때만 `astro.config.ts`의 해당 기준일을 갱신합니다.
 
 초안은 공개 경로와 RSS에서 제외됩니다. 저장소가 공개 상태이므로 초안 파일도 GitHub에서 볼 수 있습니다. 비공개 내용은 저장소에 넣지 않습니다.
 
