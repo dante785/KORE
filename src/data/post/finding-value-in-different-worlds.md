@@ -10,7 +10,7 @@ tags:
   - 가치관
   - 일과 삶
 author: Choi Korea
-image: 'https://images.unsplash.com/photo-1708311000280-861d2c89305a?auto=format&fit=crop&w=1200&q=80'
+image: 'https://images.unsplash.com/photo-1708311000280-861d2c89305a?auto=format&fit=crop&crop=entropy&w=1200&h=675&q=80'
 imageAlt: '프리즘을 통과한 빛이 만들어 내는 다채로운 스펙트럼'
 metadata:
   description: '음악을 하던 시절과 SEO 실무에서 경험한 서로 다른 가치 판단의 기준. 해석의 다양성과 명확함을 통해 바라본 세계관의 변화.'
@@ -40,9 +40,7 @@ metadata:
 
 두 장의 앨범을 발매했으며, 지금까지 무대에 오른 횟수를 헤아려 보니 100회 남짓 되는 것 같다.
 
-![마이크와 믹싱 콘솔이 놓인 녹음 공간](https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&w=1000&q=80)
-
-*음악 작업을 위한 녹음 공간.*
+![마이크와 믹싱 콘솔이 놓인 녹음 공간](https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&crop=entropy&w=1200&h=675&q=80)
 
 결론적으로 나는 음악을 잘하지 못했다.
 
@@ -72,9 +70,7 @@ metadata:
 
 동일한 수치라도 어떤 전제를 두고 해석하느냐에 따라 그 의미가 달라지기 때문이다.
 
-![여러 데이터와 차트가 표시된 노트북](https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=1000&q=80)
-
-*데이터 분석과 시각화.*
+![여러 데이터와 차트가 표시된 노트북](https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&crop=entropy&w=1200&h=675&q=80)
 
 데이터 자체가 정확하더라도 이를 전달하는 과정에 모호함이 있다면 잘못된 의사결정으로 이어질 수 있다.
 
