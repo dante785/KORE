@@ -1,0 +1,169 @@
+name: KORE production SEO and GEO audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kore-production-search-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Audit live sitemap, indexability and crawler access
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, json, os, re, urllib.request, urllib.error
+          import urllib.parse, urllib.robotparser, xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          origin = 'https://kore.phileschoco.workers.dev'
+          normal = 'KORE-Search-Audit/1.0'
+          agents = ['Googlebot', 'bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-SearchBot']
+          def get(url, ua=normal):
+              req = urllib.request.Request(url, headers={'User-Agent': ua, 'Accept': '*/*'})
+              with urllib.request.urlopen(req, timeout=25) as response:
+                  return response.status, response.geturl(), dict(response.headers.items()), response.read().decode('utf-8', errors='replace')
+          def locs(root):
+              return [x.text.strip() for x in root.findall('.//{*}loc') if x.text]
+          def normalized(url):
+              p = urllib.parse.urlsplit(url)
+              return (p.scheme, p.netloc, p.path.rstrip('/') or '/', p.query)
+          def same_origin(url):
+              return normalized(url)[:2] == normalized(origin)[:2]
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.metas, self.canonicals, self.schemas, self.links = {}, [], [], []
+                  self.h1 = 0
+                  self.ld = None
+                  self.title, self.in_title = '', False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'meta':
+                      self.metas.setdefault(a.get('name', '').lower(), []).append(a.get('content', ''))
+                  if tag == 'link' and 'canonical' in a.get('rel', '').lower().split():
+                      self.canonicals.append(a.get('href', ''))
+                  if tag == 'a':
+                      self.links.append(a.get('href', ''))
+                  if tag == 'h1':
+                      self.h1 += 1
+                  if tag == 'title':
+                      self.in_title = True
+                  if tag == 'script' and a.get('type', '').lower() == 'application/ld+json':
+                      self.ld = ''
+              def handle_data(self, data):
+                  if self.ld is not None:
+                      self.ld += data
+                  if self.in_title:
+                      self.title += data
+              def handle_endtag(self, tag):
+                  if tag == 'script' and self.ld is not None:
+                      self.schemas.append(json.loads(self.ld))
+                      self.ld = None
+                  if tag == 'title':
+                      self.in_title = False
+          def types(value):
+              if isinstance(value, dict):
+                  t = value.get('@type', [])
+                  yield from ([t] if isinstance(t, str) else t)
+                  for v in value.values():
+                      yield from types(v)
+              elif isinstance(value, list):
+                  for v in value:
+                      yield from types(v)
+          errors, rows, bot_rows = [], [], []
+          _, _, _, robots_text = get(origin + '/robots.txt')
+          robot = urllib.robotparser.RobotFileParser()
+          robot.parse(robots_text.splitlines())
+          _, _, _, xml = get(origin + '/sitemap-index.xml')
+          root = ET.fromstring(xml)
+          entries = []
+          for sitemap in locs(root):
+              if not same_origin(sitemap):
+                  raise RuntimeError('Unexpected sitemap origin: ' + sitemap)
+              _, _, _, text = get(sitemap)
+              for entry in ET.fromstring(text).findall('{*}url'):
+                  entries.append((entry.findtext('{*}loc'), entry.findtext('{*}lastmod')))
+          urls = [url for url, _ in entries]
+          if not urls or len(urls) != len(set(urls)):
+              errors.append('Empty or duplicate sitemap URLs')
+          for required in ['/', '/home', '/about', '/contact']:
+              if normalized(origin + required) not in [normalized(url) for url in urls]:
+                  errors.append('Missing expected public page: ' + required)
+          def audit(entry):
+              url, lastmod = entry
+              problems = []
+              try:
+                  if not same_origin(url):
+                      raise RuntimeError('Unexpected URL origin')
+                  status, final, headers, body = get(url)
+                  page = Page()
+                  page.feed(body)
+                  path = urllib.parse.urlsplit(url).path
+                  schema_types = sorted(set(types(page.schemas)))
+                  if status != 200 or normalized(final) != normalized(url):
+                      problems.append('HTTP or redirect mismatch')
+                  if len(page.canonicals) != 1 or normalized(page.canonicals[0]) != normalized(url):
+                      problems.append('Canonical mismatch')
+                  directives = page.metas.get('robots', []) + page.metas.get('googlebot', []) + page.metas.get('bingbot', []) + [v for k,v in headers.items() if k.lower() == 'x-robots-tag']
+                  if any(re.search(r'\b(noindex|none)\b', v, re.I) for v in directives):
+                      problems.append('Indexing blocked')
+                  if not page.title.strip() or not any(x.strip() for x in page.metas.get('description', [])):
+                      problems.append('Missing title or description')
+                  if page.h1 != 1:
+                      problems.append('Unexpected H1 count: ' + str(page.h1))
+                  if not lastmod or not re.match(r'^\d{4}-\d{2}-\d{2}', lastmod):
+                      problems.append('Missing lastmod')
+                  if not robot.can_fetch('Googlebot', url):
+                      problems.append('robots.txt blocks Googlebot')
+                  if path.startswith('/articles/') and not {'BlogPosting', 'Article', 'NewsArticle'}.intersection(schema_types):
+                      problems.append('Missing article schema')
+                  if path == '/' and not {'WebSite', 'WebPage'}.issubset(schema_types):
+                      problems.append('Missing landing schema')
+                  if path == '/' and not any(normalized(urllib.parse.urljoin(url, a)) == normalized(origin+'/home') for a in page.links):
+                      problems.append('Missing crawlable home link')
+                  return {'url':url,'http':status,'lastmod':lastmod,'canonical':page.canonicals,'schema_types':schema_types,'h1':page.h1,'issues':problems}
+              except Exception as e:
+                  return {'url':url,'issues':[str(e)]}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              rows = list(pool.map(audit, entries))
+          articles = [u for u in urls if '/articles/' in u]
+          targets = [origin+'/', origin+'/home', origin+'/about'] + articles[:1]
+          def bot_audit(pair):
+              agent, url = pair
+              try:
+                  status, final, _, body = get(url, agent)
+                  allowed = robot.can_fetch(agent, url)
+                  parser = Page()
+                  parser.feed(body)
+                  ok = allowed and status == 200 and normalized(final) == normalized(url) and parser.h1 == 1
+                  return {'agent':agent,'url':url,'http':status,'robots_allowed':allowed,'pass':ok}
+              except Exception as e:
+                  return {'agent':agent,'url':url,'pass':False,'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              bot_rows = list(pool.map(bot_audit, [(a,u) for a in agents for u in targets]))
+          errors += [r['url'] + ': ' + '; '.join(r['issues']) for r in rows if r['issues']]
+          errors += [r['agent'] + ' ' + r['url'] + ': access check failed' for r in bot_rows if not r['pass']]
+          report = {'pages':rows,'crawler_requests':bot_rows,'errors':errors,'note':'User-agent simulation only; not proof of actual crawler visits, indexing, or AI citations.'}
+          with open('search-audit.json','w') as f:
+              json.dump(report,f,ensure_ascii=False,indent=2)
+          lines = ['## KORE live search audit', '', 'Sitemap page checks: %d/%d' % (sum(not r['issues'] for r in rows),len(rows)), 'Crawler user-agent checks: %d/%d' % (sum(r['pass'] for r in bot_rows),len(bot_rows)), '', 'User-agent simulation only; not proof of actual crawler visits, indexing, or AI citations.']
+          lines += ['- ' + e for e in errors]
+          print('\n'.join(lines))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('\n'.join(lines)+'\n')
+          if errors:
+              raise SystemExit(1)
+          PY
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kore-search-audit
+          path: search-audit.json
+          if-no-files-found: warn
