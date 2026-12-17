@@ -35,7 +35,7 @@ for (const entry of readdirSync(postDir, { withFileTypes: true })) {
   const post = loadYaml(match[1]) as { draft?: boolean; category?: string; metadata?: { robots?: { index?: boolean }; canonical?: string } } | undefined;
   if (!post || post.draft) continue;
   const postPath = '/articles/' + slugify(entry.name.replace(/\.mdx?$/, ''));
-  const canonical = new URL(postPath, siteConfig.site).toString();
+  const canonical = new URL(postPath, siteConfig.site.site).toString();
   if (post.metadata?.robots?.index === false || (post.metadata?.canonical && post.metadata.canonical.replace(/\/$/, '') !== canonical)) excludedPosts.add(postPath);
   populatedSections.add('/' + sectionForCategory(post.category));
 }

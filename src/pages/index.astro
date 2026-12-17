@@ -39,13 +39,24 @@ const schema = {
 <Layout metadata={{ title: METADATA.title?.default, ignoreTitleTemplate: true }}>
   <StructuredData slot="head" schema={schema} />
   <div class="kore-home">
-  <section class="kore-home-content mx-auto max-w-7xl pt-10 sm:pt-14 pb-10 sm:pb-14">
+  <section aria-labelledby="welcome-heading" class="kore-welcome">
+    <div class="kore-welcome-inner">
+      <h2 id="welcome-heading" class="kore-welcome-title kore-welcome-reveal" style="--reveal-delay: 0ms">여기까지 흘러들어온 당신에게.</h2>
+      <div class="kore-welcome-copy">
+        <p class="kore-welcome-reveal" style="--reveal-delay: 500ms">웹이라는 우주에는 별의 수만큼이나 많은 웹사이트가 있습니다.</p>
+        <p class="kore-welcome-reveal" style="--reveal-delay: 1000ms">그 수많은 별 가운데 우리는 같은 별에서 만났습니다.</p>
+        <p class="kore-welcome-greeting kore-welcome-reveal" style="--reveal-delay: 1500ms">반갑습니다.</p>
+      </div>
+      <a href="#home-content" class="kore-cta kore-welcome-action">KORE. 둘러보기 <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <section id="home-content" tabindex="-1" aria-labelledby="home-heading" class="kore-home-content mx-auto max-w-7xl pt-10 sm:pt-14 pb-10 sm:pb-14">
     <div class="kore-intro grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12 lg:items-center">
       <div class="min-w-0">
         <p class="text-xs font-semibold tracking-wider text-muted">SEO / GEO / AI SEARCH</p>
-        <h1 class="mt-3 text-[clamp(1.75rem,3.2vw,2.65rem)] leading-[1.3] tracking-tight font-bold break-keep">{[SITE.homeHeadlineFirst ?? '검색을 연구하고,', SITE.homeHeadlineSecond].filter(Boolean).join(' ')}</h1>
+        <h1 id="home-heading" class="mt-3 text-[clamp(1.75rem,3.2vw,2.65rem)] leading-[1.3] tracking-tight font-bold break-keep">{[SITE.homeHeadlineFirst ?? '검색을 연구하고,', SITE.homeHeadlineSecond].filter(Boolean).join(' ')}</h1>
         <p class="!mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-muted break-keep">{SITE.homeIntro ?? '검색 기술과 실무에 대한 탐구, 그리고 일과 삶에 관한 개인적인 기록.'}</p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <div class="kore-home-actions flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <a href="#latest-heading" class="kore-cta">게시글 둘러보기 <span aria-hidden="true">↓</span></a>
           <a href="/about" class="kore-text-link">저자 소개 <span aria-hidden="true">↗</span></a>
         </div>
@@ -101,14 +112,6 @@ const schema = {
       </div>
     </div>
   </section>
-  <section aria-labelledby="welcome-heading" class="kore-home-content mx-auto max-w-7xl pt-6 pb-16 sm:pt-10 sm:pb-24 text-center">
-    <h2 id="welcome-heading" class="text-[clamp(1.5rem,2.8vw,2.15rem)] font-bold tracking-tight leading-tight break-keep">여기까지 흘러들어온 당신에게.</h2>
-    <div class="mx-auto mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-muted break-keep">
-      <p class="!m-0">웹이라는 우주에는 별의 수만큼이나 많은 웹사이트가 있습니다.</p>
-      <p class="!mt-3 !mb-0">그 수많은 별 가운데 우리는 같은 별에서 만났습니다.</p>
-      <p class="!mt-5 !mb-0 font-medium text-default">반갑습니다.</p>
-    </div>
-  </section>
   </div>
 </Layout>
 <style>
@@ -121,4 +124,35 @@ const schema = {
   .kore-home :global(.kore-section-head) { border-bottom: 0; padding-bottom: 0; margin-bottom: 1.5rem; }
   .kore-home :global(.kore-compact-card) { border-bottom: 0; padding-bottom: 0; }
   .kore-home-services { background: #fafbfc; border-radius: .375rem; padding: var(--kore-service-inset); }
+  .kore-welcome {
+    min-height: calc(100vh - 8rem);
+    min-height: calc(100svh - 8rem);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 4rem 1.5rem 5rem;
+  }
+  .kore-welcome-inner { width: 100%; max-width: 58rem; }
+  .kore-welcome-title { font-size: clamp(1.8rem, 4.2vw, 3.25rem); font-weight: 700; line-height: 1.35; letter-spacing: -.055em; word-break: keep-all; }
+  .kore-welcome-copy { margin-top: clamp(1.75rem, 4vw, 3rem); font-size: clamp(.95rem, 1.6vw, 1.15rem); line-height: 1.85; color: var(--aw-color-text-muted); word-break: keep-all; }
+  .kore-welcome-copy p { margin: 0 !important; }
+  .kore-welcome-copy p + p { margin-top: .8rem !important; }
+  .kore-welcome-copy p.kore-welcome-greeting { margin-top: 1.6rem !important; color: var(--aw-color-text-default); font-weight: 600; }
+  .kore-welcome-action { margin-top: 2.75rem; }
+  .kore-home-actions { margin-top: 2.75rem !important; }
+  #home-content { scroll-margin-top: 10rem; }
+  #home-content:focus:not(:focus-visible) { outline: none; }
+  @media (min-width: 1024px) {
+    .kore-welcome { min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem); }
+    #home-content { scroll-margin-top: 5rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kore-welcome-reveal { animation: kore-welcome-fade .8s ease-out var(--reveal-delay, 0ms) both; }
+    :global(html:has(.kore-home)) { scroll-behavior: smooth; }
+  }
+  @keyframes kore-welcome-fade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
 </style>
