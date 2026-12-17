@@ -3,6 +3,7 @@ import { SITE } from 'astrowind:config';
 export const authorName = 'Choi Korea';
 export const authorKoreanName = '최 고려';
 export const authorRole = 'SEO & GEO Specialist';
+export const authorEmail = 'phileschoco@naver.com';
 export const authorDescription =
   '매드코퍼레이션에서 SEO와 GEO를 담당하고 있으며, 아티언스 SEO 컨설턴트와 KindaGrowth SEO Lead를 거쳤습니다. Google 및 Naver 검색엔진 최적화, 검색 전략 수립과 프로젝트 운영 경험을 보유하고 있습니다.';
 export const authorCareer = [

@@ -6,6 +6,7 @@ import type { ImageMetadata } from 'astro';
 import Layout from '~/layouts/PageLayout.astro';
 import SinglePost from '~/components/blog/SinglePost.astro';
 import AuthorBio from '~/components/kore/AuthorBio.astro';
+import Comments from '~/components/kore/Comments.astro';
 import { authorName, authorId, authorUrl, authorKoreanName, isSiteAuthor } from '~/utils/author';
 
 import { getCanonical, getPermalink } from '~/utils/permalinks';
@@ -106,5 +107,6 @@ const breadcrumbs = [
   </SinglePost>
   {isKoreAuthor && <div class="mx-auto max-w-3xl px-6"><AuthorBio compact /></div>}
   <div class="mx-auto max-w-3xl px-6 pb-12"><a href={sectionUrl} class="kore-text-link text-sm">← {section} 목록으로 돌아가기</a></div>
+  <Comments slug={post.slug} />
   <RelatedPosts post={post} />
 </Layout>

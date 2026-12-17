@@ -1,5 +1,7 @@
 import { parsePost, postFields, readFields, validateFields, serializePost, editorPage, composeHead } from './editor-ui.mjs';
 import { siteSettings } from './site-settings.mjs';
+import { publicComments, adminComments } from './comments.mjs';
+export { CommentStore } from './comments.mjs';
 const repo = "dante785/KORE";
 const enc = new TextEncoder();
 const cookieName = "__Host-kore-admin";
@@ -53,7 +55,7 @@ async function githubWriteError(res){
 const slugOk=s=>typeof s==="string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length<=100;
 const postPath=slug=>"src/data/post/"+slug+".md";
 const login=(error="",status=200)=>html("로그인",'<section class="login"><h1>관리자 로그인</h1><p class="muted">KORE. (코어) 게시글 관리</p>'+ (error?'<p class="error">'+escape(error)+'</p>':'')+'<form method="post" action="/admin/login"><label for="password">비밀번호</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"><div class="actions"><button type="submit">로그인</button></div></form></section>',status);
-const toolbar='<div class="actions"><a class="button" href="/admin/new">새 글 작성</a><a class="button secondary" href="/admin">게시글 관리</a><a class="button secondary" href="/admin/settings">사이트 설정</a><form method="post" action="/admin/logout"><button class="secondary">로그아웃</button></form></div>';
+const toolbar='<div class="actions"><a class="button" href="/admin/new">새 글 작성</a><a class="button secondary" href="/admin">게시글 관리</a><a class="button secondary" href="/admin/comments">댓글 관리</a><a class="button secondary" href="/admin/settings">사이트 설정</a><form method="post" action="/admin/logout"><button class="secondary">로그아웃</button></form></div>';
 const editor=(error="",d={},status=200)=>html(d.sha?"글 수정":"글쓰기",editorPage(d,error),status,composeHead);
 const readFile=async(env,slug)=>{
   const res=await gh(env,postPath(slug)+"?ref=main");
@@ -64,6 +66,7 @@ const readFile=async(env,slug)=>{
 };
 async function handle(req,env){
  const url=new URL(req.url),path=url.pathname.replace(/\/+$/,"")||"/";
+ if(path==="/api/comments")return publicComments(req,env,sameOrigin);
  if(path==="/api/admin/session")return json({admin:await authenticated(req,env)});
  if(!path.startsWith("/admin")||!(path==="/admin"||path.startsWith("/admin/")))return env.ASSETS.fetch(req);
  if(req.method==="POST"&&!sameOrigin(req))return html("접근 거부","<h1>잘못된 요청입니다.</h1>",403);
@@ -85,6 +88,7 @@ async function handle(req,env){
  }
  if(!await authenticated(req,env))return req.method==="GET"?login():html("로그인 필요","<h1>관리자 로그인이 필요합니다.</h1>",401);
  if(path==="/admin/logout"&&req.method==="POST")return redirect("/admin",{"Set-Cookie":cookie("",0)});
+ if(path==="/admin/comments"||path==="/admin/comments/delete")return adminComments(req,env,{html,escape,redirect,toolbar});
  if(path==="/admin/settings")return siteSettings(req,env,{gh,html,escape,base64,enc,githubWriteError});
  if(path==="/admin"&&req.method==="GET"){
    const res=await gh(env,"src/data/post?ref=main");
@@ -105,7 +109,7 @@ async function handle(req,env){
    const byStatus=filter==="draft"?posts.filter(p=>p.draft&&!p.error):filter==="published"?posts.filter(p=>!p.draft&&!p.error):posts;
    const visible=byStatus.filter(p=>{const hay=[p.title,p.slug,p.category,p.tags,p.excerpt].filter(Boolean).join(" ").normalize("NFKC").toLowerCase();return tokens.every(t=>hay.includes(t));});
    const tab=(value,label,count)=>'<a href="/admin'+(value||query?'?'+escape(new URLSearchParams({...value?{view:value}:{},...query?{q:query}:{}}).toString()):'')+'" '+((filter||"")===(value||"")?'aria-current="page" style="font-weight:700;color:#087f75;border-bottom:2px solid #087f75"':'style="color:#64748b"')+'>'+label+' '+count+'</a>';
-   return html("게시글 관리",'<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1 style="margin:0">게시글 관리</h1><a class="button" href="/admin/new" style="background:#087f75">글쓰기</a></div><div class="actions"><a class="button secondary" href="/admin/settings">사이트 설정</a><a class="button secondary" href="/">블로그 보기</a><form method="post" action="/admin/logout"><button class="secondary">로그아웃</button></form></div><nav aria-label="게시글 상태" style="display:flex;gap:22px;margin:24px 0 18px;border-bottom:1px solid #e5e7eb;padding-bottom:10px">'+tab("","전체",posts.length)+tab("published","발행",posts.filter(p=>!p.draft&&!p.error).length)+tab("draft","임시저장",posts.filter(p=>p.draft&&!p.error).length)+'</nav><form action="/admin" method="get" role="search" style="display:flex;align-items:center;gap:8px;margin:0 0 24px">'+(filter==="draft"||filter==="published"?'<input type="hidden" name="view" value="'+escape(filter)+'">':'')+'<input type="search" name="q" aria-label="게시글 검색" placeholder="제목, 카테고리, 태그 검색" maxlength="150" value="'+escape(query)+'" style="flex:1;min-width:0;margin:0"><button type="submit" class="secondary">검색</button>'+(query?'<a href="/admin'+(filter==="draft"||filter==="published"?'?view='+escape(filter):'')+'" class="muted">초기화</a>':'')+'</form><h2>내 글'+(query?' ('+visible.length+'개)':'')+'</h2>'+(!visible.length?'<p class="muted">'+(query?'검색 결과가 없습니다.':'해당 상태의 글이 없습니다.')+'</p>':'')+visible.map(p=>'<div class="entry"><div><a href="/admin/edit?slug='+encodeURIComponent(p.slug)+'" style="font-weight:600">'+escape(p.title)+'</a><p style="font-size:13px;margin:4px 0" class="muted">'+escape([p.error?"읽기 실패":p.draft?"초안":"발행",p.category,p.featuredSlot?"홈 고정 "+p.featuredSlot+"번":"",p.date].filter(Boolean).join(" / "))+'</p></div><div style="display:flex;align-items:center;gap:14px">'+(!p.draft&&!p.error?'<a href="/articles/'+escape(p.slug)+'">보기</a>':'')+'<a href="/admin/edit?slug='+encodeURIComponent(p.slug)+'">수정</a><a href="/admin/delete?slug='+encodeURIComponent(p.slug)+'" style="color:#b42318" aria-label="'+escape(p.title)+' 삭제">삭제</a></div></div>').join(""));
+   return html("게시글 관리",'<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1 style="margin:0">게시글 관리</h1><a class="button" href="/admin/new" style="background:#087f75">글쓰기</a></div><div class="actions"><a class="button secondary" href="/admin/comments">댓글 관리</a><a class="button secondary" href="/admin/settings">사이트 설정</a><a class="button secondary" href="/">블로그 보기</a><form method="post" action="/admin/logout"><button class="secondary">로그아웃</button></form></div><nav aria-label="게시글 상태" style="display:flex;gap:22px;margin:24px 0 18px;border-bottom:1px solid #e5e7eb;padding-bottom:10px">'+tab("","전체",posts.length)+tab("published","발행",posts.filter(p=>!p.draft&&!p.error).length)+tab("draft","임시저장",posts.filter(p=>p.draft&&!p.error).length)+'</nav><form action="/admin" method="get" role="search" style="display:flex;align-items:center;gap:8px;margin:0 0 24px">'+(filter==="draft"||filter==="published"?'<input type="hidden" name="view" value="'+escape(filter)+'">':'')+'<input type="search" name="q" aria-label="게시글 검색" placeholder="제목, 카테고리, 태그 검색" maxlength="150" value="'+escape(query)+'" style="flex:1;min-width:0;margin:0"><button type="submit" class="secondary">검색</button>'+(query?'<a href="/admin'+(filter==="draft"||filter==="published"?'?view='+escape(filter):'')+'" class="muted">초기화</a>':'')+'</form><h2>내 글'+(query?' ('+visible.length+'개)':'')+'</h2>'+(!visible.length?'<p class="muted">'+(query?'검색 결과가 없습니다.':'해당 상태의 글이 없습니다.')+'</p>':'')+visible.map(p=>'<div class="entry"><div><a href="/admin/edit?slug='+encodeURIComponent(p.slug)+'" style="font-weight:600">'+escape(p.title)+'</a><p style="font-size:13px;margin:4px 0" class="muted">'+escape([p.error?"읽기 실패":p.draft?"초안":"발행",p.category,p.featuredSlot?"홈 고정 "+p.featuredSlot+"번":"",p.date].filter(Boolean).join(" / "))+'</p></div><div style="display:flex;align-items:center;gap:14px">'+(!p.draft&&!p.error?'<a href="/articles/'+escape(p.slug)+'">보기</a>':'')+'<a href="/admin/edit?slug='+encodeURIComponent(p.slug)+'">수정</a><a href="/admin/delete?slug='+encodeURIComponent(p.slug)+'" style="color:#b42318" aria-label="'+escape(p.title)+' 삭제">삭제</a></div></div>').join(""));
  }
  if(path==="/admin/delete"&&req.method==="GET"){
    const slug=url.searchParams.get("slug")||"";

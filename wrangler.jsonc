@@ -11,7 +11,9 @@
     "run_worker_first": [
       "/admin",
       "/admin/*",
-      "/api/admin/*"
+      "/api/admin/*",
+      "/api/comments",
+      "/api/comments/*"
     ]
   },
   "ratelimits": [
@@ -22,6 +24,30 @@
         "limit": 5,
         "period": 60
       }
+    },
+    {
+      "name": "COMMENT_LIMIT",
+      "namespace_id": "2026121701",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COMMENTS",
+        "class_name": "CommentStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "comments-v1",
+      "new_sqlite_classes": [
+        "CommentStore"
+      ]
     }
   ]
 }
