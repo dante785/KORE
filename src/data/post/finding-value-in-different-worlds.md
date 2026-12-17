@@ -14,8 +14,8 @@ image: https://images.unsplash.com/photo-1708311000280-861d2c89305a?auto=format&
 imageAlt: 프리즘을 통과한 빛이 만들어 내는 다채로운 스펙트럼
 metadata:
   description: 음악을 하던 시절과 SEO 실무에서 경험한 서로 다른 가치 판단의 기준. 해석의 다양성과 명확함을 통해 바라본 세계관의 변화.
-featuredSlot: 2
-updateDate: '2026-12-17T05:07:57.404Z'
+featuredSlot: 1
+updateDate: '2026-12-17T05:10:49.346Z'
 ---
 
 어릴 적부터 그림을 그리는 일과 음악을 좋아했다.
