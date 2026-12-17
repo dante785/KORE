@@ -8,7 +8,7 @@ const { compact = false, showContact = false } = Astro.props;
   <p class="text-xs font-semibold tracking-[0.2em] text-teal-700 dark:text-teal-300">ABOUT THE AUTHOR</p>
   <h2 id="author-heading" class:list={["mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-bold tracking-tight", compact ? "text-lg" : "text-2xl"]}>
     <span class="whitespace-nowrap">{authorKoreanName}</span>
-    <span class="whitespace-nowrap text-sm font-medium text-muted">{authorName}</span>
+    <span class="whitespace-nowrap text-sm font-medium text-muted">({authorName})</span>
   </h2>
   <p class="!mt-2 !mb-0 text-sm leading-relaxed font-medium text-muted">{authorRole}</p>
   <p class="!mt-0.5 !mb-0 text-sm leading-relaxed text-muted"><a href={'mailto:' + authorEmail} class="hover:underline break-all">{authorEmail}</a></p>

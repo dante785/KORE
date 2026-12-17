@@ -1,13 +1,15 @@
-import { I18N } from 'astrowind:config';
-
-export const formatter: Intl.DateTimeFormat = new Intl.DateTimeFormat(I18N?.language, {
+export const formatter: Intl.DateTimeFormat = new Intl.DateTimeFormat('en-CA', {
   year: 'numeric',
-  month: 'short',
-  day: 'numeric',
-  timeZone: 'UTC',
+  month: '2-digit',
+  day: '2-digit',
+  timeZone: 'Asia/Seoul',
 });
 
-export const getFormattedDate = (date: Date): string => (date ? formatter.format(date) : '');
+export const getFormattedDate = (date: Date): string => {
+  if (!date || Number.isNaN(date.getTime())) return '';
+  const parts = formatter.formatToParts(date);
+  return ['year', 'month', 'day'].map(type => parts.find(part => part.type === type)?.value || '').join('.') + '.';
+};
 
 /**
  * Shortens text at a word boundary so it fits a limit (meta descriptions are

@@ -2,6 +2,7 @@ import { SITE } from 'astrowind:config';
 
 export const authorName = 'Choi Korea';
 export const authorKoreanName = '최 고려';
+export const authorDisplayName = authorKoreanName + ' (' + authorName + ')';
 export const authorRole = 'SEO & GEO Specialist';
 export const authorEmail = 'phileschoco@naver.com';
 export const authorDescription =
@@ -22,13 +23,13 @@ export const authorUrl = new URL('/about', SITE.site).toString();
 export const authorId = authorUrl + '#person';
 
 export const isSiteAuthor = (name?: string) =>
-  [authorName, authorKoreanName, 'Korea Choi', '최고려'].includes(name || '');
+  [authorName, authorKoreanName, authorDisplayName, 'Korea Choi', '최고려', '최고려(Choi Korea)', '최고려 (Choi Korea)'].includes(name || '');
 
 export const authorEntity = {
   '@type': 'Person',
   '@id': authorId,
-  name: authorName,
-  alternateName: authorKoreanName,
+  name: '최고려',
+  alternateName: [authorKoreanName, authorName, 'Korea Choi', authorDisplayName],
   familyName: 'Choi',
   givenName: 'Korea',
   jobTitle: authorRole,

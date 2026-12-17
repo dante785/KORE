@@ -7,7 +7,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import SinglePost from '~/components/blog/SinglePost.astro';
 import AuthorBio from '~/components/kore/AuthorBio.astro';
 import Comments from '~/components/kore/Comments.astro';
-import { authorName, authorId, authorUrl, authorKoreanName, isSiteAuthor } from '~/utils/author';
+import { authorDisplayName, authorId, authorEntity, isSiteAuthor } from '~/utils/author';
 
 import { getCanonical, getPermalink } from '~/utils/permalinks';
 import { sections, sectionForCategory } from '~/utils/koreTopics';
@@ -52,7 +52,7 @@ const metadata = merge(
       article: {
         publishedTime: post.publishDate.toISOString(),
         modifiedTime: (post.updateDate ?? post.publishDate).toISOString(),
-        ...(post.author ? { authors: [post.author] } : {}),
+        ...(post.author ? { authors: [isSiteAuthor(post.author) ? authorDisplayName : post.author] } : {}),
         ...(post.category ? { section: post.category.title } : {}),
         ...(post.tags?.length ? { tags: post.tags.map((tag) => tag.title) } : {}),
       },
@@ -80,9 +80,9 @@ const articleSchema = {
   datePublished: post.publishDate.toISOString(),
   dateModified: (post.updateDate ?? post.publishDate).toISOString(),
   author: isKoreAuthor
-    ? { '@type': 'Person', '@id': authorId, name: authorName, alternateName: authorKoreanName, url: authorUrl }
+    ? authorEntity
     : { '@type': 'Person', name: post.author },
-  publisher: { '@type': 'Person', '@id': authorId, name: authorName, url: authorUrl },
+  publisher: { '@type': 'Person', '@id': authorId, name: authorEntity.name, alternateName: authorEntity.alternateName, url: authorEntity.url },
   isPartOf: { '@id': SITE.site + '/#website' },
   inLanguage: 'ko-KR',
   ...(imageUrl ? { image: imageUrl.startsWith('http') ? imageUrl : new URL(imageUrl, Astro.site).toString() } : {}),

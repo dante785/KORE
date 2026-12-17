@@ -3,10 +3,13 @@ import Layout from '~/layouts/Layout.astro';
 import Logo from '~/components/Logo.astro';
 import { SITE } from 'astrowind:config';
 import HeaderSearch from '~/components/kore/HeaderSearch.astro';
+import { fetchPosts } from '~/utils/blog';
+import { sectionForCategory, type SectionKey } from '~/utils/koreTopics';
 import type { MetaData } from '~/types';
 export interface Props { metadata?: MetaData; }
 const { metadata } = Astro.props;
-const links = [{ text: 'Insights', href: '/blog' }, { text: 'Tips', href: '/tips' }, { text: 'Industry News', href: '/news' }, { text: 'Journal', href: '/journal' }];
+const populated = new Set((await fetchPosts()).map(post => sectionForCategory(post.category?.title)));
+const links = [{ text: 'Insights', href: '/blog' }, { text: 'Tips', href: '/tips' }, { text: 'Industry News', href: '/news' }, { text: 'Journal', href: '/journal' }].filter(link => populated.has(link.href.slice(1) as SectionKey));
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <Layout metadata={metadata}>

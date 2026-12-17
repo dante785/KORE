@@ -1,6 +1,7 @@
 ---
 import type { Post } from '~/types';
 import { getPermalink } from '~/utils/permalinks';
+import { getFormattedDate } from '~/utils/utils';
 import CoverImage from '~/components/kore/CoverImage.astro';
 interface Props { posts: Post[]; empty?: string; featuredSlots?: (Post | undefined)[]; priority?: boolean; }
 const { posts, empty = '아직 발행된 글이 없습니다.', featuredSlots, priority = false } = Astro.props;
@@ -18,7 +19,7 @@ const sizes = '(max-width: 639px) calc((100vw - 52px) / 2), (max-width: 1023px) 
           <p class="card-category mt-3 text-[10px] sm:text-[11px] uppercase tracking-wide font-semibold text-teal-700 dark:text-teal-300">{post.category?.title || 'Insights'}</p>
           <h3 class="card-title text-[15px] sm:text-base font-bold leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-300" title={post.title}>{post.title}</h3>
           <p class="card-excerpt text-xs sm:text-[13px] text-muted leading-relaxed">{post.excerpt || ''}</p>
-          <div class="mt-auto pt-2 flex items-center justify-between gap-2"><time class="block text-xs text-muted" datetime={post.publishDate.toISOString()}>{post.publishDate.toLocaleDateString('ko-KR', {timeZone:'Asia/Seoul'})}</time><span class="kore-card-arrow" aria-hidden="true">↗</span></div>
+          <div class="mt-auto pt-2 flex items-center justify-between gap-2"><time class="block text-xs text-muted" datetime={post.publishDate.toISOString()}>{getFormattedDate(post.publishDate)}</time><span class="kore-card-arrow" aria-hidden="true">↗</span></div>
         </a>
       </article>
     ))}

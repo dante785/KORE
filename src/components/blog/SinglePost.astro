@@ -8,7 +8,7 @@ import { sectionForCategory } from '~/utils/koreTopics';
 import { getFormattedDate } from '~/utils/utils';
 
 import type { Post } from '~/types';
-import { authorName, isSiteAuthor } from '~/utils/author';
+import { authorDisplayName, isSiteAuthor } from '~/utils/author';
 
 export interface Props {
   post: Post;
@@ -17,9 +17,7 @@ export interface Props {
 
 const { post, url } = Astro.props;
 const isJournal = sectionForCategory(post.category?.title) === 'journal';
-const journalDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(post.publishDate);
-const datePart = (type: string) => journalDate.find(part => part.type === type)?.value || '';
-const journalDateText = [datePart('year'), datePart('month'), datePart('day')].join('.') + '.';
+const journalDateText = getFormattedDate(post.publishDate);
 ---
 
 <section class="py-8 sm:py-12 mx-auto">
@@ -32,7 +30,7 @@ const journalDateText = [datePart('year'), datePart('month'), datePart('day')].j
             >{getFormattedDate(post.publishDate)}</time
           >
           {
-            post.updateDate && post.updateDate.getTime() !== post.publishDate.getTime() && (
+            post.updateDate && getFormattedDate(post.updateDate) !== getFormattedDate(post.publishDate) && (
               <>
                 {' '}
                 /{' '}
@@ -47,7 +45,7 @@ const journalDateText = [datePart('year'), datePart('month'), datePart('day')].j
               <>
                 {' '}
                 / <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-                {isSiteAuthor(post.author) ? <a class="inline-block hover:underline" href="/about">{authorName}</a> : <span class="inline-block">{post.author}</span>}
+                {isSiteAuthor(post.author) ? <a class="inline-block hover:underline" href="/about">{authorDisplayName}</a> : <span class="inline-block">{post.author}</span>}
               </>
             )
           }

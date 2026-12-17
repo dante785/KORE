@@ -10,6 +10,8 @@ import type { Post } from '~/types';
 import { getPermalink } from '~/utils/permalinks';
 import { findImage } from '~/utils/images';
 import { getFormattedDate } from '~/utils/utils';
+import { authorDisplayName, isSiteAuthor } from '~/utils/author';
+import { sectionForCategory } from '~/utils/koreTopics';
 
 export interface Props {
   post: Post;
@@ -76,8 +78,8 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
             post.author && (
               <>
                 {' '}
-                · <Icon name="tabler:user" class="w-3.5 h-3.5 inline-block -mt-0.5 dark:text-gray-400" />
-                <span>{post.author.replaceAll('-', ' ')}</span>
+                / <Icon name="tabler:user" class="w-3.5 h-3.5 inline-block -mt-0.5 dark:text-gray-400" />
+                {isSiteAuthor(post.author) ? <a href="/about" class="hover:underline">{authorDisplayName}</a> : <span>{post.author.replaceAll('-', ' ')}</span>}
               </>
             )
           }
@@ -85,8 +87,8 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
             post.category && (
               <>
                 {' '}
-                ·{' '}
-                <a class="hover:underline" href={getPermalink(post.category.slug, 'category')}>
+                /{' '}
+                <a class="hover:underline" href={'/' + sectionForCategory(post.category.title)}>
                   {post.category.title}
                 </a>
               </>
