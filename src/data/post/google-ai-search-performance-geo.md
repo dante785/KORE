@@ -12,6 +12,8 @@ tags:
   - GA4
   - AI Search
 author: Choi Korea
+image: https://developers.google.com/static/search/blog/images/san-genai-web-fullnav.png
+imageAlt: 'Google Search Console의 생성형 AI 검색 클릭수, 노출수, CTR 보고서'
 metadata:
   description: 'Google의 생성형 AI 검색 클릭수, CTR, 검색어 그룹별 노출 점유율 및 Search Console API 업데이트와 GEO 성과 측정의 변화.'
 ---
@@ -24,7 +26,7 @@ Google Search Console(GSC)에서 AI 검색의 클릭수와 CTR을 확인할 수 
 
 ## 실제 사용자의 AI 검색 성과를 측정하다
 
-![Google Search Console 생성형 AI 실적 보고서](https://developers.google.com/static/search/blog/images/san-genai-web-fullnav.png?hl=ko)
+![Google Search Console 생성형 AI 실적 보고서](https://developers.google.com/static/search/blog/images/san-genai-web-fullnav.png)
 
 <p style="text-align: right;"><em><span style="font-size: 13px;">Google Search Console 생성형 AI 실적 보고서. 출처: Google Search Central</span></em></p>
 
