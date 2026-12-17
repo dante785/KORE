@@ -44,7 +44,7 @@ for (const entry of readdirSync(postDir, { withFileTypes: true })) {
   );
   if (!match) continue;
   const post = loadYaml(match[1]) as
-    {
+    | {
         draft?: boolean;
         category?: string;
         publishDate?: string | Date;

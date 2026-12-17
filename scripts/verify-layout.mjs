@@ -71,7 +71,8 @@ for (const entry of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   if (!loc) throw new Error('Missing sitemap URL');
   const pathname = new URL(loc).pathname;
   if (
-    (pathname.startsWith('/articles/') || ['/', '/home', '/about', '/contact', '/blog', '/tips', '/news', '/journal'].includes(pathname)) &&
+    (pathname.startsWith('/articles/') ||
+      ['/', '/home', '/about', '/contact', '/blog', '/tips', '/news', '/journal'].includes(pathname)) &&
     !/<lastmod>\d{4}-\d{2}-\d{2}/.test(entry[1])
   ) {
     throw new Error('Missing verified lastmod: ' + loc);
