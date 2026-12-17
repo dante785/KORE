@@ -9,69 +9,124 @@ const services = [
     id: 'technical-seo',
     title: 'Technical SEO',
     description: '웹사이트의 검색엔진 접근성과 색인 상태를 진단하고, 개발 및 운영 과정에서 개선할 항목을 구체화합니다.',
-    items: ['크롤링 및 색인 진단, robots.txt와 XML 사이트맵 검토', 'Canonical, 리디렉션, 내부 링크 및 URL 구조 개선', 'JavaScript 렌더링, 메타 태그, 구조화 데이터 진단'],
+    items: [
+      '크롤링 및 색인 진단, robots.txt와 XML 사이트맵 검토',
+      'Canonical, 리디렉션, 내부 링크 및 URL 구조 개선',
+      'JavaScript 렌더링, 메타 태그, 구조화 데이터 진단',
+    ],
   },
   {
     id: 'content-seo',
     title: 'Content SEO / Naver SEO',
     description: '검색 의도와 경쟁 환경을 분석하고, 콘텐츠 기획부터 검색 노출 개선까지 실행 방향을 설계합니다.',
-    items: ['키워드 리서치 및 검색 결과 분석', '콘텐츠 구조, 제목, 본문 및 내부 링크 최적화', 'Google 및 Naver 검색 전략 수립과 운영 가이드'],
+    items: [
+      '키워드 리서치 및 검색 결과 분석',
+      '콘텐츠 구조, 제목, 본문 및 내부 링크 최적화',
+      'Google 및 Naver 검색 전략 수립과 운영 가이드',
+    ],
   },
   {
     id: 'geo',
     title: 'GEO / AI Search',
     description: '생성형 AI 검색에서 브랜드와 콘텐츠가 어떻게 언급되고 인용되는지 분석하고 개선 방향을 제안합니다.',
-    items: ['주요 AI 검색 서비스의 브랜드 언급 및 인용 현황 진단', '핵심 질의 설계와 AI 답변 내 경쟁사 비교', '콘텐츠 개선 및 지속적인 가시성 측정 체계 설계'],
+    items: [
+      '주요 AI 검색 서비스의 브랜드 언급 및 인용 현황 진단',
+      '핵심 질의 설계와 AI 답변 내 경쟁사 비교',
+      '콘텐츠 개선 및 지속적인 가시성 측정 체계 설계',
+    ],
   },
   {
     id: 'search-analytics',
     title: 'Search Analytics',
     description: '검색 성과를 측정하고, 데이터에 근거해 개선 과제의 우선순위를 정할 수 있도록 지원합니다.',
-    items: ['Google Search Console 및 GA4 데이터 분석', '검색 유입, 노출, 클릭 및 전환 지표 설계', '성과 리포트 및 개선 로드맵 수립'],
+    items: [
+      'Google Search Console 및 GA4 데이터 분석',
+      '검색 유입, 노출, 클릭 및 전환 지표 설계',
+      '성과 리포트 및 개선 로드맵 수립',
+    ],
   },
 ];
 const contactUrl = getCanonical('/contact');
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'ContactPage', '@id': contactUrl + '#webpage', url: contactUrl, isPartOf: { '@id': getCanonical('/') + '#website' }, about: { '@id': authorId }, inLanguage: 'ko-KR', mainEntity: services.map(service => ({ '@id': contactUrl + '#' + service.id })) },
+    {
+      '@type': 'ContactPage',
+      '@id': contactUrl + '#webpage',
+      url: contactUrl,
+      isPartOf: { '@id': getCanonical('/') + '#website' },
+      about: { '@id': authorId },
+      inLanguage: 'ko-KR',
+      mainEntity: services.map((service) => ({ '@id': contactUrl + '#' + service.id })),
+    },
     authorEntity,
-    ...services.map(service => ({ '@type': 'Service', '@id': contactUrl + '#' + service.id, name: service.title, description: service.description, serviceType: service.title, url: contactUrl + '#' + service.id, provider: { '@id': authorId } })),
+    ...services.map((service) => ({
+      '@type': 'Service',
+      '@id': contactUrl + '#' + service.id,
+      name: service.title,
+      description: service.description,
+      serviceType: service.title,
+      url: contactUrl + '#' + service.id,
+      provider: { '@id': authorId },
+    })),
   ],
 };
 ---
 
-<Layout metadata={{ title: '문의하기 | SEO & GEO 컨설팅', description: '최 고려 (Choi Korea)의 SEO 및 GEO 프로젝트 경험과 의뢰 가능한 업무를 소개합니다. 단순 문의에는 비용이 발생하지 않습니다.' }}>
+<Layout
+  metadata={{
+    title: '문의하기 | SEO & GEO 컨설팅',
+    description:
+      '최 고려 (Choi Korea)의 SEO 및 GEO 프로젝트 경험과 의뢰 가능한 업무를 소개합니다. 단순 문의에는 비용이 발생하지 않습니다.',
+  }}
+>
   <StructuredData slot="head" schema={schema} />
   <section class="kore-contact mx-auto max-w-5xl px-5 sm:px-8 pt-8 sm:pt-12 pb-12">
     <p class="text-xs font-semibold tracking-[0.2em] text-teal-700 dark:text-teal-300">CONTACT KORE. (코어)</p>
     <h1 class="mt-5 text-4xl sm:text-5xl font-bold tracking-tight">문의하기</h1>
     <div class="kore-contact-band mt-6">
       <h2 class="text-xl sm:text-2xl font-bold tracking-tight break-keep">단순 문의에는 비용이 발생하지 않습니다.</h2>
-      <p class="mt-3 leading-relaxed text-muted break-keep">현재 겪고 있는 검색 관련 문제나 필요한 업무에 대해 편하게 문의해 주세요.</p>
-      <p class="mt-2 leading-relaxed text-muted break-keep">실제 프로젝트 진행 여부와 비용은 업무 범위를 확인한 후 협의합니다.</p>
+      <p class="mt-3 leading-relaxed text-muted break-keep">
+        현재 겪고 있는 검색 관련 문제나 필요한 업무에 대해 편하게 문의해 주세요.
+      </p>
+      <p class="mt-2 leading-relaxed text-muted break-keep">
+        실제 프로젝트 진행 여부와 비용은 업무 범위를 확인한 후 협의합니다.
+      </p>
     </div>
 
     <section aria-labelledby="email-heading" class="mt-6 border-t border-gray-200 pt-5 dark:border-slate-800">
       <h2 id="email-heading" class="text-2xl font-bold tracking-tight">이메일</h2>
-      <p class="mt-3 leading-relaxed text-muted break-keep">프로젝트 의뢰, 협업 및 기타 문의는 아래 이메일로 연락해 주세요.</p>
-      <p class="mt-3 text-xl font-semibold tracking-tight text-teal-700 dark:text-teal-300 break-all"><a href="mailto:phileschoco@naver.com" class="kore-text-link">phileschoco@naver.com</a></p>
+      <p class="mt-3 leading-relaxed text-muted break-keep">
+        프로젝트 의뢰, 협업 및 기타 문의는 아래 이메일로 연락해 주세요.
+      </p>
+      <p class="mt-3 text-xl font-semibold tracking-tight text-teal-700 dark:text-teal-300 break-all">
+        <a href="mailto:phileschoco@naver.com" class="kore-text-link">phileschoco@naver.com</a>
+      </p>
     </section>
 
     <section aria-labelledby="experience-heading" class="mt-8 border-t border-gray-200 pt-6 dark:border-slate-800">
       <h2 id="experience-heading" class="text-2xl font-bold tracking-tight">이런 일을 해왔습니다.</h2>
-      <p class="mt-4 font-semibold">{authorKoreanName} <span class="ml-2 text-sm font-medium text-muted">({authorName})</span></p>
+      <p class="mt-4 font-semibold">
+        {authorKoreanName}
+        <span class="ml-2 text-sm font-medium text-muted">({authorName})</span>
+      </p>
       <p class="mt-1 text-sm text-muted">{authorRole}</p>
-      <p class="mt-4 leading-relaxed break-keep">Google 및 Naver 검색엔진 최적화, 검색 전략 수립, 콘텐츠 운영과 기술 진단을 수행해 왔습니다.</p>
-      <p class="mt-2 leading-relaxed break-keep">현재는 SEO와 GEO를 중심으로 검색 가시성 개선 업무를 담당하고 있습니다.</p>
+      <p class="mt-4 leading-relaxed break-keep">
+        Google 및 Naver 검색엔진 최적화, 검색 전략 수립, 콘텐츠 운영과 기술 진단을 수행해 왔습니다.
+      </p>
+      <p class="mt-2 leading-relaxed break-keep">
+        현재는 SEO와 GEO를 중심으로 검색 가시성 개선 업무를 담당하고 있습니다.
+      </p>
       <h3 class="mt-7 mb-3 text-sm font-semibold">주요 프로젝트 경험</h3>
       <dl class="divide-y divide-gray-200 border-y border-gray-200 text-sm dark:divide-slate-800 dark:border-slate-800">
-        {authorProjects.map(({ name, description }) => (
-          <div class="grid grid-cols-[minmax(6.75rem,0.8fr)_minmax(0,1.6fr)] gap-x-4 py-4">
-            <dt class="font-medium break-keep">{name}</dt>
-            <dd class="leading-relaxed text-muted break-keep">{description}</dd>
-          </div>
-        ))}
+        {
+          authorProjects.map(({ name, description }) => (
+            <div class="grid grid-cols-[minmax(6.75rem,0.8fr)_minmax(0,1.6fr)] gap-x-4 py-4">
+              <dt class="font-medium break-keep">{name}</dt>
+              <dd class="leading-relaxed text-muted break-keep">{description}</dd>
+            </div>
+          ))
+        }
       </dl>
       <p class="mt-3 text-xs text-muted">위 프로젝트는 재직 및 이전 업무를 통해 참여한 경험입니다.</p>
     </section>
@@ -79,36 +134,51 @@ const schema = {
     <section aria-labelledby="services-heading" class="mt-12 border-t border-gray-200 pt-10 dark:border-slate-800">
       <h2 id="services-heading" class="text-2xl font-bold tracking-tight">이런 일을 의뢰하실 수 있습니다.</h2>
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
-        {services.map(({ id, title, description, items }) => (
-          <div id={id} class="kore-project-card scroll-mt-36">
-            <h3 class="text-lg font-semibold">{title}</h3>
-            <p class="mt-3 leading-relaxed text-muted break-keep">{description}</p>
-            <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
-              {items.map(item => <li class="break-keep">{item}</li>)}
-            </ul>
-          </div>
-        ))}
+        {
+          services.map(({ id, title, description, items }) => (
+            <div id={id} class="kore-project-card scroll-mt-36">
+              <h3 class="text-lg font-semibold">{title}</h3>
+              <p class="mt-3 leading-relaxed text-muted break-keep">{description}</p>
+              <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+                {items.map((item) => (
+                  <li class="break-keep">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
       </div>
     </section>
 
     <section aria-labelledby="process-heading" class="mt-8 border-t border-gray-200 pt-6 dark:border-slate-800">
       <h2 id="process-heading" class="text-2xl font-bold tracking-tight">문의 및 진행 방식</h2>
-      <p class="mt-4 leading-relaxed text-muted break-keep">웹사이트 주소와 현재 고민하고 있는 문제, 필요한 업무를 간단하게 알려주시면 됩니다.</p>
-      <p class="mt-2 leading-relaxed text-muted break-keep">구체적인 요청 사항이 정해지지 않은 상태에서도 문의하실 수 있습니다.</p>
-      <p class="mt-3 leading-relaxed text-muted break-keep">문의 내용을 확인한 후 진행 가능 여부, 작업 범위, 일정 및 비용을 협의합니다.</p>
-      <p class="mt-2 leading-relaxed text-muted break-keep">개인 프로젝트는 일정과 이해충돌 여부를 고려해 진행합니다.</p>
+      <p class="mt-4 leading-relaxed text-muted break-keep">
+        웹사이트 주소와 현재 고민하고 있는 문제, 필요한 업무를 간단하게 알려주시면 됩니다.
+      </p>
+      <p class="mt-2 leading-relaxed text-muted break-keep">
+        구체적인 요청 사항이 정해지지 않은 상태에서도 문의하실 수 있습니다.
+      </p>
+      <p class="mt-3 leading-relaxed text-muted break-keep">
+        문의 내용을 확인한 후 진행 가능 여부, 작업 범위, 일정 및 비용을 협의합니다.
+      </p>
+      <p class="mt-2 leading-relaxed text-muted break-keep">
+        개인 프로젝트는 일정과 이해충돌 여부를 고려해 진행합니다.
+      </p>
     </section>
-
   </section>
 </Layout>
 
 <style>
-  .kore-contact p, .kore-contact li, .kore-contact dd {
+  .kore-contact p,
+  .kore-contact li,
+  .kore-contact dd {
     word-break: keep-all;
     overflow-wrap: anywhere;
     text-wrap: pretty;
   }
-  .kore-contact h1, .kore-contact h2, .kore-contact h3 {
+  .kore-contact h1,
+  .kore-contact h2,
+  .kore-contact h3 {
     word-break: keep-all;
     text-wrap: balance;
   }

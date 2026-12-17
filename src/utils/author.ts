@@ -23,7 +23,15 @@ export const authorUrl = new URL('/about', SITE.site).toString();
 export const authorId = authorUrl + '#person';
 
 export const isSiteAuthor = (name?: string) =>
-  [authorName, authorKoreanName, authorDisplayName, 'Korea Choi', '최고려', '최고려(Choi Korea)', '최고려 (Choi Korea)'].includes(name || '');
+  [
+    authorName,
+    authorKoreanName,
+    authorDisplayName,
+    'Korea Choi',
+    '최고려',
+    '최고려(Choi Korea)',
+    '최고려 (Choi Korea)',
+  ].includes(name || '');
 
 export const authorEntity = {
   '@type': 'Person',

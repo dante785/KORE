@@ -3,13 +3,20 @@ import { APP_BLOG } from 'astrowind:config';
 import { getRelatedPosts } from '~/utils/blog';
 import ArticleCards from '~/components/kore/ArticleCards.astro';
 import type { Post } from '~/types';
-interface Props { post: Post; }
+interface Props {
+  post: Post;
+}
 const { post } = Astro.props;
 const relatedPosts = APP_BLOG.isRelatedPostsEnabled ? await getRelatedPosts(post, 5) : [];
 ---
-{relatedPosts.length > 0 && (
-  <section aria-labelledby="related-heading" class="mx-auto max-w-7xl px-5 sm:px-8 pb-10">
-    <h2 id="related-heading" class="mb-4 border-b border-gray-200 pb-3 text-2xl font-bold tracking-tight">Related Posts</h2>
-    <ArticleCards posts={relatedPosts} />
-  </section>
-)}
+
+{
+  relatedPosts.length > 0 && (
+    <section aria-labelledby="related-heading" class="mx-auto max-w-7xl px-5 sm:px-8 pb-10">
+      <h2 id="related-heading" class="mb-4 border-b border-gray-200 pb-3 text-2xl font-bold tracking-tight">
+        Related Posts
+      </h2>
+      <ArticleCards posts={relatedPosts} />
+    </section>
+  )
+}

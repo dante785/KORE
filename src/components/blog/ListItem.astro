@@ -79,7 +79,13 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
               <>
                 {' '}
                 / <Icon name="tabler:user" class="w-3.5 h-3.5 inline-block -mt-0.5 dark:text-gray-400" />
-                {isSiteAuthor(post.author) ? <a href="/about" class="hover:underline">{authorDisplayName}</a> : <span>{post.author.replaceAll('-', ' ')}</span>}
+                {isSiteAuthor(post.author) ? (
+                  <a href="/about" class="hover:underline">
+                    {authorDisplayName}
+                  </a>
+                ) : (
+                  <span>{post.author.replaceAll('-', ' ')}</span>
+                )}
               </>
             )
           }

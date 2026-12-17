@@ -16,5 +16,5 @@ export function sectionForCategory(category?: string): SectionKey {
   return 'blog';
 }
 export function filterSectionPosts(all: Post[], key: SectionKey): Post[] {
-  return all.filter(post => sectionForCategory(post.category?.title) === key);
+  return all.filter((post) => sectionForCategory(post.category?.title) === key);
 }

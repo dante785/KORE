@@ -50,10 +50,26 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
       class="w-6 h-6 text-gray-400 dark:text-slate-500 hover:text-black dark:hover:text-slate-300"
     />
   </button>
-  <button type="button" class="ml-2" title="링크 복사" aria-label="링크 복사" data-aw-social-share="copy" data-aw-url={url}>
+  <button
+    type="button"
+    class="ml-2"
+    title="링크 복사"
+    aria-label="링크 복사"
+    data-aw-social-share="copy"
+    data-aw-url={url}
+  >
     <Icon name="tabler:link" class="w-6 h-6 text-gray-400 hover:text-black" />
   </button>
-  <button type="button" class="ml-2" title="기기 공유" aria-label="기기 공유" data-aw-social-share="native" data-aw-url={url} data-aw-text={text} hidden>
+  <button
+    type="button"
+    class="ml-2"
+    title="기기 공유"
+    aria-label="기기 공유"
+    data-aw-social-share="native"
+    data-aw-url={url}
+    data-aw-text={text}
+    hidden
+  >
     <Icon name="tabler:share" class="w-6 h-6 text-gray-400 hover:text-black" />
   </button>
   <button
@@ -98,14 +114,21 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
               if (status) status.textContent = '링크를 복사했습니다.';
               const original = btn.innerHTML;
               btn.textContent = '복사 완료';
-              setTimeout(() => { btn.innerHTML = original; btn.setAttribute('title', '링크 복사'); }, 1500);
+              setTimeout(() => {
+                btn.innerHTML = original;
+                btn.setAttribute('title', '링크 복사');
+              }, 1500);
             } catch {
               window.prompt('이 링크를 복사하세요.', rawUrl);
             }
             return;
           }
           if (network === 'native') {
-            try { await navigator.share({ title: rawText, url: rawUrl }); } catch { /* cancellation */ }
+            try {
+              await navigator.share({ title: rawText, url: rawUrl });
+            } catch {
+              /* cancellation */
+            }
             return;
           }
           const url = encodeURIComponent(rawUrl);

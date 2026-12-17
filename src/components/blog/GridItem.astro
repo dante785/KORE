@@ -25,10 +25,20 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
       image &&
         (link ? (
           <a href={link}>
-            <CoverImage src={image} alt={post.imageAlt || ''} class="aspect-video w-full md:h-full object-cover rounded" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 46vw, 300px" />
+            <CoverImage
+              src={image}
+              alt={post.imageAlt || ''}
+              class="aspect-video w-full md:h-full object-cover rounded"
+              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 46vw, 300px"
+            />
           </a>
         ) : (
-          <CoverImage src={image} alt={post.imageAlt || ''} class="aspect-video w-full md:h-full object-cover rounded" sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 46vw, 300px" />
+          <CoverImage
+            src={image}
+            alt={post.imageAlt || ''}
+            class="aspect-video w-full md:h-full object-cover rounded"
+            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 46vw, 300px"
+          />
         ))
     }
   </div>

@@ -1,20 +1,39 @@
 ---
-interface Props { slug: string }
+interface Props {
+  slug: string;
+}
 const { slug } = Astro.props;
 ---
+
 <kore-comments data-slug={slug} class="block mx-auto max-w-3xl px-6 pb-12">
   <section aria-labelledby="comments-heading" class="border-t border-gray-200 pt-6">
     <h2 id="comments-heading" class="text-xl font-bold tracking-tight">댓글</h2>
     <form class="comment-form mt-4 grid gap-3">
       <div>
         <label for="comment-name" class="block text-sm font-medium mb-1">이름</label>
-        <input id="comment-name" name="name" type="text" maxlength="40" required autocomplete="nickname" placeholder="이름 또는 닉네임" />
+        <input
+          id="comment-name"
+          name="name"
+          type="text"
+          maxlength="40"
+          required
+          autocomplete="nickname"
+          placeholder="이름 또는 닉네임"
+        />
       </div>
       <div>
         <label for="comment-body" class="block text-sm font-medium mb-1">댓글</label>
-        <textarea id="comment-body" name="body" rows="4" maxlength="1000" required placeholder="댓글을 남겨 주세요."></textarea>
+        <textarea id="comment-body" name="body" rows="4" maxlength="1000" required placeholder="댓글을 남겨 주세요."
+        ></textarea>
       </div>
-      <div class="comment-trap" aria-hidden="true"><label for="comment-website">웹사이트</label><input id="comment-website" name="website" tabindex="-1" autocomplete="off" /></div>
+      <div class="comment-trap" aria-hidden="true">
+        <label for="comment-website">웹사이트</label><input
+          id="comment-website"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
       <div class="flex flex-wrap items-center justify-between gap-3">
         <p class="text-xs text-muted">이름과 댓글은 공개됩니다.</p>
         <button type="submit" class="kore-cta cursor-pointer">댓글 등록</button>
@@ -22,22 +41,69 @@ const { slug } = Astro.props;
     </form>
     <p class="comment-status mt-4 text-sm text-muted" role="status" aria-live="polite">댓글을 불러오는 중입니다.</p>
     <div class="comment-list divide-y divide-gray-200"></div>
-    <button type="button" class="comment-more mt-3 text-sm font-medium underline cursor-pointer" hidden>이전 댓글 더 보기</button>
+    <button type="button" class="comment-more mt-3 text-sm font-medium underline cursor-pointer" hidden
+      >이전 댓글 더 보기</button
+    >
     <noscript><p class="text-sm text-muted">댓글 기능을 이용하려면 JavaScript를 활성화해 주세요.</p></noscript>
   </section>
 </kore-comments>
 <style>
-  .comment-form input, .comment-form textarea { width:100%; border:1px solid #d1d5db; border-radius:.35rem; padding:.7rem .8rem; font-size:16px; background:transparent; }
-  .comment-form input:focus, .comment-form textarea:focus { outline:2px solid #087f75; outline-offset:1px; }
-  .comment-form input[name="name"] { max-width:18rem; }
-  .comment-form textarea { resize:vertical; min-height:6rem; }
-  .comment-form button:disabled, .comment-more:disabled { opacity:.55; cursor:wait; }
-  .comment-trap { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  .comment-list :global(.comment-row) { padding:1rem 0; overflow-wrap:anywhere; }
-  .comment-list :global(.comment-meta) { display:flex; flex-wrap:wrap; gap:.65rem; align-items:baseline; }
-  .comment-list :global(time) { font-size:.75rem; color:var(--aw-color-text-muted); }
-  .comment-list :global(.comment-text) { white-space:pre-wrap; line-height:1.65; font-size:.9rem; margin-top:.35rem !important; }
-  .comment-more[hidden] { display:none; }
+  .comment-form input,
+  .comment-form textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 0.35rem;
+    padding: 0.7rem 0.8rem;
+    font-size: 16px;
+    background: transparent;
+  }
+  .comment-form input:focus,
+  .comment-form textarea:focus {
+    outline: 2px solid #087f75;
+    outline-offset: 1px;
+  }
+  .comment-form input[name='name'] {
+    max-width: 18rem;
+  }
+  .comment-form textarea {
+    resize: vertical;
+    min-height: 6rem;
+  }
+  .comment-form button:disabled,
+  .comment-more:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+  .comment-trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .comment-list :global(.comment-row) {
+    padding: 1rem 0;
+    overflow-wrap: anywhere;
+  }
+  .comment-list :global(.comment-meta) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: baseline;
+  }
+  .comment-list :global(time) {
+    font-size: 0.75rem;
+    color: var(--aw-color-text-muted);
+  }
+  .comment-list :global(.comment-text) {
+    white-space: pre-wrap;
+    line-height: 1.65;
+    font-size: 0.9rem;
+    margin-top: 0.35rem !important;
+  }
+  .comment-more[hidden] {
+    display: none;
+  }
 </style>
 <script>
   type CommentItem = { id: number; name: string; body: string; created_at: string };
@@ -79,7 +145,10 @@ const { slug } = Astro.props;
         loading = true;
         more.disabled = true;
         try {
-          const response = await fetch(endpoint + (append && next ? '&before=' + encodeURIComponent(next) : ''), { signal, cache: 'no-store' });
+          const response = await fetch(endpoint + (append && next ? '&before=' + encodeURIComponent(next) : ''), {
+            signal,
+            cache: 'no-store',
+          });
           const data = await response.json();
           if (!response.ok) throw new Error(data.error || '댓글을 불러오지 못했습니다.');
           if (!append) list.replaceChildren();
@@ -88,35 +157,55 @@ const { slug } = Astro.props;
           more.hidden = !next;
           status.textContent = list.childElementCount ? '' : '아직 댓글이 없습니다.';
         } catch (error) {
-          if (!signal.aborted) status.textContent = error instanceof Error ? error.message : '댓글을 불러오지 못했습니다.';
-        } finally { loading = false; more.disabled = false; }
+          if (!signal.aborted)
+            status.textContent = error instanceof Error ? error.message : '댓글을 불러오지 못했습니다.';
+        } finally {
+          loading = false;
+          more.disabled = false;
+        }
       };
       more.addEventListener('click', () => void load(true), { signal });
-      form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        if (submit.disabled || !form.reportValidity()) return;
-        const fields = new FormData(form);
-        submit.disabled = true;
-        status.textContent = '등록 중입니다.';
-        try {
-          const response = await fetch(endpoint, {
-            method: 'POST', credentials: 'same-origin', signal,
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name: fields.get('name'), body: fields.get('body'), website: fields.get('website') }),
-          });
-          const data = await response.json();
-          if (!response.ok) throw new Error(data.error || '댓글을 등록하지 못했습니다.');
-          const body = form.elements.namedItem('body') as HTMLTextAreaElement;
-          body.value = '';
-          list.prepend(display(data.item));
-          status.textContent = '댓글이 등록되었습니다.';
-        } catch (error) {
-          if (!signal.aborted) status.textContent = error instanceof Error ? error.message : '댓글을 등록하지 못했습니다.';
-        } finally { submit.disabled = false; }
-      }, { signal });
+      form.addEventListener(
+        'submit',
+        async (event) => {
+          event.preventDefault();
+          if (submit.disabled || !form.reportValidity()) return;
+          const fields = new FormData(form);
+          submit.disabled = true;
+          status.textContent = '등록 중입니다.';
+          try {
+            const response = await fetch(endpoint, {
+              method: 'POST',
+              credentials: 'same-origin',
+              signal,
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: fields.get('name'),
+                body: fields.get('body'),
+                website: fields.get('website'),
+              }),
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || '댓글을 등록하지 못했습니다.');
+            const body = form.elements.namedItem('body') as HTMLTextAreaElement;
+            body.value = '';
+            list.prepend(display(data.item));
+            status.textContent = '댓글이 등록되었습니다.';
+          } catch (error) {
+            if (!signal.aborted)
+              status.textContent = error instanceof Error ? error.message : '댓글을 등록하지 못했습니다.';
+          } finally {
+            submit.disabled = false;
+          }
+        },
+        { signal }
+      );
       void load();
     }
-    disconnectedCallback() { this.controller?.abort(); this.controller = undefined; }
+    disconnectedCallback() {
+      this.controller?.abort();
+      this.controller = undefined;
+    }
   }
   if (!customElements.get('kore-comments')) customElements.define('kore-comments', KoreComments);
 </script>

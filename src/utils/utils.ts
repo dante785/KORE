@@ -8,7 +8,7 @@ export const formatter: Intl.DateTimeFormat = new Intl.DateTimeFormat('en-CA', {
 export const getFormattedDate = (date: Date): string => {
   if (!date || Number.isNaN(date.getTime())) return '';
   const parts = formatter.formatToParts(date);
-  return ['year', 'month', 'day'].map(type => parts.find(part => part.type === type)?.value || '').join('.') + '.';
+  return ['year', 'month', 'day'].map((type) => parts.find((part) => part.type === type)?.value || '').join('.') + '.';
 };
 
 /**

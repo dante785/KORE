@@ -23,8 +23,8 @@ export const cleanSlug = (text = '') =>
 
 // Keep existing English tag URLs stable, with readable Korean slugs.
 const koreanTagSlugs: Readonly<Record<string, string>> = {
-  '음악': 'music',
-  '가치관': 'values',
+  음악: 'music',
+  가치관: 'values',
   '일과 삶': 'work-and-life',
   '전략적 사고': 'strategic-thinking',
 };
@@ -32,8 +32,8 @@ export const cleanTagSlug = (text: string): string => {
   const normalized = text.normalize('NFKC').trim().replace(/\s+/g, ' ');
   if (!normalized) return '';
   if (Object.prototype.hasOwnProperty.call(koreanTagSlugs, normalized)) return koreanTagSlugs[normalized];
-  if (Array.from(normalized).some(char => char.codePointAt(0)! > 127)) {
-    return 'u-' + Array.from(normalized.toLowerCase(), char => char.codePointAt(0)!.toString(16)).join('-');
+  if (Array.from(normalized).some((char) => char.codePointAt(0)! > 127)) {
+    return 'u-' + Array.from(normalized.toLowerCase(), (char) => char.codePointAt(0)!.toString(16)).join('-');
   }
   return slugify(normalized);
 };
@@ -50,9 +50,7 @@ export const getCanonical = (path = ''): string => {
   url.search = '';
   url.hash = '';
   if (url.pathname !== '/') {
-    url.pathname = SITE.trailingSlash
-      ? url.pathname.replace(/\/+$/, '') + '/'
-      : url.pathname.replace(/\/+$/, '');
+    url.pathname = SITE.trailingSlash ? url.pathname.replace(/\/+$/, '') + '/' : url.pathname.replace(/\/+$/, '');
   }
   return url.toString();
 };

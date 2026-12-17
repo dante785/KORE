@@ -23,7 +23,9 @@ const journalDateText = getFormattedDate(post.publishDate);
 <section class="py-8 sm:py-12 mx-auto">
   <article>
     <header>
-      <div class="flex justify-between flex-col sm:flex-row max-w-3xl mx-auto mt-0 mb-3 px-6 sm:items-center kore-post-meta">
+      <div
+        class="flex justify-between flex-col sm:flex-row max-w-3xl mx-auto mt-0 mb-3 px-6 sm:items-center kore-post-meta"
+      >
         <p>
           <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
           <time datetime={post.publishDate.toISOString()} class="inline-block"
@@ -45,7 +47,13 @@ const journalDateText = getFormattedDate(post.publishDate);
               <>
                 {' '}
                 / <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-                {isSiteAuthor(post.author) ? <a class="inline-block hover:underline" href="/about">{authorDisplayName}</a> : <span class="inline-block">{post.author}</span>}
+                {isSiteAuthor(post.author) ? (
+                  <a class="inline-block hover:underline" href="/about">
+                    {authorDisplayName}
+                  </a>
+                ) : (
+                  <span class="inline-block">{post.author}</span>
+                )}
               </>
             )
           }
@@ -70,26 +78,28 @@ const journalDateText = getFormattedDate(post.publishDate);
         </p>
       </div>
 
-      <h1
-        class="px-6 max-w-3xl mx-auto font-bold font-heading kore-post-title"
-      >
+      <h1 class="px-6 max-w-3xl mx-auto font-bold font-heading kore-post-title">
         {post.title}
       </h1>
-      <p
-        class="max-w-3xl mx-auto mt-3 mb-6 px-6 text-muted dark:text-slate-400 kore-post-excerpt"
-      >
+      <p class="max-w-3xl mx-auto mt-3 mb-6 px-6 text-muted dark:text-slate-400 kore-post-excerpt">
         {post.excerpt}
       </p>
 
       <div class="max-w-3xl mx-auto px-6">
-        <div class="border-t dark:border-slate-700" />
+        <div class="border-t dark:border-slate-700"></div>
       </div>
     </header>
     <div
       class="mx-auto px-6 max-w-3xl prose dark:prose-invert dark:prose-headings:text-slate-300 prose-headings:font-heading prose-headings:font-bold prose-a:text-primary dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg mt-6 prose-headings:scroll-mt-[80px] kore-post-body"
     >
       <slot />
-      {isJournal && <p class="kore-journal-signature"><time datetime={post.publishDate.toISOString()}>{journalDateText}</time></p>}
+      {
+        isJournal && (
+          <p class="kore-journal-signature">
+            <time datetime={post.publishDate.toISOString()}>{journalDateText}</time>
+          </p>
+        )
+      }
     </div>
     <div class="mx-auto px-6 sm:px-6 max-w-3xl mt-8 flex justify-between flex-col sm:flex-row">
       <PostTags tags={post.tags} class="mr-5 rtl:mr-0 rtl:ml-5" />
@@ -99,29 +109,92 @@ const journalDateText = getFormattedDate(post.publishDate);
 </section>
 
 <style>
-  .kore-post-meta { font-size: 13px; line-height: 1.6; color: var(--aw-color-text-muted); }
-  .kore-post-title, .kore-post-excerpt, .kore-post-body {
+  .kore-post-meta {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--aw-color-text-muted);
+  }
+  .kore-post-title,
+  .kore-post-excerpt,
+  .kore-post-body {
     word-break: keep-all;
     overflow-wrap: anywhere;
     letter-spacing: -0.025em;
   }
-  .kore-post-title { font-size: clamp(25px, 3.3vw, 34px); line-height: 1.36; text-wrap: balance; }
-  .kore-post-excerpt { font-size: 17px; line-height: 1.65; text-wrap: pretty; }
-  .kore-post-body { font-size: 16px; line-height: 1.75; max-width: 48rem; }
-  .kore-post-body :global(p) { margin-block: 0; }
-  .kore-post-body .kore-journal-signature { margin-top: 2rem; font-size: inherit; color: inherit; }
-  .kore-post-body :global(.kore-blank-line) { display: block; height: 1.75em; margin: 0; padding: 0; }
-  .kore-post-body :global(h2) { font-size: 24px; line-height: 1.4; letter-spacing: -0.035em; margin: 1.9em 0 0.65em; text-wrap: balance; }
-  .kore-post-body :global(h3) { font-size: 20px; line-height: 1.45; margin: 1.5em 0 0.55em; }
-  .kore-post-body :global(h4) { font-size: 17px; line-height: 1.5; margin: 1.4em 0 0.5em; }
-  .kore-post-body :global(ul), .kore-post-body :global(ol) { margin-block: 0.8em 1em; }
-  .kore-post-body :global(li) { margin-block: 0.25em; }
-  .kore-post-body :global(pre) { word-break: normal; overflow-wrap: normal; letter-spacing: normal; overflow-x: auto; }
-  .kore-post-body :global(code) { letter-spacing: normal; }
-  .kore-post-body :global(a) { overflow-wrap: anywhere; }
+  .kore-post-title {
+    font-size: clamp(25px, 3.3vw, 34px);
+    line-height: 1.36;
+    text-wrap: balance;
+  }
+  .kore-post-excerpt {
+    font-size: 17px;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .kore-post-body {
+    font-size: 16px;
+    line-height: 1.75;
+    max-width: 48rem;
+  }
+  .kore-post-body :global(p) {
+    margin-block: 0;
+  }
+  .kore-post-body .kore-journal-signature {
+    margin-top: 2rem;
+    font-size: inherit;
+    color: inherit;
+  }
+  .kore-post-body :global(.kore-blank-line) {
+    display: block;
+    height: 1.75em;
+    margin: 0;
+    padding: 0;
+  }
+  .kore-post-body :global(h2) {
+    font-size: 24px;
+    line-height: 1.4;
+    letter-spacing: -0.035em;
+    margin: 1.9em 0 0.65em;
+    text-wrap: balance;
+  }
+  .kore-post-body :global(h3) {
+    font-size: 20px;
+    line-height: 1.45;
+    margin: 1.5em 0 0.55em;
+  }
+  .kore-post-body :global(h4) {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 1.4em 0 0.5em;
+  }
+  .kore-post-body :global(ul),
+  .kore-post-body :global(ol) {
+    margin-block: 0.8em 1em;
+  }
+  .kore-post-body :global(li) {
+    margin-block: 0.25em;
+  }
+  .kore-post-body :global(pre) {
+    word-break: normal;
+    overflow-wrap: normal;
+    letter-spacing: normal;
+    overflow-x: auto;
+  }
+  .kore-post-body :global(code) {
+    letter-spacing: normal;
+  }
+  .kore-post-body :global(a) {
+    overflow-wrap: anywhere;
+  }
   @media (max-width: 639px) {
-    .kore-post-excerpt { font-size: 15px; }
-    .kore-post-body :global(h2) { font-size: 21px; }
-    .kore-post-body :global(h3) { font-size: 18px; }
+    .kore-post-excerpt {
+      font-size: 15px;
+    }
+    .kore-post-body :global(h2) {
+      font-size: 21px;
+    }
+    .kore-post-body :global(h3) {
+      font-size: 18px;
+    }
   }
 </style>

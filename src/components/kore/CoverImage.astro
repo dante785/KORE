@@ -11,13 +11,44 @@ interface Props {
   sizes?: string;
   fetchpriority?: 'high' | 'low' | 'auto';
 }
-const { src, alt, class: className, loading = 'lazy', sizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 46vw, 360px', fetchpriority = 'auto' } = Astro.props;
+const {
+  src,
+  alt,
+  class: className,
+  loading = 'lazy',
+  sizes = '(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 46vw, 360px',
+  fetchpriority = 'auto',
+} = Astro.props;
 const name = typeof src === 'string' ? coverSourceName(src) : null;
 ---
-{name ? (
-  <img src={coverVariant(name, 800)} srcset={coverVariant(name, 400) + ' 400w, ' + coverVariant(name, 800) + ' 800w'}
-    sizes={sizes} width="800" height="450" alt={alt} class={className} loading={loading} decoding="async" fetchpriority={fetchpriority} />
-) : (
-  <Image src={src} alt={alt} class={className} width={800} height={450} widths={[400, 800]} sizes={sizes}
-    format="webp" loading={loading} decoding="async" fetchpriority={fetchpriority} />
-)}
+
+{
+  name ? (
+    <img
+      src={coverVariant(name, 800)}
+      srcset={coverVariant(name, 400) + ' 400w, ' + coverVariant(name, 800) + ' 800w'}
+      sizes={sizes}
+      width="800"
+      height="450"
+      alt={alt}
+      class={className}
+      loading={loading}
+      decoding="async"
+      fetchpriority={fetchpriority}
+    />
+  ) : (
+    <Image
+      src={src}
+      alt={alt}
+      class={className}
+      width={800}
+      height={450}
+      widths={[400, 800]}
+      sizes={sizes}
+      format="webp"
+      loading={loading}
+      decoding="async"
+      fetchpriority={fetchpriority}
+    />
+  )
+}

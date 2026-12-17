@@ -5,7 +5,15 @@ import type { Post, Taxonomy } from '~/types';
 import { APP_BLOG } from 'astrowind:config';
 import { authorName } from './author';
 import { sectionForCategory } from './koreTopics';
-import { cleanSlug, cleanTagSlug, trimSlash, BLOG_BASE, POST_PERMALINK_PATTERN, CATEGORY_BASE, TAG_BASE } from './permalinks';
+import {
+  cleanSlug,
+  cleanTagSlug,
+  trimSlash,
+  BLOG_BASE,
+  POST_PERMALINK_PATTERN,
+  CATEGORY_BASE,
+  TAG_BASE,
+} from './permalinks';
 
 const generatePermalink = async ({
   id,
@@ -72,10 +80,12 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
       }
     : undefined;
 
-  const tags = rawTags.map((tag: string) => ({
-    slug: cleanTagSlug(tag),
-    title: tag,
-  })).filter(tag => Boolean(tag.slug));
+  const tags = rawTags
+    .map((tag: string) => ({
+      slug: cleanTagSlug(tag),
+      title: tag,
+    }))
+    .filter((tag) => Boolean(tag.slug));
 
   return {
     id: id,
@@ -253,15 +263,17 @@ export const getStaticPathsBlogTag = async ({ paginate }: { paginate: PaginateFu
 export async function getRelatedPosts(originalPost: Post, maxResults: number = 4): Promise<Post[]> {
   const allPosts = await fetchPosts();
   const section = sectionForCategory(originalPost.category?.title);
-  const originalTags = new Set((originalPost.tags || []).map(tag => tag.slug).filter(Boolean));
+  const originalTags = new Set((originalPost.tags || []).map((tag) => tag.slug).filter(Boolean));
   const broadTags = new Set(['seo', 'geo', 'ai', 'ai-search', 'marketing', 'digital-marketing']);
   return allPosts
-    .filter(post => post.slug !== originalPost.slug)
-    .map(post => {
+    .filter((post) => post.slug !== originalPost.slug)
+    .map((post) => {
       const candidateSection = sectionForCategory(post.category?.title);
       if ((section === 'journal') !== (candidateSection === 'journal')) return { post, score: 0 };
-      const overlap = [...new Set((post.tags || []).map(tag => tag.slug).filter(Boolean))].filter(tag => originalTags.has(tag));
-      const specific = overlap.filter(tag => !broadTags.has(tag)).length;
+      const overlap = [...new Set((post.tags || []).map((tag) => tag.slug).filter(Boolean))].filter((tag) =>
+        originalTags.has(tag)
+      );
+      const specific = overlap.filter((tag) => !broadTags.has(tag)).length;
       const sameSection = section === candidateSection;
       const relevant = specific > 0 || (sameSection && overlap.length >= 2);
       return { post, score: relevant ? specific * 4 + overlap.length + (sameSection ? 2 : 0) : 0 };

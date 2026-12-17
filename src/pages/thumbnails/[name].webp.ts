@@ -9,11 +9,17 @@ export const prerender = true;
 
 export const getStaticPaths = (async () => {
   const entries = await getCollection('post', ({ data }) => !data.draft);
-  const names = [...new Set(entries.map(entry => coverSourceName(entry.data.image)).filter((name): name is string => Boolean(name)))];
-  return names.flatMap(name => coverWidths.map(width => ({
-    params: { name: name + '-' + width },
-    props: { name, width },
-  })));
+  const names = [
+    ...new Set(
+      entries.map((entry) => coverSourceName(entry.data.image)).filter((name): name is string => Boolean(name))
+    ),
+  ];
+  return names.flatMap((name) =>
+    coverWidths.map((width) => ({
+      params: { name: name + '-' + width },
+      props: { name, width },
+    }))
+  );
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute = async ({ props }) => {
@@ -21,7 +27,7 @@ export const GET: APIRoute = async ({ props }) => {
   const source = await readFile(resolve(process.cwd(), 'public/uploads', name));
   const bytes = await sharp(source)
     .rotate()
-    .resize({ width, height: Math.round(width * 9 / 16), fit: 'cover', position: 'centre' })
+    .resize({ width, height: Math.round((width * 9) / 16), fit: 'cover', position: 'centre' })
     .webp({ quality: 78, effort: 5 })
     .toBuffer();
   return new Response(new Uint8Array(bytes), { headers: { 'Content-Type': 'image/webp' } });
