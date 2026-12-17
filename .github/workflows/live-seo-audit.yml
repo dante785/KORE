@@ -1,4 +1,4 @@
-name: Live image and accessibility inspection
+name: Post-change live SEO GEO validation
 on:
   push:
     branches:
@@ -6,23 +6,43 @@ on:
 permissions:
   contents: read
 jobs:
-  images:
+  verification:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m pip install pillow
-      - run: python3 scripts/audit-images.py
-  lighthouse:
-    runs-on: ubuntu-latest
-    steps:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --global lighthouse
-      - name: Run detailed mobile diagnostics
+      - name: Install Lighthouse and image inspection dependency
         run: |
-          for route in / /home /articles/human-advantage-in-ai-era; do
+          npm install --global lighthouse
+          python3 -m pip install pillow
+      - name: Verify latest live version and inspect pages
+        run: |
+          python3 - <<'PY'
+          import time, urllib.request, xml.etree.ElementTree as ET
+          base='https://kore.phileschoco.workers.dev'
+          for attempt in range(24):
+              try:
+                  h=urllib.request.urlopen(base+'/?audit=20261217',timeout=15).read().decode()
+                  xml=urllib.request.urlopen(base+'/sitemap-0.xml?audit=20261217',timeout=15).read()
+                  root=ET.fromstring(xml)
+                  entries=[(e.find('{*}loc').text,e.find('{*}lastmod').text if e.find('{*}lastmod') is not None else None) for e in root if e.find('{*}loc') is not None]
+                  if 'data-kore-event="landing_enter"' in h and entries and all(d for _,d in entries):
+                      print('LIVE_RELEASE_CONFIRMED',len(h.encode()),entries,flush=True)
+                      break
+              except Exception as e:
+                  print('Probe:',str(e),flush=True)
+              if attempt==23:
+                  raise SystemExit('Latest release not yet visible')
+              time.sleep(5)
+          PY
+          python3 scripts/audit-live-seo.py
+          python3 scripts/audit-images.py
+      - name: Repeat mobile Lighthouse measurements
+        run: |
+          for route in / / / /home /articles/human-advantage-in-ai-era; do
             file="/tmp/lh-$(echo "$route" | tr '/' '_').json"
             lighthouse "https://kore.phileschoco.workers.dev$route" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,seo,accessibility --output=json --output-path="$file" --quiet
-            node -e 'const x=require(process.argv[1]);const a=x.audits;console.log("DIAGNOSTICS",JSON.stringify({url:x.finalDisplayedUrl,performance:x.categories.performance.score,seo:x.categories.seo.score,accessibility:x.categories.accessibility.score,LCP:a["largest-contentful-paint"].numericValue,TBT:a["total-blocking-time"].numericValue,CLS:a["cumulative-layout-shift"].numericValue,labels:a["label-content-name-mismatch"]?.details?.items,mainThread:a["mainthread-work-breakdown"]?.details?.items,longTasks:a["long-tasks"]?.details?.items}))' "$file"
+            node -e 'const x=require(process.argv[1]);const a=x.audits;console.log("DIAGNOSTICS",JSON.stringify({url:x.finalDisplayedUrl,performance:x.categories.performance.score,seo:x.categories.seo.score,accessibility:x.categories.accessibility.score,LCP:a["largest-contentful-paint"].numericValue,TBT:a["total-blocking-time"].numericValue,CLS:a["cumulative-layout-shift"].numericValue,labels:a["label-content-name-mismatch"]?.details?.items,longTasks:a["long-tasks"]?.details?.items}))' "$file"
           done
