@@ -1,5 +1,5 @@
 ---
-import Layout from '~/layouts/Layout.astro';
+import Layout from '~/layouts/LandingLayout.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'astrowind:config';
 import { authorId } from '~/utils/author';
@@ -28,7 +28,6 @@ const schema = {
 ---
 
 <Layout
-  minimal
   metadata={{
     title: 'KORE. (코어) | 검색과 일, 삶에 관한 기록',
     ignoreTitleTemplate: true,

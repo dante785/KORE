@@ -1,39 +1,66 @@
 ---
-import PageLayout from '~/layouts/PageLayout.astro';
-import Header from '~/components/widgets/Header.astro';
-
-import { headerData } from '~/navigation';
+import { I18N } from 'astrowind:config';
+import { Font } from 'astro:assets';
+import CommonMeta from '~/components/common/CommonMeta.astro';
+import Favicons from '~/components/Favicons.astro';
+import Metadata from '~/components/common/Metadata.astro';
+import SiteVerification from '~/components/common/SiteVerification.astro';
+import Analytics from '~/components/common/Analytics.astro';
 import type { MetaData } from '~/types';
 
-export interface Props {
+interface Props {
   metadata?: MetaData;
 }
 
-const { metadata } = Astro.props;
-
-// Landing pages show a reduced header: only the "Landing" dropdown from the
-// main navigation (looked up by label so reordering navigation.ts is safe).
-const landingMenu = headerData?.links?.find((link) => link.text === 'Landing');
+const { metadata = {} } = Astro.props;
 ---
 
-<PageLayout metadata={metadata}>
-  <Fragment slot="announcement">
-    <slot name="announcement" />
-  </Fragment>
-  <Fragment slot="header">
-    <slot name="header">
-      <Header
-        links={landingMenu ? [landingMenu] : undefined}
-        actions={[
-          {
-            text: 'Download',
-            href: 'https://github.com/arthelokyo/astrowind',
-          },
-        ]}
-        showToggleTheme
-        position="right"
-      />
-    </slot>
-  </Fragment>
-  <slot />
-</PageLayout>
+<!doctype html>
+<html lang={I18N.language} dir={I18N.textDirection}>
+  <head>
+    <CommonMeta />
+    <Favicons />
+    <Font cssVariable="--font-inter" preload />
+    <Metadata {...metadata} />
+    <SiteVerification />
+    <Analytics />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', var(--font-inter), sans-serif;
+    line-height: 1.5;
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #101010;
+    letter-spacing: -0.025em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  @media (min-width: 1536px) {
+    html {
+      font-size: 20px;
+    }
+  }
+  ::selection {
+    background-color: lavender;
+  }
+</style>

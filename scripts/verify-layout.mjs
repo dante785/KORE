@@ -29,6 +29,12 @@ for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const css = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((match) => match[1]).join('\n');
   if (file === required[0]) {
+    const cssBytes = Buffer.byteLength(css, 'utf8');
+    if (cssBytes > 20000) throw new Error('Landing CSS exceeds 20 KB: ' + cssBytes);
+    if (css.includes('.kore-cta') || css.includes('grid-template-columns')) {
+      throw new Error('Shared application CSS leaked into landing page');
+    }
+    console.log('Landing inline CSS bytes: ' + cssBytes);
     if (
       !css.includes('.kore-welcome-action') ||
       !html.includes('href="/home"') ||
