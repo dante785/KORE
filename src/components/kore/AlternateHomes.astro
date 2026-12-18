@@ -1,0 +1,10 @@
+---
+import { languages, home } from '~/utils/locales';
+import { getCanonical } from '~/utils/permalinks';
+---
+
+{
+  [...Object.keys(languages), 'x-default'].map((code) => (
+    <link rel="alternate" hreflang={code} href={getCanonical(home(code === 'x-default' ? 'en' : code))} />
+  ))
+}

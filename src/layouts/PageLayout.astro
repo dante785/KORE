@@ -1,5 +1,6 @@
 ---
 import Layout from '~/layouts/Layout.astro';
+import Languages from '~/components/kore/Languages.astro';
 import Logo from '~/components/Logo.astro';
 import { SITE } from 'astrowind:config';
 import HeaderSearch from '~/components/kore/HeaderSearch.astro';
@@ -25,6 +26,15 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 bg-page" href="#main-content">본문으로 이동</a
   >
   <slot name="intro" />
+  <div class="bg-page text-center text-sm" data-consulting-bar hidden>
+    <a
+      data-astro-reload
+      data-consulting-link
+      class="inline-block py-3 px-5 font-semibold text-teal-800 dark:text-teal-300"
+      href="/en"
+      lang="en">SEO &amp; GEO consulting ↗</a
+    >
+  </div>
   <header class="kore-site-header sticky top-0 z-40 bg-page border-b border-gray-200 dark:border-slate-800">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
       <a href="/" aria-label={`${SITE.name} 홈`} class="order-1 shrink-0 leading-none"><Logo /></a>
@@ -48,7 +58,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         }
       </nav>
       <div class="order-2 flex items-center gap-3 text-sm lg:order-3">
-        <a href="/about" class="text-muted hover:text-default">About</a>
+        <Languages /><a href="/about" class="text-muted hover:text-default">About</a>
         <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined} class="kore-header-contact"
           >문의하기</a
         >

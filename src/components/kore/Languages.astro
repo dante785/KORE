@@ -1,0 +1,133 @@
+---
+import { languages, home } from '~/utils/locales';
+const { current = 'ko' } = Astro.props;
+---
+
+<details class="language-menu" dir="ltr">
+  <summary aria-label={'Language / ' + current}
+    ><svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      aria-hidden="true"
+      ><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12h20"
+      ></path></svg
+    >{current.toUpperCase()}</summary
+  >
+  <div>
+    {
+      Object.entries(languages).map(([code, name]) => (
+        <a
+          data-astro-reload
+          data-language={code}
+          href={home(code)}
+          lang={code}
+          hreflang={code}
+          aria-current={current === code ? 'true' : undefined}
+        >
+          {name}
+        </a>
+      ))
+    }
+  </div>
+</details>
+<script>
+  import { languages } from '~/utils/locales';
+  const prompts: Record<string, string> = {
+    en: 'SEO & GEO consulting',
+    ja: 'SEO・GEOのご相談',
+    zh: 'SEO 和 GEO 咨询',
+    de: 'SEO- und GEO-Beratung',
+    fr: 'Conseil SEO et GEO',
+    es: 'Consultoría SEO y GEO',
+    pt: 'Consultoria em SEO e GEO',
+    ar: 'استشارات SEO وGEO',
+    id: 'Konsultasi SEO dan GEO',
+  };
+  function localizeInquiry() {
+    const bar = document.querySelector<HTMLElement>('[data-consulting-bar]');
+    if (!bar) return;
+    let saved = '';
+    try {
+      saved = localStorage.getItem('kore-language') || '';
+    } catch {
+      /* Use browser preferences. */
+    }
+    const supported = (key: string) => Object.hasOwn(languages, key);
+    const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
+    const code = supported(saved)
+      ? saved
+      : prefs.map((value) => value.toLowerCase().split('-')[0]).find(supported) || 'en';
+    bar.hidden = code === 'ko';
+    if (code === 'ko') return;
+    document.querySelectorAll<HTMLAnchorElement>('[data-consulting-link]').forEach((link) => {
+      link.href = '/' + code;
+      link.lang = code;
+      link.dir = 'auto';
+      link.dataset.language = code;
+      link.textContent = prompts[code] + ' ↗';
+    });
+  }
+  localizeInquiry();
+  document.addEventListener('astro:page-load', localizeInquiry);
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const code = event.target.closest<HTMLElement>('[data-language]')?.dataset.language;
+    if (code) {
+      try {
+        localStorage.setItem('kore-language', code);
+      } catch {
+        /* Storage is optional. */
+      }
+    }
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>('.language-menu[open]'))
+      if (code || !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape')
+      document.querySelectorAll('details.language-menu').forEach((menu) => menu.removeAttribute('open'));
+  });
+</script>
+<style>
+  details {
+    position: relative;
+    font: 500 14px/1.4 system-ui;
+    z-index: 5;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 10px 3px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  div {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: var(--aw-color-bg-page, #fff);
+    color: var(--aw-color-text-default, #182a34);
+    width: 148px;
+    max-height: 60vh;
+    overflow: auto;
+    box-shadow: 0 8px 30px #071b3226;
+    border-radius: 12px;
+    border: 1px solid #8899aa44;
+    padding: 6px;
+  }
+  a {
+    display: block;
+    padding: 9px;
+    border-radius: 6px;
+  }
+  a:hover,
+  a[aria-current] {
+    background: #0d948822;
+  }
+</style>

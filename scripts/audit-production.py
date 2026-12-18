@@ -66,6 +66,7 @@ class Page(HTMLParser):
         self.canonicals, self.headings, self.h1, self.main, self.article = [], [], [], [], []
         self.title, self.lang, self.errors = "", "", []
         self.stack, self.ld, self.heading = [], None, None
+        self.alternates = []
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
@@ -79,6 +80,8 @@ class Page(HTMLParser):
                 self.meta.setdefault(a["name"].lower(), []).append(a.get("content", ""))
             if a.get("property"):
                 self.og.setdefault(a["property"].lower(), []).append(a.get("content", ""))
+        if tag == "link" and a.get("hreflang") and "alternate" in a.get("rel", "").split():
+            self.alternates.append((a["hreflang"], a.get("href", "")))
         if tag == "link" and "canonical" in a.get("rel", "").split():
             self.canonicals.append(a.get("href", ""))
         if tag == "a" and a.get("href"):
@@ -329,7 +332,13 @@ def crawl(expected):
                     time.sleep(3)
                 else:
                     issues.append("Build revision mismatch")
-            if not page.lang.startswith("ko") or not textnorm(page.title) or not page.meta.get("description"):
+            locales = ("en", "ja", "zh", "de", "fr", "es", "pt", "ar", "id")
+            targets = {code: ORIGIN + "/" + code for code in locales}
+            targets.update({"ko": ORIGIN + "/contact", "x-default": ORIGIN + "/en"})
+            language = next((code for code, target in targets.items() if url == target), "ko")
+            if url in targets.values() and sorted(page.alternates) != sorted(targets.items()):
+                issues.append("Missing, duplicated or incorrect consulting hreflang")
+            if page.lang.split("-")[0] != language or not textnorm(page.title) or not page.meta.get("description"):
                 issues.append("Missing language/title/description")
             if len(page.h1) != 1 or not textnorm(" ".join(page.main)):
                 issues.append("Missing or ambiguous H1/main content")

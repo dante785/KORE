@@ -1,5 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import AlternateHomes from '~/components/kore/AlternateHomes.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { getCanonical } from '~/utils/permalinks';
 import { authorKoreanName, authorName, authorRole, authorProjects, authorId, authorEntity } from '~/utils/author';
@@ -80,7 +81,7 @@ const schema = {
       '최 고려 (Choi Korea)의 SEO 및 GEO 프로젝트 경험과 의뢰 가능한 업무를 소개합니다. 단순 문의에는 비용이 발생하지 않습니다.',
   }}
 >
-  <StructuredData slot="head" schema={schema} />
+  <Fragment slot="head"><AlternateHomes /><StructuredData schema={schema} /></Fragment>
   <section class="kore-contact mx-auto max-w-5xl px-5 sm:px-8 pt-8 sm:pt-12 pb-12">
     <p class="text-xs font-semibold tracking-[0.2em] text-teal-700 dark:text-teal-300">CONTACT KORE. (코어)</p>
     <h1 class="mt-5 text-4xl sm:text-5xl font-bold tracking-tight">문의하기</h1>
@@ -100,8 +101,13 @@ const schema = {
         프로젝트 의뢰, 협업 및 기타 문의는 아래 이메일로 연락해 주세요.
       </p>
       <p class="mt-3 text-xl font-semibold tracking-tight text-teal-700 dark:text-teal-300 break-all">
-        <a href="mailto:phileschoco@naver.com" data-kore-event="contact_click" class="kore-text-link"
-          >phileschoco@naver.com</a
+        <a
+          href={'mailto:phileschoco@naver.com?subject=' +
+            encodeURIComponent('SEO / GEO 프로젝트 문의') +
+            '&body=' +
+            encodeURIComponent('프로젝트명 — \r\n\r\n웹사이트 URL — \r\n\r\n대상 시장 — \r\n\r\n문의 내용 — ')}
+          data-kore-event="contact_click"
+          class="kore-text-link">phileschoco@naver.com</a
         >
       </p>
     </section>

@@ -22,6 +22,7 @@ import type { MetaData as MetaDataType } from '~/types';
 export interface Props {
   metadata?: MetaDataType;
   minimal?: boolean;
+  locale?: string;
 }
 
 const { metadata = {}, minimal = false } = Astro.props;
@@ -29,7 +30,11 @@ const { language, textDirection } = I18N;
 ---
 
 <!doctype html>
-<html lang={language} dir={textDirection} class="2xl:text-[20px]">
+<html
+  lang={Astro.props.locale ?? language}
+  dir={Astro.props.locale === 'ar' ? 'rtl' : textDirection}
+  class="2xl:text-[20px]"
+>
   <head>
     <CommonMeta />
     <Favicons />
