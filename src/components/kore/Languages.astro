@@ -1,6 +1,6 @@
 ---
-import { languages, home } from '~/utils/locales';
-const { current = 'ko' } = Astro.props;
+import { languages } from '~/utils/locales';
+const current = 'ko';
 ---
 
 <details class="language-menu" dir="ltr">
@@ -23,7 +23,7 @@ const { current = 'ko' } = Astro.props;
         <a
           data-astro-reload
           data-language={code}
-          href={home(code)}
+          href={Astro.url.pathname}
           lang={code}
           hreflang={code}
           aria-current={current === code ? 'true' : undefined}
@@ -35,50 +35,34 @@ const { current = 'ko' } = Astro.props;
   </div>
 </details>
 <script>
-  import { languages } from '~/utils/locales';
-  const prompts: Record<string, string> = {
-    en: 'SEO & GEO consulting',
-    ja: 'SEO・GEOのご相談',
-    zh: 'SEO 和 GEO 咨询',
-    de: 'SEO- und GEO-Beratung',
-    fr: 'Conseil SEO et GEO',
-    es: 'Consultoría SEO y GEO',
-    pt: 'Consultoria em SEO e GEO',
-    ar: 'استشارات SEO وGEO',
-    id: 'Konsultasi SEO dan GEO',
-  };
-  function localizeInquiry() {
-    const bar = document.querySelector<HTMLElement>('[data-consulting-bar]');
-    if (!bar) return;
-    let saved = '';
-    try {
-      saved = localStorage.getItem('kore-language') || '';
-    } catch {
-      /* Use browser preferences. */
+  function refreshLinks() {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-language]')) {
+      const target = new URL(link.href);
+      target.search = location.search;
+      target.hash = location.hash;
+      link.href = target.href;
     }
-    const supported = (key: string) => Object.hasOwn(languages, key);
-    const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
-    const code = supported(saved)
-      ? saved
-      : prefs.map((value) => value.toLowerCase().split('-')[0]).find(supported) || 'en';
-    bar.hidden = code === 'ko';
-    if (code === 'ko') return;
-    document.querySelectorAll<HTMLAnchorElement>('[data-consulting-link]').forEach((link) => {
-      link.href = '/' + code;
-      link.lang = code;
-      link.dir = 'auto';
-      link.dataset.language = code;
-      link.textContent = prompts[code] + ' ↗';
-    });
   }
-  localizeInquiry();
-  document.addEventListener('astro:page-load', localizeInquiry);
+  refreshLinks();
+  document.addEventListener('astro:page-load', refreshLinks);
+  window.addEventListener('hashchange', refreshLinks);
+  document.addEventListener('toggle', refreshLinks, true);
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
     const code = event.target.closest<HTMLElement>('[data-language]')?.dataset.language;
     if (code) {
       try {
+        refreshLinks();
+        document.cookie = 'kore_language=' + code + '; Path=/; SameSite=Lax; Secure; Max-Age=31536000';
         localStorage.setItem('kore-language', code);
+        if (
+          code === 'ko' &&
+          document.documentElement.lang !== 'ko' &&
+          event.target.closest('a')?.href === location.href
+        ) {
+          event.preventDefault();
+          location.reload();
+        }
       } catch {
         /* Storage is optional. */
       }
@@ -134,6 +118,32 @@ const { current = 'ko' } = Astro.props;
     :global(.kore-site-header) .language-menu div {
       left: 0;
       right: auto;
+    }
+  }
+  :global(html[dir='rtl'] .kore-site-header) .language-menu div {
+    left: 0;
+    right: auto;
+  }
+  :global(html:not([lang='ko'])) :global(.break-keep),
+  :global(html:not([lang='ko'])) :global(.kore-welcome *) {
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+  :global(html:not([lang='ko'])) :global(.kore-site-header nav) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  :global(html[dir='rtl']) :global(.kore-post-body pre) {
+    direction: ltr;
+    text-align: left;
+  }
+  :global(.career-detail),
+  :global(.career-brief) {
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+  }
+  @media (min-width: 640px) {
+    :global(.career-detail) {
+      grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1.25fr) !important;
     }
   }
 </style>

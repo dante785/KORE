@@ -1,6 +1,5 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import AlternateHomes from '~/components/kore/AlternateHomes.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { getCanonical } from '~/utils/permalinks';
 import { authorKoreanName, authorName, authorRole, authorProjects, authorId, authorEntity } from '~/utils/author';
@@ -81,7 +80,7 @@ const schema = {
       '최 고려 (Choi Korea)의 SEO 및 GEO 프로젝트 경험과 의뢰 가능한 업무를 소개합니다. 단순 문의에는 비용이 발생하지 않습니다.',
   }}
 >
-  <Fragment slot="head"><AlternateHomes /><StructuredData schema={schema} /></Fragment>
+  <StructuredData slot="head" schema={schema} />
   <section class="kore-contact mx-auto max-w-5xl px-5 sm:px-8 pt-8 sm:pt-12 pb-12">
     <p class="text-xs font-semibold tracking-[0.2em] text-teal-700 dark:text-teal-300">CONTACT KORE. (코어)</p>
     <h1 class="mt-5 text-4xl sm:text-5xl font-bold tracking-tight">문의하기</h1>

@@ -106,6 +106,8 @@ const { slug } = Astro.props;
   }
 </style>
 <script>
+  import { ui } from '~/utils/messages';
+
   type CommentItem = { id: number; name: string; body: string; created_at: string };
   class KoreComments extends HTMLElement {
     private controller?: AbortController;
@@ -132,7 +134,9 @@ const { slug } = Astro.props;
         name.textContent = item.name;
         const time = document.createElement('time');
         time.dateTime = item.created_at;
-        time.textContent = new Date(item.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
+        time.textContent = new Date(item.created_at).toLocaleString(document.documentElement.lang, {
+          timeZone: 'Asia/Seoul',
+        });
         const body = document.createElement('p');
         body.className = 'comment-text';
         body.textContent = item.body;
@@ -150,15 +154,18 @@ const { slug } = Astro.props;
             cache: 'no-store',
           });
           const data = await response.json();
-          if (!response.ok) throw new Error(data.error || '댓글을 불러오지 못했습니다.');
+          if (!response.ok) throw new Error(data.error || ui('댓글을 불러오지 못했습니다.'));
           if (!append) list.replaceChildren();
           for (const item of data.items as CommentItem[]) list.append(display(item));
           next = data.next || null;
           more.hidden = !next;
-          status.textContent = list.childElementCount ? '' : '아직 댓글이 없습니다.';
+          status.textContent = list.childElementCount ? '' : ui('아직 댓글이 없습니다.');
         } catch (error) {
           if (!signal.aborted)
-            status.textContent = error instanceof Error ? error.message : '댓글을 불러오지 못했습니다.';
+            status.textContent =
+              document.documentElement.lang === 'ko' && error instanceof Error
+                ? error.message
+                : ui('댓글을 불러오지 못했습니다.');
         } finally {
           loading = false;
           more.disabled = false;
@@ -172,7 +179,7 @@ const { slug } = Astro.props;
           if (submit.disabled || !form.reportValidity()) return;
           const fields = new FormData(form);
           submit.disabled = true;
-          status.textContent = '등록 중입니다.';
+          status.textContent = ui('등록 중입니다.');
           try {
             const response = await fetch(endpoint, {
               method: 'POST',
@@ -186,14 +193,17 @@ const { slug } = Astro.props;
               }),
             });
             const data = await response.json();
-            if (!response.ok) throw new Error(data.error || '댓글을 등록하지 못했습니다.');
+            if (!response.ok) throw new Error(data.error || ui('댓글을 등록하지 못했습니다.'));
             const body = form.elements.namedItem('body') as HTMLTextAreaElement;
             body.value = '';
             list.prepend(display(data.item));
-            status.textContent = '댓글이 등록되었습니다.';
+            status.textContent = ui('댓글이 등록되었습니다.');
           } catch (error) {
             if (!signal.aborted)
-              status.textContent = error instanceof Error ? error.message : '댓글을 등록하지 못했습니다.';
+              status.textContent =
+                document.documentElement.lang === 'ko' && error instanceof Error
+                  ? error.message
+                  : ui('댓글을 등록하지 못했습니다.');
           } finally {
             submit.disabled = false;
           }

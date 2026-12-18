@@ -333,11 +333,13 @@ def crawl(expected):
                 else:
                     issues.append("Build revision mismatch")
             locales = ("en", "ja", "zh", "de", "fr", "es", "pt", "ar", "id")
-            targets = {code: ORIGIN + "/" + code for code in locales}
-            targets.update({"ko": ORIGIN + "/contact", "x-default": ORIGIN + "/en"})
-            language = next((code for code, target in targets.items() if url == target), "ko")
-            if url in targets.values() and sorted(page.alternates) != sorted(targets.items()):
-                issues.append("Missing, duplicated or incorrect consulting hreflang")
+            parts = urllib.parse.urlsplit(url).path.strip("/").split("/")
+            language = parts.pop(0) if parts[0] in locales else "ko"
+            suffix = "/" + "/".join(parts) if parts and parts[0] else ""
+            targets = {code: ORIGIN + "/" + code + suffix for code in locales}
+            targets.update({"ko": ORIGIN + (suffix or "/"), "x-default": targets["en"]})
+            if indexed and sorted(page.alternates) != sorted(targets.items()):
+                issues.append("Missing, duplicated or incorrect page hreflang")
             if page.lang.split("-")[0] != language or not textnorm(page.title) or not page.meta.get("description"):
                 issues.append("Missing language/title/description")
             if len(page.h1) != 1 or not textnorm(" ".join(page.main)):
@@ -441,7 +443,7 @@ def crawl(expected):
     rss_links = set()
     if code == 200:
         rss_links = {normalize(x.text) for x in ET.fromstring(raw).findall(".//item/link") if x.text}
-    if rss_links != {u for u in sitemap if "/articles/" in u}:
+    if rss_links != {u for u in sitemap if u.startswith(ORIGIN + "/articles/")}:
         errors.append("RSS article inventory differs from sitemap")
     semantics = schema_checks(pages, errors, warnings)
     def bot_check(pair):
@@ -463,7 +465,10 @@ def crawl(expected):
     result = {"revision": expected, "pages": records, "resources": resource_rows, "variants": variants, "schema": semantics, "bots": bots, "rss_articles": sorted(rss_links), "errors": errors, "warnings": warnings, "note": "User-agent simulation, not verified crawler visits. No external link status or private-account data asserted."}
     (OUT / "crawl.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
     # Preserve diagnostic coverage even if the audit finds problems.
-    matrix = [{"url": u, "indexable": u in sitemap, "id": i} for i, u in enumerate(urls)]
+    # Crawl every language. Run expensive browser jobs for the entire base
+    # site and each translated template without duplicating tag archives.
+    tested = [u for u in urls if not re.match(r"^/[a-z]{2}/tag/", urllib.parse.urlsplit(u).path)]
+    matrix = [{"url": u, "indexable": u in sitemap, "id": i} for i, u in enumerate(tested)]
     (OUT / "matrix.json").write_text(json.dumps(matrix))
     print("Public pages:", len(urls), "Indexable:", len(sitemap), "Resources:", len(resource_rows), "Variants:", len(variants), "Bot checks:", sum(x["pass"] for x in bots), "/", len(bots), "Entities:", len(semantics["entities"]), "Errors:", len(errors), "Warnings:", len(warnings))
     for item in errors + warnings:
@@ -484,7 +489,7 @@ def browser(url, indexable, identifier, axe_path):
             contexts = []
             extracts = {}
             for js in (False, True):
-                context = browser.new_context(viewport=size, java_script_enabled=js, is_mobile=mode == "mobile", device_scale_factor=1)
+                context = browser.new_context(locale="ko-KR", viewport=size, java_script_enabled=js, is_mobile=mode == "mobile", device_scale_factor=1)
                 contexts.append(context)
                 page = context.new_page()
                 failed = []
@@ -562,10 +567,10 @@ def summary():
     perf = [json.loads(p.read_text()) for p in Path(".").rglob("perf-*.json")]
     browsers = [json.loads(p.read_text()) for p in Path(".").rglob("browser-*.json")]
     errors = crawl_report["errors"] + [r["url"] + ": " + e for r in perf + browsers for e in r["errors"]]
-    expected = len(crawl_report["pages"])
+    expected = len(json.loads(next(Path(".").rglob("matrix.json")).read_text()))
     if len(perf) != expected or len(browsers) != expected:
         errors.append(f"Missing reports: performance {len(perf)}/{expected}, browser {len(browsers)}/{expected}")
-    lines = [f"Public URLs: {expected}; indexable: {sum(r['indexable'] for r in crawl_report['pages'].values())}", f"Performance page reports: {len(perf)}/{expected}; device reports: {sum(len(r['modes']) for r in perf)}/{expected*2}", f"Browser page reports: {len(browsers)}/{expected}", f"Schema vocabulary checked: {crawl_report['schema']['vocabulary_checked']}; entities: {len(crawl_report['schema']['entities'])}", f"Bot simulation: {sum(r['pass'] for r in crawl_report['bots'])}/{len(crawl_report['bots'])}", f"Resources: {len(crawl_report['resources'])}; URL variants: {len(crawl_report['variants'])}", f"Errors: {len(errors)}; warnings: {len(crawl_report['warnings'])}"]
+    lines = [f"Public URLs: {len(crawl_report['pages'])}; indexable: {sum(r['indexable'] for r in crawl_report['pages'].values())}", f"Performance page reports: {len(perf)}/{expected}; device reports: {sum(len(r['modes']) for r in perf)}/{expected*2}", f"Browser page reports: {len(browsers)}/{expected}", f"Schema vocabulary checked: {crawl_report['schema']['vocabulary_checked']}; entities: {len(crawl_report['schema']['entities'])}", f"Bot simulation: {sum(r['pass'] for r in crawl_report['bots'])}/{len(crawl_report['bots'])}", f"Resources: {len(crawl_report['resources'])}; URL variants: {len(crawl_report['variants'])}", f"Errors: {len(errors)}; warnings: {len(crawl_report['warnings'])}"]
     lines += [f"{r['url']} {json.dumps(r['modes'], ensure_ascii=False)}" for r in sorted(perf, key=lambda r:r["url"])]
     lines += errors + crawl_report["warnings"]
     print("\n".join(lines))

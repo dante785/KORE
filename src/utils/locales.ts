@@ -10,4 +10,3 @@ export const languages = {
   ar: 'العربية',
   id: 'Bahasa Indonesia',
 };
-export const home = (code: string) => (code === 'ko' ? '/contact' : '/' + code);

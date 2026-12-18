@@ -99,7 +99,10 @@ const bodies = new Map(
   </section>
 </Layout>
 <script>
-  const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/\s+/g, ' ').trim();
+  import { ui } from '~/utils/messages';
+
+  const normalize = (value: string) =>
+    value.normalize('NFKC').toLocaleLowerCase(document.documentElement.lang).replace(/\s+/g, ' ').trim();
   function initSearch() {
     const form = document.querySelector<HTMLFormElement>('#kore-search-form');
     const input = document.querySelector<HTMLInputElement>('#kore-search-input');
@@ -149,7 +152,7 @@ const bodies = new Map(
         results.append(item.element);
         if (!item.element.hidden) count++;
       }
-      status.textContent = query ? '검색 결과 ' + count + '개' : '전체 게시글 ' + count + '개';
+      status.textContent = query ? ui('검색 결과') + ' ' + count : ui('전체 게시글') + ' ' + count;
       empty.hidden = count !== 0;
     };
     input.value = (new URL(location.href).searchParams.get('q') || '').slice(0, 150);

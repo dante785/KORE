@@ -32,11 +32,15 @@
   </div>
 </kore-header-search>
 <script>
+  import { ui } from '~/utils/messages';
+
   type SearchEntry = { title: string; href: string; category: string; excerpt: string; tags: string[]; body: string };
   let indexPromise: Promise<SearchEntry[]> | undefined;
   const loadIndex = () => {
     if (!indexPromise)
-      indexPromise = fetch('/search-index.json')
+      indexPromise = fetch(
+        (document.documentElement.lang === 'ko' ? '' : '/' + document.documentElement.lang) + '/search-index.json'
+      )
         .then((response) => {
           if (!response.ok) throw new Error('Search index unavailable');
           return response.json() as Promise<SearchEntry[]>;
@@ -47,7 +51,8 @@
         });
     return indexPromise;
   };
-  const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/\s+/g, ' ').trim();
+  const normalize = (value: string) =>
+    value.normalize('NFKC').toLocaleLowerCase(document.documentElement.lang).replace(/\s+/g, ' ').trim();
   class KoreHeaderSearch extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector('form');
@@ -72,7 +77,7 @@
           return;
         }
         panel.hidden = false;
-        status.textContent = '검색 중…';
+        status.textContent = ui('검색 중…');
         try {
           const entries = await loadIndex();
           if (id !== revision || !this.isConnected) return;
@@ -104,7 +109,7 @@
             })
             .filter((item) => item.score >= 0)
             .sort((a, b) => b.score - a.score || a.i - b.i);
-          status.textContent = ranked.length ? '검색 결과 ' + ranked.length + '개' : '검색 결과가 없습니다.';
+          status.textContent = ranked.length ? ui('검색 결과') + ' ' + ranked.length : ui('검색 결과가 없습니다.');
           for (const { entry } of ranked) {
             if (!entry.href.startsWith('/') || entry.href.startsWith('//')) continue;
             const li = document.createElement('li');
@@ -124,7 +129,7 @@
           }
         } catch {
           if (id !== revision) return;
-          status.textContent = '검색을 불러오지 못했습니다. 다시 검색해 주세요.';
+          status.textContent = ui('검색을 불러오지 못했습니다. 다시 검색해 주세요.');
         }
       };
       scope.addEventListener('change', () => {

@@ -1,3 +1,4 @@
+import { localizedAsset } from './language.mjs';
 import {
   parsePost,
   postFields,
@@ -156,7 +157,8 @@ async function handle(req, env) {
     path = url.pathname.replace(/\/+$/, '') || '/';
   if (path === '/api/comments') return publicComments(req, env, sameOrigin);
   if (path === '/api/admin/session') return json({ admin: await authenticated(req, env) });
-  if (!path.startsWith('/admin') || !(path === '/admin' || path.startsWith('/admin/'))) return env.ASSETS.fetch(req);
+  if (!path.startsWith('/admin') || !(path === '/admin' || path.startsWith('/admin/')))
+    return localizedAsset(req, env.ASSETS);
   if (req.method === 'POST' && !sameOrigin(req)) return html('접근 거부', '<h1>잘못된 요청입니다.</h1>', 403);
   if (!configured(env)) {
     const issues = [];

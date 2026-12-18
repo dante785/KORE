@@ -89,6 +89,8 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
 </aw-social-share>
 
 <script>
+  import { ui } from '~/utils/messages';
+
   const SHARE_URLS: Record<string, (url: string, text: string) => string> = {
     facebook: (url) => `https://www.facebook.com/sharer.php?u=${url}`,
     twitter: (url, text) => `https://twitter.com/intent/tweet?url=${url}&text=${text}`,
@@ -110,16 +112,16 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
           if (network === 'copy') {
             try {
               await navigator.clipboard.writeText(rawUrl);
-              btn.setAttribute('title', '복사 완료');
-              if (status) status.textContent = '링크를 복사했습니다.';
+              btn.setAttribute('title', ui('복사 완료'));
+              if (status) status.textContent = ui('링크를 복사했습니다.');
               const original = btn.innerHTML;
-              btn.textContent = '복사 완료';
+              btn.textContent = ui('복사 완료');
               setTimeout(() => {
                 btn.innerHTML = original;
-                btn.setAttribute('title', '링크 복사');
+                btn.setAttribute('title', ui('링크 복사'));
               }, 1500);
             } catch {
-              window.prompt('이 링크를 복사하세요.', rawUrl);
+              window.prompt(ui('이 링크를 복사하세요.'), rawUrl);
             }
             return;
           }
