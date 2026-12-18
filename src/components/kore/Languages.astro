@@ -130,4 +130,10 @@ const { current = 'ko' } = Astro.props;
   a[aria-current] {
     background: #0d948822;
   }
+  @media (max-width: 480px) {
+    :global(.kore-site-header) .language-menu div {
+      left: 0;
+      right: auto;
+    }
+  }
 </style>
