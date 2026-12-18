@@ -49,12 +49,15 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         }
       </nav>
       <div class="order-2 flex items-center gap-3 text-sm lg:order-3">
-        <Languages /><a href="/about" class="text-muted hover:text-default">About</a>
+        <a href="/about" class="text-muted hover:text-default">About</a>
         <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined} class="kore-header-contact"
           >문의하기</a
         >
       </div>
-      <div class="order-4 w-full min-w-0 lg:w-auto"><HeaderSearch /></div>
+      <div class="order-4 flex w-full min-w-0 items-center gap-3 lg:w-auto rtl:flex-row-reverse">
+        <HeaderSearch />
+        <Languages />
+      </div>
     </div>
   </header>
   <main id="main-content" class="flex-1"><slot /></main>
