@@ -1,5 +1,8 @@
 const codes = new Set('ko en ja zh fr de es pt ar id'.split(' '));
-export function preferredLanguage(headers) {
+export function preferredLanguage(headers, country) {
+  // Explicit language paths bypass negotiation. In Korea, keep the original
+  // URLs in Korean even when a previous visit saved a different language.
+  if (country === 'KR') return 'ko';
   const saved = headers.get('cookie')?.match(/(?:^|;\s*)kore_language=([a-z]{2})(?:;|$)/)?.[1];
   if (codes.has(saved)) return saved;
   const header = headers.get('accept-language');
@@ -22,14 +25,14 @@ export async function localizedAsset(request, assets) {
     !/^\/(?:about|contact|tips|journal|news|blog|search|tag(?:\/[^/]+)?|articles\/[^/]+)?$/.test(url.pathname)
   )
     return assets.fetch(request);
-  const lang = preferredLanguage(request.headers);
+  const lang = preferredLanguage(request.headers, request.cf?.country ?? request.headers.get('CF-IPCountry'));
   const path = url.pathname;
   if (lang !== 'ko') url.pathname = '/' + lang + (path === '/' ? '' : path);
   const variant = await assets.fetch(new Request(url, request));
   if (![200, 304].includes(variant.status)) return lang === 'ko' ? variant : assets.fetch(request);
   const response = new Response(variant.body, variant);
   response.headers.append('Vary', 'Accept-Language, Cookie');
-  response.headers.set('Cache-Control', 'private, no-cache');
+  response.headers.set('Cache-Control', 'private, no-store');
   response.headers.set('Content-Language', lang);
   return response;
 }
