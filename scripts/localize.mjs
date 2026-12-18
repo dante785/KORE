@@ -1,4 +1,5 @@
 // Generate all language versions from the same rendered Astro pages and assets.
+import { localizeJournal } from './journal.mjs';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parse, serialize, parseFragment } from 'parse5';
@@ -173,7 +174,15 @@ for (const code of routes) {
       for (const a of n.attrs ?? [])
         if (['alt', 'title', 'aria-label', 'placeholder', 'content', 'data-aw-text'].includes(a.name))
           a.value = translate(a.value);
-      if ((attr(n, 'class') || '').split(' ').includes('kore-post-body')) body = n;
+      if ((attr(n, 'class') || '').split(' ').includes('kore-post-body')) {
+        body = n;
+        localizeJournal(
+          body,
+          path,
+          code,
+          posts.some((p) => p.href === path && p.category === 'Journal')
+        );
+      }
       for (const child of n.childNodes ?? []) visit(child);
     }
     visit(doc);

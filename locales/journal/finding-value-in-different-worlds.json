@@ -1,0 +1,623 @@
+[
+  {
+    "source": [
+      "어릴 적부터 그림을 그리는 일과 음악을 좋아했다.",
+      "만화를 그리거나 노래를 부르며 시간을 보내곤 했는데, 그중에서도 특히 좋아했던 것은 힙합 음악이었다."
+    ],
+    "ar": "أحببت الرسم والموسيقى منذ طفولتي. كنت أقضي الساعات أرسم القصص المصورة أو أغني، وكان الهيب هوب أحب أنواع الموسيقى إليّ.",
+    "id": "Sejak kecil saya suka menggambar dan bermain musik. Saya sering menghabiskan waktu dengan menggambar komik atau bernyanyi. Dari semua jenis musik, yang paling saya sukai adalah hiphop.",
+    "pt": "Desde menino, gostava de desenhar e de fazer música. Passava horas desenhando quadrinhos ou cantando. Minha grande paixão era o hip-hop.",
+    "de": "Schon als Kind liebte ich das Zeichnen und die Musik. Ich verbrachte Stunden damit, Comics zu zeichnen oder zu singen. Am allerliebsten hörte ich Hip-Hop.",
+    "fr": "Enfant, j’aimais le dessin et la musique. Je passais des heures à dessiner des bandes dessinées ou à chanter. J’avais un faible pour le hip-hop.",
+    "es": "De niño me encantaban el dibujo y la música. Me pasaba las horas dibujando historietas o cantando. Lo que más me gustaba era el hiphop.",
+    "zh": "我从小就喜欢画画，也喜欢音乐。常常一画漫画、一唱歌，时间就这么过去了。要说最喜欢的，还是嘻哈音乐。",
+    "en": "As a kid, I loved drawing and music. I’d spend hours drawing comics or singing. More than anything, I loved hip-hop.",
+    "ja": "子どもの頃から、絵を描くことと音楽が好きだった。漫画を描いたり、歌を歌ったりしてよく時間を過ごした。なかでも夢中になったのがヒップホップだった。"
+  },
+  {
+    "source": [
+      "아마 타고나기를 예술적 성향이 강한 사람이었던 모양이다.",
+      "감수성이 예민한 편이었고, 하나의 대상에서 여러 가지 의미를 발견하는 일에 큰 매력을 느꼈다."
+    ],
+    "ar": "لعل الميل إلى الفن كان في طبعي. كنت مرهف الحس، وكان يسحرني أن أكتشف في الشيء الواحد أكثر من معنى.",
+    "id": "Barangkali sejak dulu saya memang punya jiwa seni. Perasaan saya cukup peka, dan saya senang sekali menemukan beragam makna dalam satu hal.",
+    "pt": "Acho que sempre tive uma veia artística. Era bastante sensível e adorava descobrir vários sentidos numa mesma coisa.",
+    "de": "Wahrscheinlich hatte ich schon immer eine künstlerische Ader. Ich war ziemlich sensibel und fand es faszinierend, in ein und derselben Sache ganz unterschiedliche Bedeutungen zu entdecken.",
+    "fr": "J’ai sans doute toujours eu la fibre artistique. J’étais très sensible et je prenais un plaisir fou à découvrir plusieurs sens à une même chose.",
+    "es": "Supongo que siempre tuve cierta vena artística. Era muy sensible y me fascinaba descubrir varios sentidos en una misma cosa.",
+    "zh": "我大概天生就有点艺术气质。心思细腻，尤其着迷于从同一件事物里读出好几层意思。",
+    "en": "I suppose I always had an artistic streak. I felt things keenly, and few things delighted me more than finding several meanings in a single line or image.",
+    "ja": "もともと、どこか芸術家肌だったのかもしれない。感受性が強く、一つのものの中にいくつもの意味を見つけるのが、たまらなく面白かった。"
+  },
+  {
+    "source": [
+      "영화나 노래의 가사를 좋아했던 이유도 여기에 있다.",
+      "같은 작품이라도 감상자의 경험과 가치관에 따라 전혀 다른 의미를 갖게 된다는 것."
+    ],
+    "ar": "لهذا أيضًا أحببت الأفلام وكلمات الأغاني. فالعمل نفسه قد يعني لشخصين أمرين مختلفين تمامًا، تبعًا لما عاشه كل منهما وما يراه مهمًا.",
+    "id": "Itu pula yang membuat saya menyukai film dan lirik lagu. Karya yang sama bisa punya arti yang sama sekali berbeda bagi dua orang, tergantung pengalaman dan nilai yang mereka pegang.",
+    "pt": "Era por isso também que eu gostava tanto de filmes e letras de música. Uma mesma obra podia ganhar sentidos completamente diferentes conforme as experiências e os valores de cada pessoa.",
+    "de": "Deshalb mochte ich auch Filme und Songtexte so gern. Was ein Werk für jemanden bedeutet, kann völlig anders ausfallen, je nachdem, was dieser Mensch erlebt hat und was ihm wichtig ist.",
+    "fr": "C’est aussi ce qui me plaisait dans le cinéma et les textes des chansons. Une même œuvre pouvait prendre des sens très différents selon le vécu et les valeurs de chacun.",
+    "es": "Por eso me gustaban tanto el cine y las letras de las canciones. Una misma obra podía significar algo completamente distinto según lo que cada uno hubiera vivido y lo que valorara.",
+    "zh": "这也是我喜欢电影和歌词的原因。同一部作品，落在经历不同、看重的东西也不同的人眼里，意思可能完全两样。",
+    "en": "That’s what drew me to films and song lyrics. The same work could mean entirely different things to two people, depending on what they’d lived through and what mattered to them.",
+    "ja": "映画や歌詞に惹かれたのも、きっとそのせいだ。同じ作品でも、受け手が何を経験し、何を大切にしてきたかで、まるで違う意味を持つ。"
+  },
+  {
+    "source": ["예술에서는 오히려 그러한 해석의 다양성이 작품의 깊이를 평가하는 기준이 되기도 한다."],
+    "ar": "وفي الفن، قد يُقاس عمق العمل أحيانًا بتعدد القراءات التي يحتملها.",
+    "id": "Dalam seni, banyaknya tafsir yang muncul bahkan bisa menjadi ukuran kedalaman sebuah karya.",
+    "pt": "Na arte, a variedade de interpretações que uma obra permite às vezes serve até de medida da sua profundidade.",
+    "de": "In der Kunst gilt die Vielfalt der möglichen Deutungen bisweilen sogar als Maß für die Tiefe eines Werks.",
+    "fr": "En art, la diversité des interprétations se fait parfois la mesure de la profondeur d’une œuvre.",
+    "es": "En el arte, a veces hasta se mide la profundidad de una obra por la variedad de interpretaciones que admite.",
+    "zh": "在艺术里，一部作品能容纳多少种解读，有时恰恰是衡量它有多深的一把尺子。",
+    "en": "In art, the sheer range of interpretations a work invites can be a measure of its depth.",
+    "ja": "芸術の世界では、解釈の幅の広さが、そのまま作品の奥行きを測る物差しになることさえある。"
+  },
+  {
+    "source": [
+      "창작자의 의도와 감상자의 해석이 반드시 일치할 필요가 없는 세계.",
+      "오랜 시간 내가 매력을 느꼈던 세계였다."
+    ],
+    "ar": "في ذلك العالم، لا يلزم أن يتطابق ما يقصده الفنان مع ما يفهمه المتلقي. وقد ظل هذا العالم يفتنني سنوات طويلة.",
+    "id": "Maksud pencipta karya dan pemahaman penikmatnya tak harus sama. Dunia semacam itulah yang memikat saya selama bertahun-tahun.",
+    "pt": "O que o artista quis dizer e o que o público entendeu podiam ser coisas diferentes. Foi um mundo que me fascinou por muito tempo.",
+    "de": "Was der Künstler ausdrücken wollte und was beim Publikum ankam, durfte dabei durchaus auseinandergehen. Diese Welt hat mich lange fasziniert.",
+    "fr": "L’intention de l’artiste et ce que le public en retient peuvent très bien diverger. Cet univers m’a fasciné pendant des années.",
+    "es": "El artista podía querer decir una cosa y el público entender otra. Ese mundo me fascinó durante años.",
+    "zh": "创作者想表达的，和观众读出来的，未必要一样。很长一段时间里，让我着迷的就是这样的世界。",
+    "en": "The artist could mean one thing and the audience could take away another. For years, that was the world I wanted to be part of.",
+    "ja": "作り手の意図と受け手の解釈が、必ずしも一致しなくていい。僕は長い間、そんな世界に惹かれていた。"
+  },
+  {
+    "source": ["음악을 하던 사람에서 직장인으로"],
+    "ar": "كيف انتقلت من الموسيقى إلى العمل المكتبي",
+    "id": "Dari bermusik hingga bekerja kantoran",
+    "pt": "Da música ao escritório",
+    "de": "Wie ich von der Musik ins Büro kam",
+    "fr": "De la musique à la vie de bureau",
+    "es": "De hacer música a trabajar en una oficina",
+    "zh": "从做音乐到当上班族",
+    "en": "How I went from making music to working in an office",
+    "ja": "音楽をやっていた僕が、会社員になるまで"
+  },
+  {
+    "source": [
+      "음악을 한 기간은 약 15년.",
+      "두 장의 앨범을 발매했으며, 지금까지 무대에 오른 횟수를 헤아려 보니 100회 남짓 되는 것 같다."
+    ],
+    "ar": "أمضيت نحو 15 عامًا في الموسيقى. أصدرت ألبومين، وحين أحصيت المرات التي وقفت فيها على المسرح، وجدت أنها تزيد قليلًا على 100 مرة.",
+    "id": "Saya menekuni musik selama kurang lebih 15 tahun. Saya merilis dua album dan, kalau dihitung-hitung, sudah tampil di panggung sedikit lebih dari 100 kali.",
+    "pt": "Fiz música por uns 15 anos. Lancei dois álbuns e, pelas minhas contas, subi ao palco pouco mais de 100 vezes.",
+    "de": "Etwa 15 Jahre lang habe ich Musik gemacht. Ich habe zwei Alben veröffentlicht und stand, wenn ich richtig gezählt habe, etwas mehr als 100 Mal auf der Bühne.",
+    "fr": "J’ai fait de la musique pendant une quinzaine d’années. J’ai sorti deux albums et, en faisant le compte, je crois être monté sur scène un peu plus de 100 fois.",
+    "es": "Dediqué unos 15 años a la música. Publiqué dos discos y, si no me fallan las cuentas, me subí a un escenario algo más de 100 veces.",
+    "zh": "我做了大约15年音乐，发过两张专辑。回头数了数，上台演出的次数大概有100多场。",
+    "en": "I spent about 15 years making music. I put out two albums and, counting back, I think I got up on stage a little over 100 times.",
+    "ja": "音楽をやっていたのは、ざっと15年。アルバムを2枚出し、これまでに立ったステージを数えてみると、100回を少し超えるくらいだと思う。"
+  },
+  {
+    "source": ["결론적으로 나는 음악을 잘하지 못했다."],
+    "ar": "في نهاية المطاف، لم أكن موسيقيًا بارعًا.",
+    "id": "Pada akhirnya, saya memang tidak begitu piawai bermusik.",
+    "pt": "No fim das contas, eu não era lá um grande músico.",
+    "de": "Letztlich war ich wohl kein besonders guter Musiker.",
+    "fr": "Au fond, je n’étais pas très doué pour la musique.",
+    "es": "Al final, la música no se me daba tan bien.",
+    "zh": "说到底，我音乐做得不算好。",
+    "en": "In the end, I wasn’t particularly good at making music.",
+    "ja": "結局のところ、僕は音楽があまり得意ではなかった。"
+  },
+  {
+    "source": ["정확히는 시장에서 요구하는 만큼의 수준에 도달하지 못했다."],
+    "ar": "أو لعل الأدق أن أقول إنني لم أبلغ المستوى الذي كانت تتطلبه السوق.",
+    "id": "Atau mungkin lebih tepat kalau saya bilang, kemampuan saya belum mencapai standar yang dituntut pasar.",
+    "pt": "Ou talvez seja mais preciso dizer que não cheguei ao nível que o mercado exigia.",
+    "de": "Oder vielleicht trifft es das besser, wenn ich sage, dass ich das Niveau, das der Markt verlangte, nie ganz erreicht habe.",
+    "fr": "Enfin, il serait peut-être plus juste de dire que je n’ai pas atteint le niveau qu’exigeait le marché.",
+    "es": "O quizá sería más justo decir que no llegué al nivel que exigía el mercado.",
+    "zh": "或许，说我始终没能达到市场要求的水准，才更准确些。",
+    "en": "Or maybe it’s more accurate to say I never quite reached the level the market demanded.",
+    "ja": "もう少し正確に言うなら、「市場が求める水準には届かなかった」といったところだろうか。"
+  },
+  {
+    "source": [
+      "비슷한 시기에 음악을 시작했던 동료들은 대부분 유명해졌다.",
+      "누군가는 텔레비전에 나오고, 누군가의 음악은 멜론 차트 상위권에 자리하고 있다."
+    ],
+    "ar": "معظم رفاقي الذين بدأوا مشوارهم الموسيقي في الفترة نفسها صاروا معروفين. أرى بعضهم على شاشة التلفزيون، وأجد أغاني آخرين في المراتب الأولى على منصة Melon الكورية.",
+    "id": "Sebagian besar teman yang mulai bermusik sekitar waktu yang sama dengan saya kini sudah punya nama. Ada yang saya lihat di televisi, ada pula yang lagunya bertengger di papan atas tangga lagu Melon di Korea.",
+    "pt": "A maioria dos colegas que começaram na música na mesma época que eu ficou conhecida. Vejo alguns na televisão. Outros têm músicas entre as mais ouvidas do Melon, a plataforma de música coreana.",
+    "de": "Die meisten, die damals mit mir angefangen haben, haben sich inzwischen einen Namen gemacht. Manche sehe ich im Fernsehen, andere stehen mit ihren Songs weit oben in den Charts der koreanischen Musikplattform Melon.",
+    "fr": "La plupart de ceux qui ont commencé la musique à la même époque que moi se sont fait un nom. J’en vois certains à la télévision. D’autres ont des titres en tête du classement de Melon, la plateforme musicale coréenne.",
+    "es": "Casi todos los compañeros que empezaron a hacer música por las mismas fechas que yo se han hecho un nombre. A algunos los veo en televisión. Otros tienen canciones en los primeros puestos de Melon, la plataforma musical coreana.",
+    "zh": "跟我差不多同时起步的伙伴，大多已经出了名。有的能在电视上见到，有的歌排在韩国音乐平台 Melon 的榜单前列。",
+    "en": "Most of the people I started out with have made a name for themselves. I see some of them on TV. Others have songs near the top of the Melon charts in Korea.",
+    "ja": "同じ頃に音楽を始めた仲間のほとんどは、今では名の知れた存在になった。テレビで顔を見かける仲間もいれば、韓国の音楽配信サービス「Melon」のチャート上位に曲が入っている仲間もいる。"
+  },
+  {
+    "source": ["그리고 나는 직장인이 되었다."],
+    "ar": "أما أنا فأصبحت موظفًا.",
+    "id": "Sedangkan saya menjadi pegawai kantoran.",
+    "pt": "E eu fui trabalhar num escritório.",
+    "de": "Und ich landete im Büro.",
+    "fr": "Et moi, j’ai trouvé un emploi de bureau.",
+    "es": "Y yo acabé en una oficina.",
+    "zh": "而我，成了上班族。",
+    "en": "And I got an office job.",
+    "ja": "そして僕は、会社員になった。"
+  },
+  {
+    "source": [
+      "처음부터 음악을 그만둘 생각으로 취업했던 것은 아니다.",
+      "낮에는 회사에서 일하고 밤에는 음악 작업을 하기 위해 들어간 곳이 마케팅 회사였으니,"
+    ],
+    "ar": "لم أكن أنوي ترك الموسيقى حين بحثت عن وظيفة. اخترت العمل في شركة تسويق حتى أعمل نهارًا وأتفرغ لتأليف الموسيقى ليلًا.",
+    "id": "Ketika mencari pekerjaan, saya sama sekali belum berniat meninggalkan musik. Saya masuk ke sebuah perusahaan pemasaran agar bisa bekerja pada siang hari dan membuat musik pada malam hari.",
+    "pt": "Quando procurei emprego, nem pensava em largar a música. Entrei numa empresa de marketing para trabalhar de dia e fazer música à noite.",
+    "de": "Als ich mir eine Stelle suchte, wollte ich die Musik keineswegs aufgeben. Ich fing bei einer Marketingfirma an, damit ich tagsüber arbeiten und abends Musik machen konnte.",
+    "fr": "Quand j’ai cherché du travail, je n’avais aucune intention d’arrêter la musique. Je suis entré dans une agence de marketing pour pouvoir travailler le jour et faire de la musique le soir.",
+    "es": "Cuando busqué trabajo, dejar la música ni se me pasaba por la cabeza. Entré en una empresa de marketing para poder trabajar de día y hacer música por la noche.",
+    "zh": "当初找工作时，我压根儿没打算放弃音乐。我进了一家营销公司，图的就是白天上班，晚上还能做音乐。",
+    "en": "I had no intention of giving up music when I took that job. I joined a marketing firm so I could work during the day and make music at night.",
+    "ja": "もっとも、音楽をやめるつもりで就職したわけではない。昼間は会社で働き、夜は音楽を作る。そんな生活をするために選んだのが、マーケティングの会社だった。"
+  },
+  {
+    "source": ["당시만 해도 직장 생활의 목적은 여전히 음악에 있었다."],
+    "ar": "كانت الموسيقى يومها لا تزال السبب الذي يدفعني إلى الذهاب إلى المكتب.",
+    "id": "Waktu itu, musik masih menjadi alasan saya pergi ke kantor.",
+    "pt": "Naquela época, a música ainda era o motivo de eu ir trabalhar.",
+    "de": "Damals war die Musik immer noch der Grund, weshalb ich jeden Morgen ins Büro ging.",
+    "fr": "À l’époque, si j’allais au bureau, c’était encore pour la musique.",
+    "es": "Por aquel entonces, seguía siendo la música lo que me llevaba cada día a la oficina.",
+    "zh": "那时候，我上班，说到底还是为了音乐。",
+    "en": "Back then, music was still the reason I went to work.",
+    "ja": "あの頃はまだ、会社で働くのも音楽のためだった。"
+  },
+  {
+    "source": ["그렇게 마케팅 업무를 시작했고, 여러 영역 가운데 SEO를 전문으로 하게 되었다."],
+    "ar": "هكذا بدأت عملي في التسويق، ومن بين مجالاته الكثيرة انتهى بي المطاف إلى التخصص في تحسين محركات البحث (SEO).",
+    "id": "Begitulah awal saya terjun ke dunia pemasaran. Dari sekian banyak bidang di dalamnya, akhirnya saya mendalami SEO.",
+    "pt": "Foi assim que comecei no marketing e acabei me especializando em SEO entre tantas áreas possíveis.",
+    "de": "So kam ich zum Marketing. Von den vielen Fachgebieten, die es dort gibt, wurde schließlich SEO mein Spezialgebiet.",
+    "fr": "Voilà comment je suis arrivé dans le marketing. Parmi toutes ses spécialités, j’ai fini par choisir le SEO.",
+    "es": "Así empecé en el marketing y, de entre todas sus ramas, acabé especializándome en SEO.",
+    "zh": "就这样，我入了营销这一行。后来在那么多方向里，我选了 SEO 作为自己的专业。",
+    "en": "That’s how I got into marketing. Of all the things I could have done in the field, I ended up specializing in SEO.",
+    "ja": "そうして足を踏み入れたマーケティングの世界で、やがて僕はSEOを専門にするようになった。"
+  },
+  {
+    "source": ["해석의 여지"],
+    "ar": "هامش التأويل",
+    "id": "Ruang untuk menafsirkan",
+    "pt": "A margem para interpretação",
+    "de": "Spielraum für Interpretationen",
+    "fr": "La place laissée à l’interprétation",
+    "es": "El margen de interpretación",
+    "zh": "留多少解读的空间",
+    "en": "Room for interpretation",
+    "ja": "解釈の余地"
+  },
+  {
+    "source": [
+      "업무에서 좋은 소통의 기준 중 하나는 명확함이다.",
+      "내가 전달하고자 하는 의미와 상대가 이해한 의미 사이에 간극이 없어야 하는 것."
+    ],
+    "ar": "الوضوح أحد مقاييس نجاح التواصل في العمل. فكم يقترب ما فهمه الطرف الآخر مما أردت أن أقوله؟",
+    "id": "Salah satu ukuran komunikasi yang baik di tempat kerja adalah kejelasan. Seberapa dekat pemahaman lawan bicara dengan maksud yang ingin saya sampaikan?",
+    "pt": "Uma forma de avaliar a comunicação no trabalho é observar a clareza. Até que ponto o que a outra pessoa entendeu coincide com o que eu quis dizer?",
+    "de": "Wie gut wir uns bei der Arbeit verständigen, zeigt sich unter anderem daran, wie klar wir uns ausdrücken. Wie genau deckt sich das, was ich sagen will, mit dem, was mein Gegenüber versteht?",
+    "fr": "Au travail, la clarté est un bon critère pour juger de la qualité d’un échange. Quel écart y a-t-il entre ce que je veux dire et ce que l’autre comprend ?",
+    "es": "Una forma de saber si nos comunicamos bien en el trabajo es fijarnos en la claridad. ¿Hasta qué punto coincide lo que quiero decir con lo que entiende la otra persona?",
+    "zh": "在工作中，衡量沟通好不好，有一条标准是看说得够不够清楚。我想说的，和对方理解的，究竟差了多少？",
+    "en": "One way to judge how well we communicate at work is to ask how clearly we get our point across. How close is what the other person understood to what I meant?",
+    "ja": "仕事でのコミュニケーションの良し悪しを測る物差しの一つに、明確さがある。伝えたつもりのことと、相手が受け取ったことの間に、ずれがないかどうか。"
+  },
+  {
+    "source": ["특히 데이터를 다루는 SEO에서는 더욱 그렇다."],
+    "ar": "وتزداد أهمية هذا السؤال في مجال تحسين محركات البحث، حيث نتعامل مع البيانات باستمرار.",
+    "id": "Dalam pekerjaan SEO yang banyak berkutat dengan data, hal ini makin penting.",
+    "pt": "Isso importa ainda mais em SEO, onde lidamos com dados.",
+    "de": "Gerade im SEO, wo wir mit Daten arbeiten, kommt es darauf an.",
+    "fr": "C’est particulièrement vrai en SEO, où les données occupent une place centrale.",
+    "es": "En SEO, donde trabajamos con datos, eso importa todavía más.",
+    "zh": "做 SEO，天天跟数据打交道，就更是如此。",
+    "en": "That question matters especially in SEO, where we spend so much time working with data.",
+    "ja": "データを扱うSEOの仕事では、なおさらだ。"
+  },
+  {
+    "source": [
+      "가령 검색 유입이 증가했다고 가정할 때,",
+      "우선 명확히 해야 할 것은 측정 기간과 비교 대상, 그리고 유입의 범위이다."
+    ],
+    "ar": "لنفترض أنني قلت إن عدد الزيارات القادمة من محركات البحث ارتفع. خلال أي فترة؟ وبالمقارنة مع أي فترة أخرى؟ وأي زيارات أدخلت في الحساب أصلًا؟",
+    "id": "Misalnya saya mengatakan bahwa kunjungan dari mesin pencari meningkat. Selama periode apa? Dibandingkan dengan periode mana? Kunjungan seperti apa yang saya hitung?",
+    "pt": "Digamos que eu afirme que o tráfego vindo das buscas aumentou. Em que período? Em comparação com qual outro? E quais visitas entraram nessa conta?",
+    "de": "Angenommen, ich sage, dass mehr Besucher über die Suche kommen. In welchem Zeitraum? Im Vergleich wozu? Und welche Besuche habe ich überhaupt mitgezählt?",
+    "fr": "Imaginons que j’annonce une hausse du trafic issu des moteurs de recherche. Sur quelle période ? Par rapport à quelle autre ? Et quelles visites ai-je comptées au juste ?",
+    "es": "Supongamos que digo que ha aumentado el tráfico procedente de las búsquedas. ¿En qué periodo? ¿Comparado con cuál? ¿Qué visitas he incluido en el cálculo?",
+    "zh": "假如我说，搜索带来的流量涨了。统计的是哪段时间？跟什么时候比？哪些访问又算在搜索流量里？得先把这些交代清楚。",
+    "en": "Say I tell you that traffic from search is up. Over what period? Compared with what? And which visits did I count as search traffic in the first place?",
+    "ja": "たとえば「検索からの流入が増えた」とする。いつの数字を、何と比べたのか。そもそも何を検索流入として数えたのか。まずはそこをはっきりさせる必要がある。"
+  },
+  {
+    "source": ["동일한 수치라도 어떤 전제를 두고 해석하느냐에 따라 그 의미가 달라지기 때문이다."],
+    "ar": "فالرقم نفسه قد يتغير معناه بتغير الافتراضات التي ننطلق منها.",
+    "id": "Angka yang sama bisa berarti lain jika asumsi dasarnya berbeda.",
+    "pt": "O mesmo número pode mudar de sentido dependendo das premissas.",
+    "de": "Je nachdem, was ich voraussetze, kann dieselbe Zahl etwas ganz anderes bedeuten.",
+    "fr": "Selon les hypothèses de départ, un même chiffre peut prendre des sens très différents.",
+    "es": "Una misma cifra puede significar cosas muy distintas según el punto de partida.",
+    "zh": "因为前提一变，同一个数字就可能有完全不同的含义。",
+    "en": "The same number can mean very different things depending on those assumptions.",
+    "ja": "同じ数字でも、前提が違えば意味が変わるからだ。"
+  },
+  {
+    "source": [
+      "데이터 자체가 정확하더라도 이를 전달하는 과정에 모호함이 있다면 잘못된 의사결정으로 이어질 수 있다.",
+      "해석의 여지를 가능한 한 줄여야 하는 이유다."
+    ],
+    "ar": "حتى البيانات الدقيقة قد تقود إلى قرار خاطئ إذا شاب شرحها الغموض. لذلك أحاول أن أضيّق هامش التأويل قدر الإمكان.",
+    "id": "Data yang akurat sekalipun bisa berujung pada keputusan yang keliru kalau penjelasannya rancu. Karena itu, saya berusaha memperkecil ruang untuk salah tafsir.",
+    "pt": "Mesmo quando os dados estão certos, uma explicação ambígua pode levar a uma decisão errada. Por isso, procuro deixar a menor margem possível para interpretações.",
+    "de": "Selbst korrekte Daten können zu einer falschen Entscheidung führen, wenn ich sie missverständlich erkläre. Deshalb versuche ich, möglichst wenig Interpretationsspielraum zu lassen.",
+    "fr": "Même avec des données exactes, une explication ambiguë peut conduire à une mauvaise décision. D’où le soin que je prends à laisser le moins de place possible à l’interprétation.",
+    "es": "Aunque los datos sean exactos, una explicación ambigua puede llevar a tomar una mala decisión. De ahí que procure dejar el menor margen de interpretación posible.",
+    "zh": "哪怕数据本身准确无误，只要表述含糊，就可能让人做出错误的决定。所以我得尽量减少产生歧义的余地。",
+    "en": "Even impeccable data can lead to a poor decision if I’m vague about what it means. So I try to leave as little room for interpretation as possible.",
+    "ja": "データそのものは正しくても、伝え方が曖昧だと判断を誤りかねない。だから、解釈の余地はできるだけ小さくしておきたい。"
+  },
+  {
+    "source": ["공교롭게도 이것은 내가 오랫동안 몸담았던 예술의 세계와 정확히 반대되는 기준이었다."],
+    "ar": "والمفارقة أن هذا المعيار كان نقيض ما اعتدته طوال سنواتي في عالم الفن.",
+    "id": "Menariknya, ukuran ini bertolak belakang dengan yang saya pegang selama bertahun-tahun di dunia seni.",
+    "pt": "Curiosamente, era o oposto do critério que tinha me guiado por tantos anos no mundo da arte.",
+    "de": "Ausgerechnet das war das genaue Gegenteil dessen, was ich in der Kunst so lange geschätzt hatte.",
+    "fr": "Par un curieux hasard, ce critère était à l’opposé de celui qui m’avait guidé si longtemps dans le monde de l’art.",
+    "es": "Qué curioso. Llevaba años en el mundo del arte guiándome por el criterio opuesto.",
+    "zh": "巧的是，这把尺子，跟我在艺术世界里用了那么多年的那一把，刚好相反。",
+    "en": "It struck me that I was working to a standard exactly opposite to the one I’d lived by for years in the arts.",
+    "ja": "奇しくもそれは、僕が長く身を置いてきた芸術の世界とは、まるで逆の物差しだった。"
+  },
+  {
+    "source": [
+      "예술에서는 해석의 다양성이 작품의 가치를 높이는 요소라면,",
+      "업무에서는 해석의 일치가 결과물의 완성도를 높이는 요소인 셈이다."
+    ],
+    "ar": "في الفن، قد يزداد العمل ثراءً بتعدد قراءاته. وفي المكتب تتحسن النتيجة حين نفهم جميعًا الشيء نفسه.",
+    "id": "Dalam seni, beragam tafsir bisa memperkaya sebuah karya. Di kantor, hasil kerja justru lebih baik bila semua orang punya pemahaman yang sama.",
+    "pt": "Na arte, a diversidade de leituras pode enriquecer uma obra. No escritório, o resultado melhora quando todos chegam ao mesmo entendimento.",
+    "de": "In der Kunst gewinnt ein Werk oft durch die Vielfalt seiner Deutungen. Im Büro wird das Ergebnis besser, wenn alle dasselbe verstehen.",
+    "fr": "Une œuvre s’enrichit de la diversité des lectures qu’on en fait. Au bureau, le travail gagne en qualité quand tout le monde en a la même lecture.",
+    "es": "Una obra de arte puede ganar valor cuantas más lecturas admita. En la oficina, el resultado mejora cuando todos entendemos lo mismo.",
+    "zh": "在艺术里，解读越丰富，作品往往越有分量。到了工作中，大家的理解越一致，事情反而做得越好。",
+    "en": "A work of art can gain depth when people read it in different ways. At the office, the work gets better when everyone reads it the same way.",
+    "ja": "芸術では、解釈が幾通りにも広がることで作品の価値が高まる。仕事では、解釈が一つにそろうことで、仕上がりの質が高まる。"
+  },
+  {
+    "source": ["그리고 나는 이것에 매력을 느꼈다."],
+    "ar": "ووجدت في ذلك أيضًا ما يسحرني.",
+    "id": "Dan ternyata, itu pun memikat saya.",
+    "pt": "E isso também me fascinou.",
+    "de": "Und auch das faszinierte mich.",
+    "fr": "Et cela aussi me plaisait.",
+    "es": "Y eso también me fascinó.",
+    "zh": "而我发现，这一点也让我着迷。",
+    "en": "And that appealed to me, too.",
+    "ja": "そして僕は、そこにも惹かれた。"
+  },
+  {
+    "source": ["판단의 기준이 달라지다"],
+    "ar": "كيف تغيّر معياري",
+    "id": "Ketika tolok ukur saya berubah",
+    "pt": "Como meus critérios mudaram",
+    "de": "Wie sich mein Maßstab veränderte",
+    "fr": "Quand mes critères ont changé",
+    "es": "Cómo cambiaron mis criterios",
+    "zh": "衡量好坏的尺子变了",
+    "en": "How my standards changed",
+    "ja": "変わっていった僕の物差し"
+  },
+  {
+    "source": ["음악을 하던 시절, 좋은 표현이란 내게 여러 가지 의미를 담아낼 수 있는 표현이었다."],
+    "ar": "حين كنت أكتب الأغاني، كان السطر الجميل في نظري هو الذي يتسع لأكثر من معنى.",
+    "id": "Semasa bermusik, bagi saya sebaris lirik yang bagus bisa memuat beberapa makna sekaligus.",
+    "pt": "Quando eu fazia música, um bom verso era aquele em que cabiam vários sentidos.",
+    "de": "Als ich Musik machte, war eine gute Zeile für mich eine, in der mehrere Bedeutungen Platz hatten.",
+    "fr": "Quand je faisais de la musique, une belle formule était pour moi celle qui pouvait dire plusieurs choses à la fois.",
+    "es": "Cuando hacía música, una buena frase era aquella en la que cabían varios sentidos.",
+    "zh": "做音乐时，我总觉得，一句好词得能装下好几层意思。",
+    "en": "When I made music, my idea of a good line was one that could hold several meanings at once.",
+    "ja": "音楽をやっていた頃の僕にとって、いい表現とは、いくつもの意味を込められる表現のことだった。"
+  },
+  {
+    "source": ["얼마나 다양한 해석을 이끌어 낼 수 있는가?"],
+    "ar": "كم قراءة مختلفة يمكن أن يتيحها؟",
+    "id": "Berapa banyak tafsir yang bisa muncul dari baris itu?",
+    "pt": "Quantas leituras diferentes ele permitia?",
+    "de": "Wie viele verschiedene Lesarten ließ sie zu?",
+    "fr": "À combien de lectures différentes se prêtait-elle ?",
+    "es": "¿Cuántas lecturas distintas podía suscitar?",
+    "zh": "它能让人读出多少种不同的意味？",
+    "en": "How many different ways could someone hear it?",
+    "ja": "どれだけ多様な解釈を引き出せるか。"
+  },
+  {
+    "source": ["얼마나 많은 생각과 감정을 불러일으킬 수 있는가?"],
+    "ar": "وكم فكرة وشعورًا يمكن أن يثير؟",
+    "id": "Berapa banyak pikiran dan perasaan yang bisa dibangkitkannya?",
+    "pt": "Quantas ideias e emoções conseguia despertar?",
+    "de": "Wie viele Gedanken und Gefühle konnte sie wecken?",
+    "fr": "Combien d’idées et d’émotions pouvait-elle éveiller ?",
+    "es": "¿Cuántas ideas y emociones podía despertar?",
+    "zh": "又能唤起多少念头和情绪？",
+    "en": "How many thoughts and feelings could it stir?",
+    "ja": "どれだけ多くの思いや感情を呼び起こせるか。"
+  },
+  {
+    "source": [
+      "그것이 하나의 표현을 가치 있게 여기는 기준이었다.",
+      "그러나 일을 하면서부터는 전혀 다른 질문을 던지기 시작했다."
+    ],
+    "ar": "هكذا كنت أقدّر قيمة السطر الواحد. وحين بدأت العمل في المكتب، وجدتني أطرح على نفسي أسئلة مختلفة تمامًا.",
+    "id": "Begitulah dulu saya menilai sebaris lirik. Setelah bekerja di kantor, saya mulai mengajukan pertanyaan yang sama sekali berbeda.",
+    "pt": "Era assim que eu media o valor de um verso. Depois que comecei a trabalhar, passei a me fazer perguntas bem diferentes.",
+    "de": "Daran maß ich den Wert einer Zeile. Im Berufsleben stellte ich mir plötzlich ganz andere Fragen.",
+    "fr": "C’est à cela que je mesurais la valeur d’une phrase. Une fois au bureau, j’ai commencé à me poser de tout autres questions.",
+    "es": "Así medía el valor de una frase. Cuando empecé a trabajar, las preguntas que me hacía cambiaron por completo.",
+    "zh": "那时我就是这样衡量一句词的价值的。可上班以后，我开始问自己一些截然不同的问题。",
+    "en": "That was how I judged the worth of a line. Once I started working in an office, I found myself asking very different questions.",
+    "ja": "そんな問いを頼りに、一つの表現の価値を測っていた。ところが仕事を始めると、まるで違うことを自分に問うようになった。"
+  },
+  {
+    "source": ["얼마나 명확한 근거를 갖추고 있는가?"],
+    "ar": "ما مدى وضوح الدليل الذي أستند إليه؟",
+    "id": "Seberapa jelas dasar pernyataan saya?",
+    "pt": "Que evidências sustentam o que estou dizendo?",
+    "de": "Wie gut ist meine Aussage belegt?",
+    "fr": "Sur quels éléments précis est-ce que je m’appuie ?",
+    "es": "¿En qué pruebas concretas me apoyo?",
+    "zh": "依据够不够明确？",
+    "en": "How solid is the evidence?",
+    "ja": "根拠はどれだけ明確か。"
+  },
+  {
+    "source": ["얼마나 정확하게 의미를 전달할 수 있는가?"],
+    "ar": "بأي قدر من الدقة أستطيع أن أنقل ما أقصد؟",
+    "id": "Seberapa tepat saya bisa menyampaikan maksud saya?",
+    "pt": "Com que precisão consigo transmitir o que quero dizer?",
+    "de": "Wie präzise kann ich ausdrücken, was ich meine?",
+    "fr": "Avec quelle justesse puis-je exprimer ce que je veux dire ?",
+    "es": "¿Con qué precisión puedo expresar lo que quiero decir?",
+    "zh": "能不能把意思表达得足够准确？",
+    "en": "How precisely can I express what I mean?",
+    "ja": "伝えたいことを、どこまで正確に言葉にできるか。"
+  },
+  {
+    "source": ["그리고 누구에게 전달하더라도 같은 의미로 이해될 수 있는가?"],
+    "ar": "وهل سيفهم كل من يسمعني المعنى نفسه؟",
+    "id": "Siapa pun yang mendengarnya, akankah mereka memahaminya dengan cara yang sama?",
+    "pt": "Será que qualquer pessoa que me ouvir vai entender a mesma coisa?",
+    "de": "Versteht jeder, dem ich das erzähle, darunter dasselbe?",
+    "fr": "Qui que soit mon interlocuteur, comprendra-t-il la même chose ?",
+    "es": "¿Lo entenderá igual cualquier persona a la que se lo cuente?",
+    "zh": "无论说给谁听，对方理解的意思都一样吗？",
+    "en": "Will it mean the same thing to everyone who hears it?",
+    "ja": "そして、誰に伝えても同じ意味で受け取ってもらえるか。"
+  },
+  {
+    "source": [
+      "이전에는 해석의 가능성을 넓히는 데에서 가치를 발견했다면,",
+      "이제는 불필요한 해석의 가능성을 좁히는 데에서도 가치를 발견하게 된 것이다."
+    ],
+    "ar": "كنت أرى قيمة في توسيع مجال التأويل. وصرت أرى قيمة أيضًا في تضييقه حين يفتح الباب لالتباس لا داعي له.",
+    "id": "Dulu saya menghargai luasnya ruang untuk menafsirkan. Kini saya juga melihat manfaat mempersempit ruang bagi tafsir yang tidak perlu.",
+    "pt": "Antes, eu via valor em ampliar as possibilidades de interpretação. Agora, também via o mérito de reduzir a margem para leituras que só geravam confusão.",
+    "de": "Früher sah ich den Reiz darin, möglichst viele Deutungen zuzulassen. Nun entdeckte ich, wie wertvoll es sein kann, unnötige Mehrdeutigkeiten auszuräumen.",
+    "fr": "J’avais toujours aimé ouvrir le champ des interprétations. Je découvrais à présent l’intérêt de le restreindre quand il prêtait à confusion.",
+    "es": "Antes apreciaba la posibilidad de abrir el abanico de interpretaciones. Ahora también veía el valor de cerrarlo cuando daba pie a lecturas innecesarias.",
+    "zh": "以前，我看重的是给人留下更多解读的空间。后来我发现，收窄那些不必要的解读空间，同样有价值。",
+    "en": "I’d always seen value in opening up new ways to interpret something. Now I could also see the value in closing off unintended readings.",
+    "ja": "かつては解釈の幅を広げることに価値を見いだしていた僕が、今度は、余計な解釈の余地を狭めることにも価値を感じるようになった。"
+  },
+  {
+    "source": ["단순히 새로운 업무에 익숙해지는 것과는 조금 다른 차원의 변화였다."],
+    "ar": "كان التغيير أعمق من مجرد اعتياد وظيفة جديدة.",
+    "id": "Perubahan itu lebih dalam daripada sekadar terbiasa dengan pekerjaan baru.",
+    "pt": "A mudança ia além de me acostumar com o trabalho novo.",
+    "de": "Da war mehr passiert, als dass ich mich an eine neue Arbeit gewöhnt hatte.",
+    "fr": "Il s’était passé quelque chose de plus profond qu’une simple adaptation à un nouveau métier.",
+    "es": "El cambio iba más allá de acostumbrarme a un trabajo nuevo.",
+    "zh": "这层变化，比适应一份新工作来得深。",
+    "en": "Something more had happened than simply getting used to a new job.",
+    "ja": "新しい仕事に慣れた、というだけでは片づけられない変化だった。"
+  },
+  {
+    "source": ["무엇을 잘하는 사람인가에 앞서, 무엇을 잘하는 것이라 여기는가에 대한 기준 자체가 달라졌으므로."],
+    "ar": "قبل أن أسأل نفسي ما الذي أجيده، كان معياري لما يعنيه إتقان الشيء قد تغيّر.",
+    "id": "Bahkan sebelum bertanya apa yang saya kuasai, ukuran saya tentang apa artinya melakukan sesuatu dengan baik sudah berubah.",
+    "pt": "Antes mesmo de me perguntar no que eu era bom, já tinha mudado a minha ideia do que era fazer algo bem.",
+    "de": "Noch bevor ich mich fragen konnte, worin ich gut war, hatte sich mein Maßstab dafür verändert, was es überhaupt heißt, etwas gut zu machen.",
+    "fr": "Avant même de me demander ce que je savais bien faire, j’avais changé d’idée sur ce que voulait dire « bien faire ».",
+    "es": "Antes incluso de preguntarme qué se me daba bien, había cambiado mi idea de lo que significaba hacer algo bien.",
+    "zh": "还没等我去想自己擅长什么，心里那把衡量怎样才算做得好的尺子，就已经变了。",
+    "en": "Before I could even ask what I was good at, my idea of what it meant to be good at something had changed.",
+    "ja": "自分は何が得意なのか。それ以前に、そもそも何をもって「うまい」とするのか。その物差し自体が変わったのだから。"
+  },
+  {
+    "source": ["명확함에도 아름다움이 있다"],
+    "ar": "للوضوح جماله أيضًا",
+    "id": "Kejelasan pun punya keindahan",
+    "pt": "A clareza também tem sua beleza",
+    "de": "Auch Klarheit hat ihre Schönheit",
+    "fr": "La clarté a aussi sa beauté",
+    "es": "La claridad también tiene su belleza",
+    "zh": "清晰也是一种美",
+    "en": "There’s beauty in clarity, too",
+    "ja": "明確さにも、美しさがある"
+  },
+  {
+    "source": [
+      "가설을 세우고, 데이터를 수집하고, 그 타당성을 검증하는 과정.",
+      "복잡하게 얽혀 있던 현상이 하나의 논리로 설명될 때면 상당한 지적 희열을 느끼곤 한다."
+    ],
+    "ar": "أضع فرضية وأجمع البيانات وأختبرها. وأشعر بمتعة فكرية خاصة حين أجد تفسيرًا واحدًا يفك تشابك مجموعة من الظواهر المعقدة.",
+    "id": "Saya menyusun hipotesis, mengumpulkan data, lalu mengujinya. Ada kepuasan tersendiri saat serangkaian gejala yang tampak rumit akhirnya bisa dijelaskan dengan satu alur penalaran.",
+    "pt": "Formulo uma hipótese, reúno dados e ponho a hipótese à prova. É uma satisfação imensa quando uma única explicação dá sentido a um emaranhado de observações.",
+    "de": "Ich stelle eine Hypothese auf, sammle Daten und überprüfe sie. Es ist ein besonderes Vergnügen, wenn sich ein ganzes Knäuel von Beobachtungen mit einem einzigen Gedankengang entwirren lässt.",
+    "fr": "Je formule une hypothèse, je recueille des données et je la mets à l’épreuve. Quel plaisir quand une seule explication suffit à démêler tout un enchevêtrement de phénomènes !",
+    "es": "Planteo una hipótesis, reúno datos y la pongo a prueba. Pocas cosas me producen tanta satisfacción como encontrar una sola explicación para una maraña de fenómenos.",
+    "zh": "提出假设，收集数据，再去验证。每当一团乱麻似的现象能被一条清晰的思路串起来时，那种想通了的快感总让我很享受。",
+    "en": "I form a hypothesis, gather data and put it to the test. There’s a particular thrill in finding a single explanation for a whole tangle of observations.",
+    "ja": "仮説を立て、データを集め、確かめる。複雑に絡み合っていた現象が一つの筋道で説明できたとき、なんとも言えない知的な喜びを覚える。"
+  },
+  {
+    "source": [
+      "그만큼이나 흥미로운 것은 내가 이해한 내용을 타인도 동일하게 이해할 수 있도록 정제하는 일이다.",
+      "많은 것을 설명하는 것과 정확하게 설명하는 것은 서로 다른 능력이기에."
+    ],
+    "ar": "ولا يقل عن ذلك متعة أن أنقّح شرحي حتى يرى غيري ما رأيت. فالقدرة على شرح أشياء كثيرة والقدرة على شرح شيء بدقة مهارتان مختلفتان.",
+    "id": "Sama menariknya bagi saya untuk mengolah penjelasan sampai orang lain memahami apa yang saya pahami. Mampu menjelaskan banyak hal dan mampu menjelaskan sesuatu dengan tepat adalah dua keterampilan yang berbeda.",
+    "pt": "Acho igualmente interessante trabalhar nas palavras até que outra pessoa entenda o que eu entendi. Explicar muita coisa e explicar algo com precisão são habilidades diferentes.",
+    "de": "Ebenso spannend finde ich es, so lange an einer Erklärung zu feilen, bis jemand anderes versteht, was ich verstanden habe. Viel erklären zu können und etwas präzise erklären zu können sind zwei verschiedene Fähigkeiten.",
+    "fr": "J’aime tout autant retravailler une explication jusqu’à ce que l’autre comprenne ce que j’ai compris. Expliquer beaucoup de choses et les expliquer avec précision sont deux talents distincts.",
+    "es": "Me resulta igual de apasionante pulir la explicación hasta que otra persona vea lo mismo que yo. Explicar muchas cosas y explicarlas con precisión son dos habilidades distintas.",
+    "zh": "同样有意思的，是反复琢磨怎样说，才能让别人也像我一样明白。能讲很多，和能讲得准，是两种本事。",
+    "en": "I find it just as absorbing to work on an explanation until someone else sees what I see. It takes one kind of skill to explain a great deal and another to explain something precisely.",
+    "ja": "それと同じくらい面白いのが、自分が理解したことを、相手にも同じように理解してもらえるまで言葉を磨くことだ。たくさん説明できることと、正確に説明できることは、それぞれ別の力だと思う。"
+  },
+  {
+    "source": [
+      "복잡한 현상을 깊이 이해하면서도 간결하게 전달하는 사람들을 보면 감탄하게 된다.",
+      "좋은 음악이나 영화를 접했을 때와는 또 다른 종류의 감탄이다."
+    ],
+    "ar": "أُعجب بمن يفهم مسألة معقدة بعمق ثم يشرحها في كلمات قليلة. وهو إعجاب يختلف عما أشعر به حين أسمع أغنية جميلة أو أشاهد فيلمًا رائعًا.",
+    "id": "Saya kagum pada orang yang memahami persoalan rumit secara mendalam dan sanggup menerangkannya dengan ringkas. Rasanya berbeda dari kekaguman saat mendengar lagu yang bagus atau menonton film yang berkesan.",
+    "pt": "Admiro quem entende um assunto complexo a fundo e consegue explicá-lo em poucas palavras. É uma admiração diferente da que sinto ao ouvir uma boa música ou ver um bom filme.",
+    "de": "Ich bewundere Menschen, die eine komplexe Sache so gründlich verstehen, dass sie sie in wenigen Worten erklären können. Es ist eine andere Art von Bewunderung als die, die ich bei einem guten Song oder Film empfinde.",
+    "fr": "J’admire ceux qui maîtrisent un sujet complexe au point de savoir l’expliquer en quelques mots. C’est une autre forme d’admiration que celle que m’inspirent une belle chanson ou un beau film.",
+    "es": "Admiro a quienes entienden a fondo algo complejo y consiguen contarlo en pocas palabras. Es una admiración distinta de la que me despierta una buena canción o una buena película.",
+    "zh": "看到有人把复杂的事想得很透，又能三言两语说清楚，我总是很佩服。那和听到一首好歌、看到一部好电影时的赞叹，又有些不同。",
+    "en": "I’m in awe of people who understand something complicated well enough to explain it in a few words. It’s a different kind of awe from what I feel when I hear a great song or watch a great film.",
+    "ja": "複雑なことを深く理解したうえで、さらりと簡潔に伝える人には、思わず感嘆する。いい音楽や映画に出合ったときとは、また違った感動だ。"
+  },
+  {
+    "source": ["모호함 속에서 의미를 발견하는 것만큼이나, 모호함을 걷어 내는 일에도 아름다움이 있었던 것이다."],
+    "ar": "اكتشفت أن في تبديد الغموض جمالًا يضاهي جمال اكتشاف المعنى فيه.",
+    "id": "Ternyata menghilangkan ambiguitas bisa sama indahnya dengan menemukan makna di dalamnya.",
+    "pt": "Descobri que desfazer uma ambiguidade podia ser tão bonito quanto encontrar sentido nela.",
+    "de": "Eine Mehrdeutigkeit aufzulösen konnte also genauso schön sein, wie in ihr einen Sinn zu entdecken.",
+    "fr": "Il y avait donc autant de beauté à lever une ambiguïté qu’à y découvrir du sens.",
+    "es": "Resulta que despejar la ambigüedad tenía tanta belleza como encontrar sentido en ella.",
+    "zh": "原来，消除含糊之处，和在朦胧中发现意味一样，都有一种美。",
+    "en": "It turns out there’s as much beauty in clearing away ambiguity as there is in finding meaning within it.",
+    "ja": "曖昧さの中に意味を見つけることと同じくらい、曖昧さを取り除くことにも、美しさがあったのだ。"
+  },
+  {
+    "source": ["세계관이 넓어진다는 것"],
+    "ar": "ماذا يعني أن تتسع نظرتنا إلى العالم؟",
+    "id": "Ketika cara pandang meluas",
+    "pt": "O que significa ampliar os horizontes",
+    "de": "Was es heißt, den eigenen Horizont zu erweitern",
+    "fr": "Ce que signifie élargir son regard",
+    "es": "Lo que significa ampliar la mirada",
+    "zh": "眼界是怎样打开的",
+    "en": "What it means to see more of the world",
+    "ja": "世界が広がるということ"
+  },
+  {
+    "source": [
+      "오랜 시간 하나의 세계에 속해 있다 보면, 그곳에서 통용되는 가치를 보편적인 가치로 여기기 쉽다.",
+      "나 역시 크게 다르지 않았을 것이다."
+    ],
+    "ar": "حين نمضي وقتًا طويلًا في عالم واحد، يسهل أن نظن أن ما يقدّره الناس فيه له القيمة نفسها في كل مكان. وأحسب أنني كنت مثلهم.",
+    "id": "Kalau kita terlalu lama hidup di satu lingkungan, mudah sekali menganggap nilai yang berlaku di sana berlaku pula di mana-mana. Saya rasa saya pun begitu.",
+    "pt": "Quando a gente passa muito tempo num mesmo mundo, é fácil tomar os valores daquele lugar por universais. Imagino que tenha acontecido comigo também.",
+    "de": "Wer lange in derselben Welt lebt, hält die Werte, die dort gelten, leicht für allgemeingültig. Mir ging es vermutlich genauso.",
+    "fr": "À force de vivre dans un même univers, on finit facilement par croire que les valeurs qui y ont cours sont universelles. Je n’y ai sans doute pas échappé.",
+    "es": "Cuando uno pasa mucho tiempo en un mismo mundo, es fácil dar por universales los valores que imperan en él. Sospecho que a mí me pasó lo mismo.",
+    "zh": "在一个世界里待久了，很容易把那里人人看重的东西，当成放之四海而皆准的道理。我大概也不例外。",
+    "en": "Spend long enough in one world and it’s easy to assume that what matters there must matter everywhere. I suspect I did, too.",
+    "ja": "一つの世界に長くいると、そこで大切にされているものは、どこでも同じように大切にされると思い込みやすい。僕もきっと、そうだった。"
+  },
+  {
+    "source": [
+      "그러나 서로 상반되는 가치가 각자의 영역에서는 모두 타당할 수 있다는 사실.",
+      "직장인이 된 이후의 삶을 통해 얻은 중요한 깨달음 중 하나이다."
+    ],
+    "ar": "يمكن لقيمتين متعارضتين أن تكون لكل منهما وجاهتها في سياقها. وهذا من أهم ما تعلمته منذ أن أصبحت موظفًا.",
+    "id": "Dua nilai yang saling bertentangan bisa sama-sama masuk akal dalam lingkungan masing-masing. Itulah salah satu pelajaran terpenting sejak saya mulai bekerja di kantor.",
+    "pt": "Dois valores opostos podem fazer todo o sentido, cada um no seu contexto. Foi uma das lições mais importantes que aprendi desde que comecei a trabalhar num escritório.",
+    "de": "Zwei gegensätzliche Wertvorstellungen können in ihrem jeweiligen Umfeld beide einleuchten. Das gehört zu den wichtigsten Erkenntnissen, die ich meinem Büroalltag verdanke.",
+    "fr": "Deux valeurs opposées peuvent chacune avoir toute leur raison d’être dans leur domaine. C’est l’une des grandes leçons que j’ai tirées de la vie de bureau.",
+    "es": "Dos valores opuestos pueden tener pleno sentido cada uno en su ámbito. Es una de las lecciones más importantes que me ha dejado la vida de oficina.",
+    "zh": "两种截然相反的价值观，放在各自的环境里，完全可以都说得通。这是我成为上班族以后很重要的一点体会。",
+    "en": "Two values can be poles apart and still make perfect sense in their own settings. That’s one of the most important things I’ve learned since taking an office job.",
+    "ja": "正反対に見える価値観が、それぞれの場所ではどちらも道理にかなっている。会社員になってから得た、大きな気づきの一つだ。"
+  },
+  {
+    "source": ["여전히 다양한 해석이 가능한 영화를 좋아하고, 한 문장에 여러 의미를 담아낸 가사에 감탄한다."],
+    "ar": "ما زلت أحب الأفلام التي تحتمل قراءات مختلفة، وما زلت أدهش حين يتسع سطر واحد من أغنية لكل تلك المعاني.",
+    "id": "Saya masih suka film yang bisa ditafsirkan dengan berbagai cara. Saya pun masih takjub ketika sebaris lirik memuat begitu banyak makna.",
+    "pt": "Ainda gosto de filmes que permitem várias leituras e me encanto com a quantidade de sentidos que cabem em um único verso.",
+    "de": "Ich liebe noch immer Filme, die verschiedene Deutungen zulassen, und staune darüber, wie viel in einer einzigen Liedzeile stecken kann.",
+    "fr": "J’aime toujours les films qui se prêtent à plusieurs lectures. Je m’émerveille encore de tout ce qu’un auteur peut faire tenir dans un seul vers.",
+    "es": "Sigo disfrutando de las películas que admiten varias lecturas. Y me sigue maravillando que en un solo verso quepan tantos sentidos.",
+    "zh": "我依然喜欢可以有多种解读的电影，也依然会为一句藏着好几层意思的歌词叫好。",
+    "en": "I still love films that lend themselves to different readings. I still marvel at a lyric that packs several meanings into a single line.",
+    "ja": "今でも、いろいろな読み方のできる映画が好きだし、たった一行にいくつもの意味を込めた歌詞には舌を巻く。"
+  },
+  {
+    "source": ["동시에 오해의 여지를 남기지 않는 문장과 정교하게 설계된 논리에서도 아름다움을 느낀다."],
+    "ar": "وفي الوقت نفسه أجد جمالًا في عبارة لا تترك مجالًا لسوء الفهم، وفي حجة بُنيت بعناية.",
+    "id": "Di saat yang sama, saya melihat keindahan dalam kalimat yang tak menyisakan ruang untuk salah paham dan dalam penalaran yang disusun dengan cermat.",
+    "pt": "Ao mesmo tempo, vejo beleza numa frase que não deixa margem para mal-entendidos e num raciocínio construído com cuidado.",
+    "de": "Gleichzeitig finde ich Schönheit in einem unmissverständlichen Satz und einem sorgfältig aufgebauten Argument.",
+    "fr": "Je trouve aussi de la beauté dans une phrase qui ne laisse place à aucun malentendu et dans un raisonnement finement construit.",
+    "es": "También encuentro belleza en una frase que no deja lugar a equívocos y en un razonamiento cuidadosamente construido.",
+    "zh": "与此同时，一句让人不会误解的话，一段环环相扣的论证，也让我觉得很美。",
+    "en": "I also find beauty in a sentence that leaves no room for misunderstanding and in a carefully constructed argument.",
+    "ja": "それと同時に、誤解の余地がない一文や、緻密に組み立てられた論理にも美しさを感じる。"
+  },
+  {
+    "source": ["과거의 가치관을 잃어버린 것은 아니다.", "가치를 발견할 수 있는 영역이 이전보다 넓어졌을 뿐."],
+    "ar": "ما كنت أقدّره في الماضي لا يزال عزيزًا عليّ. كل ما في الأمر أنني صرت أجد ما يستحق التقدير في مواضع أكثر.",
+    "id": "Hal-hal yang dulu saya hargai tetap berarti bagi saya. Hanya saja, kini saya bisa menemukan nilai di lebih banyak tempat.",
+    "pt": "O que eu valorizava antes continua importante para mim. Só passei a encontrar valor em mais lugares.",
+    "de": "Was mir früher wichtig war, ist es noch heute. Ich entdecke nur inzwischen an mehr Stellen etwas, das ich schätze.",
+    "fr": "Je tiens toujours à ce qui comptait pour moi autrefois. Simplement, je trouve désormais de la valeur à davantage de choses.",
+    "es": "Sigo apreciando lo que apreciaba entonces. Solo que ahora encuentro valor en más lugares.",
+    "zh": "过去看重的东西，我依然看重。只是如今，能让我发现价值的地方更多了。",
+    "en": "I still value what I used to. I just find value in more places now.",
+    "ja": "昔、大切にしていたものは今も変わらない。ただ、価値を見いだせる場所が、以前より少し増えた。"
+  },
+  {
+    "source": ["어쩌면 세계관이 확장된다는 것은 더 많은 것을 알게 되는 일에 앞서,"],
+    "ar": "لعل نظرتنا إلى العالم تبدأ بالاتساع حتى قبل أن تزداد معارفنا.",
+    "id": "Barangkali cara pandang kita mulai meluas bahkan sebelum pengetahuan kita bertambah.",
+    "pt": "Talvez nossos horizontes comecem a se ampliar antes mesmo de aprendermos mais coisas.",
+    "de": "Vielleicht beginnt sich unser Horizont schon zu erweitern, bevor wir überhaupt mehr wissen.",
+    "fr": "Peut-être notre regard commence-t-il à s’élargir avant même que nos connaissances s’enrichissent.",
+    "es": "Tal vez ampliar la mirada empiece antes de que sepamos más cosas.",
+    "zh": "也许，眼界开始打开的时候，我们未必已经懂得更多。",
+    "en": "Perhaps the first sign that our outlook is broadening, even before we know any more than we did, is this.",
+    "ja": "ひょっとすると、世界が広がるというのは、知っていることが増えるよりも先に、"
+  },
+  {
+    "source": [
+      "자신이 오랫동안 추구해 온 가치와 정반대에 있는 것에서도",
+      "기꺼이 가치를 발견할 수 있게 되는 일인지도 모르겠다."
+    ],
+    "ar": "ربما تبدأ حين نصبح مستعدين لأن نرى قيمة حتى في النقيض التام لما سعينا إليه طوال سنوات.",
+    "id": "Mungkin itu terjadi ketika kita bersedia melihat nilai dalam sesuatu yang justru bertolak belakang dengan apa yang selama ini kita kejar.",
+    "pt": "Talvez isso aconteça quando nos dispomos a reconhecer o valor até daquilo que é exatamente o oposto do que buscamos por tantos anos.",
+    "de": "Vielleicht beginnt es damit, dass wir bereit sind, auch im genauen Gegenteil dessen, wonach wir jahrelang gestrebt haben, etwas Wertvolles zu entdecken.",
+    "fr": "Peut-être suffit-il d’être prêt à reconnaître de la valeur jusque dans l’exact opposé de ce qu’on a recherché pendant des années.",
+    "es": "Quizá empiece cuando estamos dispuestos a reconocer el valor de aquello que se opone de lleno a lo que hemos perseguido durante años.",
+    "zh": "只是面对那些与自己多年来的追求正好相反的东西，我们也愿意去发现它们的可贵之处了。",
+    "en": "We become willing to see the worth of the very opposite of what we’ve spent years pursuing.",
+    "ja": "自分がずっと追い求めてきたものの正反対にあるものにも、進んで価値を見いだせるようになることなのかもしれない。"
+  }
+]
