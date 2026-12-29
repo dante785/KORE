@@ -3,7 +3,7 @@ title: 'AI의 답변을 단 한 글자도 바꾸지 않고 추천 브랜드 1위
 publishDate: '2026-12-29T16:03:31+09:00'
 draft: false
 excerpt: 'GEO 성과 측정에서 질문 선정과 가중치가 브랜드 추천 순위에 미치는 영향'
-category: GEO
+category: Insights
 tags:
   - GEO
   - AI Search
