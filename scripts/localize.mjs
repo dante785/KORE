@@ -27,6 +27,14 @@ const mapFile = 'dist/sitemap-0.xml';
 const sitemap = read(mapFile);
 const base = new URL(sitemap.match(/<loc>([^<]+)/)[1]).origin;
 const indexed = new Set([...sitemap.matchAll(/<loc>([^<]+)/g)].map((m) => new URL(m[1]).pathname));
+// Keep the launch date for the original translations and propagate newer page dates.
+const translationLaunch = '2026-12-18';
+const updatedSinceLaunch = new Map(
+  Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g), ([, url, date]) => [
+    new URL(url).pathname,
+    date,
+  ]).filter(([, date]) => date.slice(0, 10) > translationLaunch)
+);
 const posts = JSON.parse(read('dist/search-index.json'));
 const routes = Object.keys(locales);
 const pathFor = (lang, path) => (lang === 'ko' ? path : '/' + lang + (path === '/' ? '' : path));
@@ -207,8 +215,10 @@ for (const code of routes) {
     head.childNodes.push(...parseFragment(alts + extra).childNodes);
     const route = pathFor(code, path);
     write('dist' + (route === '/' ? '' : route) + '/index.html', serialize(doc));
-    if (!original && indexed.has(path))
-      newUrls.push('<url><loc>' + base + route + '</loc><lastmod>2026-12-18</lastmod></url>');
+    if (!original && indexed.has(path)) {
+      const lastmod = updatedSinceLaunch.get(path) ?? translationLaunch;
+      newUrls.push('<url><loc>' + base + route + '</loc><lastmod>' + lastmod + '</lastmod></url>');
+    }
   }
   if (!original) write('dist/' + code + '/search-index.json', JSON.stringify(index));
 }

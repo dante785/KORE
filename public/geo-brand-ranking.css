@@ -1,0 +1,125 @@
+#main-content .kore-post-body:has(> figure.geo-results) figure {
+  margin-inline: 0;
+}
+#main-content .kore-post-body:has(> figure.geo-results) .geo-screen {
+  width: 100%;
+  display: block;
+  cursor: zoom-in;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+}
+#main-content .kore-post-body:has(> figure.geo-results) .geo-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  box-shadow: 0 0 0 1px #dce2e7;
+  border-radius: 4px;
+}
+#main-content .kore-post-body:has(> figure.geo-results) figcaption {
+  text-align: end;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #53616a;
+  font-style: normal;
+}
+#main-content .kore-post-body:has(> figure.geo-results) h2 {
+  text-wrap: balance;
+  line-height: 1.42;
+}
+#main-content .kore-post-body:has(> figure.geo-results) blockquote p {
+  word-break: keep-all;
+}
+#main-content .kore-post-body:has(> figure.geo-results) li span {
+  display: inline-block;
+}
+#main-content .kore-post-body:has(> figure.geo-results) li {
+  font-variant-numeric: tabular-nums;
+}
+#main-content .kore-post-body:has(> figure.geo-results) {
+  --kore-body-gap: 1.38rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > p,
+#main-content .kore-post-body:has(> figure.geo-results) li,
+#main-content .kore-post-body:has(> figure.geo-results) blockquote p {
+  line-height: 1.86;
+  text-wrap: pretty;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > h2 {
+  margin: 3.65rem 0 1.35rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > h3 {
+  margin: 3.05rem 0 1.35rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > figure {
+  margin-block: 2.1rem 2.55rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > blockquote {
+  margin-block: 1.9rem;
+  padding: 1rem 1.25rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > blockquote p + p {
+  margin-block-start: 0.9rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > ul {
+  margin-block: 1.35rem 1.75rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > ul li + li {
+  margin-top: 0.7rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > p.closing {
+  margin-top: 2.45rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > hr {
+  margin-block: 2.75rem 2.15rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > hr + p {
+  margin-bottom: 1rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) > hr + p + ul {
+  margin-top: 1rem;
+}
+#main-content .kore-post-body:has(> figure.geo-results) .data-pairs strong {
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  #main-content .kore-post-body:has(> figure.geo-results) {
+    --kore-body-gap: 1.28rem;
+  }
+  #main-content .kore-post-body:has(> figure.geo-results) > blockquote {
+    padding: 0.9rem 1rem;
+  }
+  #main-content .kore-post-body:has(> figure.geo-results) > h2 {
+    margin-top: 3.3rem;
+  }
+  #main-content .kore-post-body:has(> figure.geo-results) > h3 {
+    margin-top: 2.75rem;
+  }
+  #main-content .kore-post-body:has(> figure.geo-results) > ul.data-pairs {
+    padding-inline-start: 1.25em;
+  }
+  #main-content .kore-post-body:has(> figure.geo-results) > ul.data-pairs li {
+    padding-inline-start: 0;
+  }
+}
+@media print {
+  #main-content .kore-post-body:has(> figure.geo-results) h3,
+  #main-content .kore-post-body:has(> figure.geo-results) > p.closing,
+  #main-content .kore-post-body:has(> figure.geo-results) > p.closing + p,
+  #main-content .kore-post-body:has(> figure.geo-results) > hr,
+  #main-content .kore-post-body:has(> figure.geo-results) > hr + p {
+    break-after: avoid;
+  }
+}
+
+#main-content .kore-post-body:has(> figure.geo-results) .geo-screen {
+  text-decoration: none;
+}
+:lang(ar) .kore-post-body:has(> figure.geo-results) li span {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
